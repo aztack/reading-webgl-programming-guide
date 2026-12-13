@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="80">
+<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="off">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z6gLM2QzdhjgTQRxopn3wrGYSzRCQAqnCrs1Nsn3FaU=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
@@ -1005,6 +1005,387 @@ table.am-mark { background: none; }
 @media print { .am-remark-pop { display: none !important; } }
 
 
+
+
+@font-face {
+  font-family: 'Temml';
+  src: url('data:font/woff2;base64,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') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+math {
+  font-family: "Cambria Math", 'STIXTwoMath-Regular', 'NotoSansMath-Regular', math;
+  font-style: normal;
+  font-weight: normal;
+  line-height: normal;
+  font-size-adjust: none;
+  text-indent: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  direction: ltr;
+  
+  font-feature-settings: "dtls" off;
+}
+
+math * {
+  border-color: currentColor;
+}
+
+
+ math.tml-display {
+  display: block;
+  width: 100%;
+}
+
+*.mathcal {
+  
+  font-feature-settings: 'ss01';
+}
+
+math .mathscr {
+  font-family: "Temml";
+}
+
+mo.tml-prime {
+  font-family: Temml;
+}
+
+
+mfrac > :nth-child(2),
+msqrt,
+mover > :first-child {
+  math-shift: compact
+}
+
+.menclose {
+  display: inline-block;
+  position: relative;
+  padding: 0.5ex 0ex;
+}
+.tml-cancelto {
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.5ex 0ex;
+  background-color: currentColor;
+  
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cmarker id='a' markerHeight='5' markerUnits='strokeWidth' markerWidth='7' orient='auto' refX='7' refY='2.5'%3E%3Cpath fill='black' d='m0 0 7 2.5L0 5z'/%3E%3C/marker%3E%3C/defs%3E%3Cline x2='100%25' y1='100%25' stroke='black' stroke-width='.06em' marker-end='url(%23a)' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cmarker id='a' markerHeight='5' markerUnits='strokeWidth' markerWidth='7' orient='auto' refX='7' refY='2.5'%3E%3Cpath fill='black' d='m0 0 7 2.5L0 5z'/%3E%3C/marker%3E%3C/defs%3E%3Cline x2='100%25' y1='100%25' stroke='black' stroke-width='.06em' marker-end='url(%23a)' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-position: 0 0;
+          mask-position: 0 0;
+}
+
+@supports (-moz-appearance: none) {
+  
+  .tml-vec {
+    transform: scale(0.75)
+  }
+  
+  .ff-narrow {
+    width: 0em;
+  }
+  .ff-nudge-left {
+    margin-left: -0.2em;
+  }
+  
+  .ff-squash mtd {
+    display: block;
+    height: 0;
+  }
+}
+
+@supports (not (-moz-appearance: none)) {
+  
+  
+  mo.tml-prime {
+    font-family: Temml;
+  }
+  
+  .tml-sml-pad {
+    padding-left: 0.05em;
+  }
+  .tml-med-pad {
+    padding-left: 0.10em;
+  }
+  .tml-lrg-pad {
+    padding-left: 0.15em;
+  }
+}
+
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  
+  .wbk-acc {
+    
+    transform: translate(0em, 0.431em);
+  }
+  .wbk-sml {
+    transform: translate(0.07em, 0);
+  }
+  .wbk-sml-acc {
+    transform: translate(0.07em, 0.431em);
+  }
+  .wbk-sml-vec {
+    transform: scale(0.75) translate(0.07em, 0);
+  }
+  .wbk-med {
+    transform: translate(0.14em, 0);
+  }
+  .wbk-med-acc {
+    transform: translate(0.14em, 0.431em);
+  }
+  .wbk-med-vec {
+    transform: scale(0.75) translate(0.14em, 0);
+  }
+  .wbk-lrg {
+    transform: translate(0.21em, 0);
+  }
+  .wbk-lrg-acc {
+    transform: translate(0.21em, 0.431em);
+  }
+  .wbk-lrg-vec {
+    transform: scale(0.75) translate(0.21em, 0);
+  }
+}
+
+
+menclose {
+  -webkit-print-color-adjust: exact;  
+          print-color-adjust: exact;
+}
+
+
+.tml-right {
+  text-align: right;
+}
+.tml-left {
+  text-align: left;
+}
+
+
+.tml-shift-left { margin-left:-200% }
+
+
+@supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
+  
+  .chr-sml {
+    transform: translate(0.07em, 0)
+  }
+  .chr-sml-vec {
+    transform: scale(0.75) translate(0.07em, 0)
+  }
+  .chr-med {
+    transform: translate(0.14em, 0)
+  }
+  .chr-med-vec {
+    transform: scale(0.75) translate(0.14em, 0)
+  }
+  .chr-lrg {
+    transform: translate(0.21em, 0)
+  }
+  .chr-lrg-vec {
+    transform: scale(0.75) translate(0.21em, 0)
+  }
+
+  
+  .tml-shift-left { margin-left:-100% }
+
+  
+  
+  menclose {
+    position: relative;
+    padding: 0.5ex 0ex;
+  }
+  
+    .tml-overline {
+    padding: 0.1em 0 0 0;
+    border-top: 0.065em solid;
+  }
+
+  .tml-underline {
+    padding: 0 0 0.1em 0;
+    border-bottom: 0.065em solid;
+  }
+
+  .tml-cancel {
+    display: inline-block;
+    position: absolute;
+    left: 0.5px;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+  }
+  .upstrike {
+    clip-path: polygon(0.05em 100%, 0em calc(100% - 0.05em), calc(100% - 0.05em) 0em, 100% 0.05em);
+  }
+  .downstrike {
+    clip-path: polygon(0em 0.05em, 0.05em 0em, 100% calc(100% - 0.05em), calc(100% - 0.05em) 100%);
+  }
+  .sout {
+    clip-path: polygon(0em calc(55% + 0.0333em), 0em calc(55% - 0.0333em), 100% calc(55% - 0.0333em), 100% calc(55% + 0.0333em));
+  }
+  .tml-xcancel {
+    clip-path: polygon(0.05em 0em, 0em 0.05em, calc(50% - 0.05em) 50%, 0em calc(100% - 0.05em), 0.05em 100%, 50% calc(50% + 0.05em), calc(100% - 0.05em) 100%, 100% calc(100% - 0.05em), calc(50% + 0.05em) 50%, 100% 0.05em, calc(100% - 0.05em) 0%, 50% calc(50% - 0.05em));
+  }
+
+  .longdiv-top {
+    border-top: 0.067em solid;
+    padding: 0.1em 0.2em 0.2em 0.433em;
+  }
+  .longdiv-arc {
+    position: absolute;
+    top: 0;
+    bottom: 0.1em;
+    left: -0.4em;
+    width: 0.7em;
+    border: 0.067em solid;
+    transform: translateY(-0.067em);
+    border-radius: 70%;
+    clip-path: inset(0 0 0 0.4em);
+    box-sizing: border-box;}
+    .menclose {display: inline-block;
+    text-align: left;
+    position: relative;
+  }
+  
+  .phasor-bottom {
+    border-bottom: 0.067em solid;
+    padding: 0.2em 0.2em 0.1em 0.6em;
+  }
+  .phasor-angle {
+    display: inline-block;
+    position: absolute;
+    left: 0.5px;
+    bottom: -0.04em;
+    height: 100%;
+    aspect-ratio: 0.5;
+    background-color: currentColor;
+    clip-path: polygon(0.05em 100%, 0em calc(100% - 0.05em), calc(100% - 0.05em) 0em, 100% 0.05em);
+  }
+
+  .tml-fbox {
+    padding: 3pt;
+    border: 1px solid;
+  }
+
+  .circle-pad {
+    padding: 0.267em;
+  }
+  .textcircle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    border: 0.067em solid;
+    border-radius: 50%;
+   }
+
+   .actuarial {
+    padding: 0.03889em 0.03889em 0 0.03889em;
+    border-width: 0.08em 0.08em 0em 0em;
+    border-style: solid;
+    margin-right: 0.03889em;
+   }
+
+   
+  .tml-tilde-2 {
+    transform: scale(2.0, 1.1)
+  }
+  .tml-tilde-3 {
+    transform: scale(3.0, 1.1)
+  }
+  .tml-tilde-4 {
+    transform: scale(4.0, 1.1)
+  }
+  
+  .tml-hat-1 {
+    transform: scale(1.9, 1.0)
+  }
+  .tml-hat-2 {
+    transform: scale(3.9, 1.0)
+  }
+  .tml-hat-3 {
+    transform: scale(5.8, 1.0)
+  }
+  .tml-hat-4 {
+    transform: scale(7.8, 1.0)
+  }
+  
+  
+  .tml-right {
+    text-align: -webkit-right;
+  }
+  .tml-left {
+    text-align: -webkit-left;
+  }
+}
+
+.special-fraction {
+  font-family: 'STIX TWO', 'Times New Roman', Times, Tinos, serif;
+}
+
+
+math {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+math > mrow {
+  padding: 0.5ex 0ex;
+}
+
+
+
+mtable.tml-jot > mtr > mtd {
+  padding-top: 0.7ex;
+  padding-bottom: 0.7ex;
+}
+mtable.tml-small mtd {
+  padding-top: 0.35ex;
+  padding-bottom: 0.35ex;
+}
+
+
+@-moz-document url-prefix() {
+  
+  math { display: inline; }
+  math > mrow { padding: 0 }
+  
+  mtd, mtable.tml-small mtd { padding-top: 0; padding-bottom: 0; }
+  mtable.tml-jot > mtr > mtd { padding-top: 0.2ex; padding-bottom: 0.2ex; }
+}
+
+
+.tml-eqn::before {
+  counter-increment: tmlEqnNo;
+  content: "(" counter(tmlEqnNo) ")";
+}
+
+body {
+  counter-reset: tmlEqnNo;
+}
+
+/* Math (src/math.js). Temml's own rules come before this file (src/themes/math-css.js). MathML takes its colour from the text around it, so every theme and mode works. */
+.am-math-block { display: block; max-width: 100%; overflow-x: auto; margin: 10px 0; }
+/* A marked $$ block is dir="ltr", but the note chip inside it is the reader's text and follows the page. */
+html[dir="rtl"] .am-math-block .am-mark-note { direction: rtl; }
+/* Inline formulas wrap at relations and operators (Chromium, wrap: "tex"); one part that cannot break scrolls inside its box and never widens the panel. */
+math:not(.tml-display) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* A formula that Temml could not read: the TeX as written, in the error colour. */
+.am-math-error {
+  font-family: var(--font-mono); font-size: 0.9em; color: var(--err); background: var(--err-bg);
+  padding: 1px 5px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+
 /* Node subtitles (flow, "Name | subtitle"). Only a page with one carries this file, the way only a page with a chart carries the chart styles.
    The subtitle reads the usual tokens, so every theme and mode works. */
 .am-diagram .am-node-sub { fill: var(--ink-2, #4b5260); font-size: var(--am-fs-d-edge); font-weight: 400; }
@@ -1059,7 +1440,7 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 </style>
 </head>
 <body>
-<div class="am-toolbar" data-am-root-lang="zh-CN" data-am-root-theme="blueprint" data-am-root-mode="auto" data-am-root-style="80">
+<div class="am-toolbar" data-am-root-lang="zh-CN" data-am-root-theme="blueprint" data-am-root-mode="auto" data-am-root-style="off">
 <label class="am-pick">主题<select data-am="theme"><option value="blueprint" selected>图纸</option><option value="shadcn">卡片</option><option value="paper">纸张</option></select></label>
 <label class="am-pick">明暗<select data-am="mode"><option value="auto" selected>跟随系统</option><option value="light">亮</option><option value="dark">暗</option></select></label>
 <button class="am-btn" type="button" data-am="scale-down" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="缩小文字" title="缩小文字" hidden>A−</button><button class="am-btn" type="button" data-am="scale-up" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="放大文字" title="放大文字" hidden>A+</button>
@@ -1073,15 +1454,21 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 <button class="am-export-item" type="button" role="menuitem" data-export="download" aria-describedby="am-export-download-note"><span>下载 PNG</span><small class="am-export-note" id="am-export-download-note" aria-hidden="true"></small></button>
 <button class="am-export-item" type="button" role="menuitem" data-export="pdf" aria-describedby="am-export-pdf-note"><span>保存为 PDF</span><small class="am-export-note" id="am-export-pdf-note" aria-hidden="true"></small></button>
 </div>
-<main class="am-sheet">
-<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-13 09:13 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>《WebGL Programming Guide》对话阅读时间线</h1><p class="am-sub">主线认知演进、旁支分叉拓扑与悬念追踪看板</p><div class="am-intro am-md"><div class="am-md"><p>当前读至 书 P.67 (PDF P.94)，累计沉淀 6 条主线结论与 1 条支线探索。</p>
+<main class="am-doc">
+<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-13 09:53 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>《WebGL Programming Guide》对话阅读时间线</h1><p class="am-sub">主线认知演进 · 旁支分叉拓扑 · 对话问答完整归档 · 悬念追踪</p><div class="am-intro am-md"><div class="am-md"><p>当前读至 书 P.67 (PDF P.94)，累计沉淀 6 条主线结论与 1 条支线探索。</p>
 </div></div></header>
-<div class="am-frame">
-<div class="am-ruler am-ruler--top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="am-ruler am-ruler--right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
-<div class="am-grid" style="--cols: 3">
-<section class="am-panel am-span-wide" id="panel-A" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">A</span><h2>阅读现场总览</h2></header>
+<div class="am-doc-layout am-doc-layout--rail-end">
+<nav class="am-toc" aria-label="目录" data-side="end" data-flow="in"><details class="am-outline"><summary aria-label="目录"><span class="am-ticks" aria-hidden="true"><i class="am-tick" data-id="A" data-title="A · 阅读现场总览与导航门户"></i><i class="am-tick" data-id="B" data-title="B · 主线与旁支分叉拓扑图"></i><i class="am-tick" data-id="C" data-title="C · 主线认知演进时间轴"></i><i class="am-tick" data-id="D" data-title="D · 对话问答与核心推演完整归档"></i><i class="am-tick" data-id="E" data-title="E · 全量结论与悬念检索表"></i></span></summary><ol class="am-outline-list"><li><a href="#panel-A">A · 阅读现场总览与导航门户</a></li><li><a href="#panel-B">B · 主线与旁支分叉拓扑图</a></li><li><a href="#panel-C">C · 主线认知演进时间轴</a></li><li><a href="#panel-D">D · 对话问答与核心推演完整归档</a></li><li><a href="#panel-E">E · 全量结论与悬念检索表</a></li></ol></details></nav>
+<div class="am-doc-body">
+<section class="am-panel" id="panel-A">
+<header class="am-panel-head"><span class="am-panel-id">A</span><h2>阅读现场总览与导航门户</h2></header>
 <div class="am-panel-body"><dl class="am-kv" style="--kv-cols: 2"><div class="am-kv-cell am-kv-cell--wide"><dt>书名</dt><dd>《WebGL Programming Guide》</dd></div><div class="am-kv-cell"><dt>体裁</dt><dd>技术 / 工程 / 架构</dd></div><div class="am-kv-cell"><dt>当前位置</dt><dd>书 P.67 (PDF P.94)</dd></div><div class="am-kv-cell"><dt>主线 / 旁支</dt><dd>6 条 / 1 条</dd></div><div class="am-kv-cell"><dt>待解悬念</dt><dd>3 个</dd></div></dl>
+<div class="am-md"><ul>
+<li>全书脉络总图：<a href="../map/00-book-overview.html">打开 map/00-book-overview.html</a></li>
+<li>概念词典与人物档案：<a href="../notes/glossary-and-cast.md">打开 notes/glossary-and-cast.md</a></li>
+<li>最新现场恢复快照：<a href="../handoffs/LATEST.md">打开 handoffs/LATEST.md</a></li>
+</ul>
+</div>
 <div class="am-limits"><div class="am-lim">
 <div class="am-lim-head"><span>已读章节</span><span class="am-lim-val">2 / max 11 章</span></div>
 <div class="am-lim-track"><div class="am-lim-fill" style="width: 13.33%"></div><div class="am-lim-mark" style="left: 73.33%"></div></div>
@@ -1092,16 +1479,119 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 <div class="am-lim-ticks" aria-hidden="true"><span style="left: 0%">0</span><span style="left: 16.67%">100</span><span style="left: 33.33%">200</span><span style="left: 50%">300</span><span style="left: 66.67%">400</span><span style="left: 83.33%">500</span><span style="left: 100%">600</span></div>
 </div></div></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-B" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">B</span><h2>主线认知演进时间线</h2></header>
-<div class="am-panel-body"><ol class="am-timeline am-timeline--v"><li class="am-tl-item"><span class="am-tl-when">书 P.7 (PDF P.34)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0001 《WebGL Programming…</span><span class="am-tl-text">全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.66 (PDF P.93)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0002 第 2 章核心机制：JS 如何向双着色…</span><span class="am-tl-text">attribute 向顶点着色器传逐顶点数据（失败返 -1），unif…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.38 (PDF P.65)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0003 场景含 1 个六面贴图红立方体与 1…</span><span class="am-tl-text">先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.22 (PDF P.49)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0004 为什么 WebGL 底层设计成大状态机…</span><span class="am-tl-text">源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.45 (PDF P.72)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0006 WebGL/OpenGL 位于应用层与…</span><span class="am-tl-text">显存隔离决定 Float32Array+VBO；异构 ISA 决定运行…</span></li><li class="am-tl-item am-tl-item--hi"><span class="am-tl-when">书 P.60 (PDF P.87)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0007 colored_points.js 的…</span><span class="am-tl-text">补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以…</span></li></ol></div>
+<section class="am-panel" id="panel-B">
+<header class="am-panel-head"><span class="am-panel-id">B</span><h2>主线与旁支分叉拓扑图</h2></header>
+<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 1589 179" width="1589" height="179" role="img" aria-label="流程图：开卷起点、E0001 《WebGL Progra…、E0002 第 2 章核心机制：JS…、E0003 场景含 1 个六面贴图红立…、E0004 为什么 WebGL 底层设…、E0006 WebGL/OpenGL…、E0007 colored_point…、E0005 Direct3D  D3D…" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="1"><path class="am-edge" d="M106,85.3 L126.3,85.3 Q146.5,85.3 166.8,85.3 L187,85.3" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="130" y="76.3" width="33" height="18" rx="3"/><text x="146.5" y="85.3" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="2"><path class="am-edge" d="M315.6,85.3 L335.9,85.3 Q356.1,85.3 376.4,85.3 L396.6,85.3" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="339.6" y="76.3" width="33" height="18" rx="3"/><text x="356.1" y="85.3" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="3"><path class="am-edge" d="M572.6,85.3 L592.8,85.3 Q613.1,85.3 633.3,85.3 L653.6,85.3" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="596.6" y="76.3" width="33" height="18" rx="3"/><text x="613.1" y="85.3" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="4"><path class="am-edge" d="M829.5,85.3 L849.8,85.3 Q870,85.3 890.3,85.3 L910.5,85.3" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="853.5" y="76.3" width="33" height="18" rx="3"/><text x="870" y="85.3" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="5"><path class="am-edge" d="M1085.9,117.2 L1106.2,124.6 Q1126.4,132 1153.2,132 L1179.9,132" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="1109.9" y="123" width="33" height="18" rx="3"/><text x="1126.4" y="132" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="6"><path class="am-edge" d="M1321.3,132 L1348,132 Q1374.8,132 1395,132 L1415.3,132" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="1358.3" y="123" width="33" height="18" rx="3"/><text x="1374.8" y="132" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="7"><path class="am-edge am-edge--dashed" d="M1085.9,53.3 L1106.2,45.9 Q1126.4,38.5 1146.7,38.5 L1166.9,38.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="1109.9" y="29.5" width="33" height="18" rx="3"/><text x="1126.4" y="38.5" text-anchor="middle" dominant-baseline="central">旁支</text></g></g></g><g><g class="am-node am-node--round" data-key="开卷起点" data-step="0"><rect class="am-node-shape" x="14" y="67.8" width="92" height="35" rx="17.5"/><text x="60" y="85.3" text-anchor="middle" dominant-baseline="central" class="am-node-text">开卷起点</text></g><g class="am-node am-node--rect" data-key="E0001 《WebGL Progra…" data-step="1"><rect class="am-node-shape" x="187" y="52.3" width="128.6" height="66" rx="3"/><text x="251.3" y="69.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0001 《WebGL</text><text x="251.3" y="86.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">Progra…</text><text x="251.3" y="102.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.7 (PDF P.34)</text></g><g class="am-node am-node--rect" data-key="E0002 第 2 章核心机制：JS…" data-step="2"><rect class="am-node-shape" x="396.6" y="52.3" width="175.9" height="66" rx="3"/><text x="484.6" y="69.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0002 第 2 章核心机制：</text><text x="484.6" y="86.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS…</text><text x="484.6" y="102.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.66 (PDF P.93)</text></g><g class="am-node am-node--rect" data-key="E0003 场景含 1 个六面贴图红立…" data-step="3"><rect class="am-node-shape" x="653.6" y="52.3" width="175.9" height="66" rx="3"/><text x="741.5" y="69.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0003 场景含 1 个六面贴</text><text x="741.5" y="86.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">图红立…</text><text x="741.5" y="102.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.38 (PDF P.65)</text></g><g class="am-node am-node--rect" data-key="E0004 为什么 WebGL 底层设…" data-step="4"><rect class="am-node-shape" x="910.5" y="52.3" width="175.4" height="66" rx="3"/><text x="998.2" y="69.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0004 为什么 WebGL 底</text><text x="998.2" y="86.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">层设…</text><text x="998.2" y="102.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.22 (PDF P.49)</text></g><g class="am-node am-node--rect" data-key="E0006 WebGL/OpenGL…" data-step="5"><rect class="am-node-shape" x="1179.9" y="99" width="141.4" height="66" rx="3"/><text x="1250.6" y="116.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0006</text><text x="1250.6" y="133.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">WebGL/OpenGL…</text><text x="1250.6" y="149" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.45 (PDF P.72)</text></g><g class="am-node am-node--rect am-node--hi" data-key="E0007 colored_point…" data-step="6"><rect class="am-node-shape" x="1415.3" y="107.5" width="159.3" height="49" rx="3"/><text x="1494.9" y="125" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0007 colored_point…</text><text x="1494.9" y="140.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.60 (PDF P.87)</text></g><g class="am-node am-node--rect" data-key="E0005 Direct3D  D3D…" data-step="7"><rect class="am-node-shape" x="1166.9" y="14" width="167.4" height="49" rx="3"/><text x="1250.6" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0005 Direct3D D3D…</text><text x="1250.6" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">旁支探索</text></g></g></svg></figure></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-C" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">C</span><h2>主线与旁支分叉拓扑</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 1623 162" width="1623" height="162" role="img" aria-label="流程图：开卷起点、E0001 《WebGL Prog…、E0002 第 2 章核心机制：J…、E0003 场景含 1 个六面贴图…、E0004 为什么 WebGL 底…、E0006 WebGL/OpenG…、E0007 colored_poi…、E0005 Direct3D  D…" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="1"><path class="am-edge" d="M106,81 L126.3,81 Q146.5,81 166.8,81 L187,81" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="130" y="72" width="33" height="18" rx="3"/><text x="146.5" y="81" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="2"><path class="am-edge" d="M354.4,81 L374.6,81 Q394.9,81 415.1,81 L435.4,81" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="378.4" y="72" width="33" height="18" rx="3"/><text x="394.9" y="81" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="3"><path class="am-edge" d="M611.3,81 L631.6,81 Q651.8,81 672.1,81 L692.3,81" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="635.3" y="72" width="33" height="18" rx="3"/><text x="651.8" y="81" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="4"><path class="am-edge" d="M868.2,81 L888.5,81 Q908.7,81 929,81 L949.2,81" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="892.2" y="72" width="33" height="18" rx="3"/><text x="908.7" y="81" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="5"><path class="am-edge" d="M1124.7,110.1 L1144.9,116.8 Q1165.2,123.5 1185.4,123.5 L1205.7,123.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="1148.7" y="114.5" width="33" height="18" rx="3"/><text x="1165.2" y="123.5" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="6"><path class="am-edge" d="M1380,123.5 L1400.3,123.5 Q1420.5,123.5 1440.8,123.5 L1461,123.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="1404" y="114.5" width="33" height="18" rx="3"/><text x="1420.5" y="123.5" text-anchor="middle" dominant-baseline="central">主线</text></g></g><g data-step="7"><path class="am-edge am-edge--dashed" d="M1124.7,51.9 L1144.9,45.2 Q1165.2,38.5 1191.8,38.5 L1218.4,38.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="1148.7" y="29.5" width="33" height="18" rx="3"/><text x="1165.2" y="38.5" text-anchor="middle" dominant-baseline="central">旁支</text></g></g></g><g><g class="am-node am-node--round" data-key="开卷起点" data-step="0"><rect class="am-node-shape" x="14" y="63.5" width="92" height="35" rx="17.5"/><text x="60" y="81" text-anchor="middle" dominant-baseline="central" class="am-node-text">开卷起点</text></g><g class="am-node am-node--rect" data-key="E0001 《WebGL Prog…" data-step="1"><rect class="am-node-shape" x="187" y="56.5" width="167.4" height="49" rx="3"/><text x="270.7" y="74" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0001 《WebGL Prog…</text><text x="270.7" y="89.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.7 (PDF P.34)</text></g><g class="am-node am-node--rect" data-key="E0002 第 2 章核心机制：J…" data-step="2"><rect class="am-node-shape" x="435.4" y="48" width="175.9" height="66" rx="3"/><text x="523.3" y="65.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0002 第 2 章核心机制：</text><text x="523.3" y="82.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">J…</text><text x="523.3" y="98" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.66 (PDF P.9…</text></g><g class="am-node am-node--rect" data-key="E0003 场景含 1 个六面贴图…" data-step="3"><rect class="am-node-shape" x="692.3" y="48" width="175.9" height="66" rx="3"/><text x="780.3" y="65.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0003 场景含 1 个六面贴</text><text x="780.3" y="82.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">图…</text><text x="780.3" y="98" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.38 (PDF P.6…</text></g><g class="am-node am-node--rect" data-key="E0004 为什么 WebGL 底…" data-step="4"><rect class="am-node-shape" x="949.2" y="48" width="175.4" height="66" rx="3"/><text x="1037" y="65.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0004 为什么 WebGL 底</text><text x="1037" y="82.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">…</text><text x="1037" y="98" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.22 (PDF P.4…</text></g><g class="am-node am-node--rect" data-key="E0006 WebGL/OpenG…" data-step="5"><rect class="am-node-shape" x="1205.7" y="99" width="174.4" height="49" rx="3"/><text x="1292.9" y="116.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0006 WebGL/OpenG…</text><text x="1292.9" y="132" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.45 (PDF P.7…</text></g><g class="am-node am-node--rect am-node--hi" data-key="E0007 colored_poi…" data-step="6"><rect class="am-node-shape" x="1461" y="99" width="147.9" height="49" rx="3"/><text x="1535" y="116.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0007 colored_poi…</text><text x="1535" y="132" text-anchor="middle" dominant-baseline="central" class="am-node-sub">书 P.60 (PDF P.8…</text></g><g class="am-node am-node--rect" data-key="E0005 Direct3D  D…" data-step="7"><rect class="am-node-shape" x="1218.4" y="14" width="148.9" height="49" rx="3"/><text x="1292.9" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">E0005 Direct3D D…</text><text x="1292.9" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">旁支探索</text></g></g></svg></figure></div>
+<section class="am-panel" id="panel-C">
+<header class="am-panel-head"><span class="am-panel-id">C</span><h2>主线认知演进时间轴</h2></header>
+<div class="am-panel-body"><ol class="am-timeline am-timeline--v"><li class="am-tl-item"><span class="am-tl-when">书 P.7 (PDF P.34)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0001 《WebGL Programming Guide》全书 1…</span><span class="am-tl-text">全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（Ch5-6）→ 3D 视锥投影、光照与矩阵栈层级（Ch7-9）→ 11 项独…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.66 (PDF P.93)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0002 第 2 章核心机制：JS 如何向双着色器动态传参？为什么点…</span><span class="am-tl-text">attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双着色器传全局一致数据（失败返 null）；每次事件回调上屏后颜色缓冲默认重置…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.38 (PDF P.65)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0003 场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲…</span><span class="am-tl-text">先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 Program/VBO/纹理走完七步流水线（VS→图元裁剪→透视除法→光栅化插…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.22 (PDF P.49)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0004 为什么 WebGL 底层设计成大状态机？是历史原因还是性能…</span><span class="am-tl-text">源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批量绘制免重复传参，负面代价是驱动被迫在 draw 瞬间做延迟全量校验且阻碍多…</span></li><li class="am-tl-item"><span class="am-tl-when">书 P.45 (PDF P.72)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0006 WebGL/OpenGL 位于应用层与驱动层之间，哪些设计…</span><span class="am-tl-text">显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Shader；SIMT 线程束决定 attribute(保底8槽)/unifor…</span></li><li class="am-tl-item am-tl-item--hi"><span class="am-tl-when">书 P.60 (PDF P.87)</span><span class="am-tl-dot"></span><span class="am-tl-title">E0007 colored_points.js 的详细注释与整体双阶段…</span><span class="am-tl-text">补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层坐标翻转、清空重置缓冲与历史点集全量回放。</span></li></ol></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-D" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">D</span><h2>问答沉淀与悬念全量检索表</h2></header>
+<section class="am-panel" id="panel-D">
+<header class="am-panel-head"><span class="am-panel-id">D</span><h2>对话问答与核心推演完整归档</h2></header>
+<div class="am-panel-body"><div class="am-md"><h3><code>E0001</code> [主线沉淀] 《WebGL Programming Guide》全书 10 章与 8 个附录是如何围绕 GPU 渲染管线串联起来的？</h3>
+<ul>
+<li><p>章节：<code>ch01</code> · 位置：书 P.7 (PDF P.34) · 专题图解：<a href="../map/00-book-overview.html">map/00-book-overview.html</a> · Markdown纪要：<a href="../notes/mainline/E0001-webgl-programming-guide-%E5%85%A8%E4%B9%A6-10-%E7%AB%A0%E4%B8%8E-8-%E4%B8%AA.md">notes/mainline/E0001-webgl-programming-guide-全书-10-章与-8-个.md</a></p>
+</li>
+<li><p><strong>核心结论</strong>：全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（Ch5-6）→ 3D 视锥投影、光照与矩阵栈层级（Ch7-9）→ 11 项独立高级渲染配方（Ch10），并由附录 A-G 补齐双缓冲、投影推导、左右手系与逆转置矩阵底层原理。</p>
+</li>
+<li><p><strong>四阶段递进关系</strong>：</p>
+<ol>
+<li><strong>二维管线破冰（Ch1–Ch4）</strong>：先固定 <code>z=0</code> 走通双着色器、<code>attribute/uniform</code>、VBO 五步法与 4×4 变换矩阵及帧动画循环；</li>
+<li><strong>插值与语言深潜（Ch5–Ch6）</strong>：揭开顶点与片元着色器之间的光栅化重心插值、<code>varying</code>、交错步长缓冲区、多纹理单元及 GLSL ES 类型精度体系；</li>
+<li><strong>三维核心与光影骨骼（Ch7–Ch9）</strong>：引入相机 <code>lookAt</code> 视图矩阵、正交/透视投影、Z-Buffer 深度测试、IBO 索引立方体、平行光/点光源/逆转置法线矩阵，以及矩阵栈骨骼层级建模；</li>
+<li><strong>工程百宝箱与数学附录（Ch10 &amp; App.A–H）</strong>：11 个独立高级渲染配方（拾取、HUD、雾、圆点、Alpha 混合、切换 Program、FBO、Shadow Map、OBJ 加载、Context Lost），配合附录补齐双缓冲、投影推导、左右手系与逆转置矩阵证明。</li>
+</ol>
+</li>
+</ul>
+<h3><code>E0002</code> [主线沉淀] 第 2 章核心机制：JS 如何向双着色器动态传参？为什么点击画点必须用数组保存所有历史点并每次重绘？</h3>
+<ul>
+<li><p>章节：<code>ch02</code> · 位置：书 P.66 (PDF P.93) · 专题图解：<a href="../map/chapters/ch02-first-step-webgl.html">map/chapters/ch02-first-step-webgl.html</a> · 随书实验：<code>labs/ch02-colored-points</code> · Markdown纪要：<a href="../notes/mainline/E0002-%E7%AC%AC-2-%E7%AB%A0%E6%A0%B8%E5%BF%83%E6%9C%BA%E5%88%B6-js-%E5%A6%82%E4%BD%95%E5%90%91%E5%8F%8C%E7%9D%80%E8%89%B2%E5%99%A8%E5%8A%A8%E6%80%81%E4%BC%A0%E5%8F%82-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%82%B9%E5%87%BB%E7%94%BB%E7%82%B9%E5%BF%85%E9%A1%BB%E7%94%A8%E6%95%B0.md">notes/mainline/E0002-第-2-章核心机制-js-如何向双着色器动态传参-为什么点击画点必须用数.md</a></p>
+</li>
+<li><p><strong>核心结论</strong>：attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双着色器传全局一致数据（失败返 null）；每次事件回调上屏后颜色缓冲默认重置为 (0,0,0,0)，因此必须全量重绘。</p>
+</li>
+<li><p><strong>五步递进链</strong>：<code>HelloCanvas</code>（清颜色缓冲）→ <code>HelloPoint1</code>（硬编码 VS/FS 与齐次坐标）→ <code>HelloPoint2</code>（<code>attribute</code> 传逐顶点坐标）→ <code>ClickedPoints</code>（窗口转 <code>[-1,1]</code> 裁剪空间并翻转 Y 轴）→ <code>ColoredPoints</code>（<code>uniform</code> 向片元着色器传颜色）。</p>
+</li>
+<li><p><strong>两处关键原书勘误与避坑</strong>：</p>
+<ol>
+<li><strong>书 P.51 宽高写反 Bug</strong>：<code>ClickedPoints.js</code> 将 <code>x</code> 除以 <code>height/2</code>、<code>y</code> 除以 <code>width/2</code>，非正方形画布下点击偏移（书 P.60 已修正）；</li>
+<li><strong>书 P.63/P.65 API 陷阱</strong>：<code>getAttribLocation</code> 失败返回 <code>-1</code>（用 <code>&lt; 0</code> 判断），而 <code>getUniformLocation</code> 失败返回 <code>null</code>（JS 中 <code>null &lt; 0</code> 为 <code>false</code>，必须用 <code>!loc</code> 判断）；且对 <code>uniform vec4</code> 调 <code>uniform3f</code> 会报 <code>INVALID_OPERATION</code>，不会像 <code>vertexAttrib3f</code> 那样自动补 <code>1.0</code>。</li>
+</ol>
+</li>
+<li><p><strong>缓冲区重置实验（书 P.57）</strong>：每次事件结束合成上屏后，颜色缓冲默认重置为透明黑 <code>(0,0,0,0)</code>；若注释掉 <code>gl.clear</code>，画布会变透明透出网页白底。</p>
+</li>
+</ul>
+<h3><code>E0003</code> [主线沉淀] 场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲染管线完整工作流程是什么？</h3>
+<ul>
+<li><p>章节：<code>ch02</code> · 位置：书 P.38 (PDF P.65) · 专题图解：<a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">map/chapters/ch02-q1-q3-pipeline-state-hardware.html</a> · Markdown纪要：<a href="../notes/mainline/E0003-%E5%9C%BA%E6%99%AF%E5%90%AB-1-%E4%B8%AA%E5%85%AD%E9%9D%A2%E8%B4%B4%E5%9B%BE%E7%BA%A2%E7%AB%8B%E6%96%B9%E4%BD%93%E4%B8%8E-1-%E4%B8%AA%E6%97%A0%E8%B4%B4%E5%9B%BE%E7%BB%BF%E7%90%83%E4%BD%93%E6%97%B6-%E6%B8%B2%E6%9F%93%E7%AE%A1%E7%BA%BF%E5%AE%8C%E6%95%B4%E5%B7%A5%E4%BD%9C.md">notes/mainline/E0003-场景含-1-个六面贴图红立方体与-1-个无贴图绿球体时-渲染管线完整工作.md</a></p>
+</li>
+<li><p><strong>核心结论</strong>：先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 Program/VBO/纹理走完七步流水线（VS→图元裁剪→透视除法→光栅化插值→FS→ROP），由深度缓冲逐像素裁决前后遮挡。</p>
+</li>
+<li><p><strong>一帧全局双 Draw Call 调度</strong>：</p>
+<ol>
+<li><strong>帧初始化</strong>：<code>gl.enable(gl.DEPTH_TEST)</code> 开启深度测试，调 <code>gl.clear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT)</code> 清背景色并将深度缓冲全置为 <code>1.0</code>，计算相机 <code>View</code> 与 <code>Proj</code> 矩阵。</li>
+<li><strong>Draw Call #1（红贴图立方体）</strong>：激活带贴图 <code>Program</code>，绑定立方体 24 独立顶点 VBO/36 索引 IBO（8 个角点因三面法线与 UV 不同需拆为 24 顶点），绑定六面纹理图集（Texture Atlas，或分 6 面绑定绘制），上传立方体 <code>u_MVP</code> 与红色基色。</li>
+<li><strong>Draw Call #2（绿纯色球体）</strong>：切换至无采样器的纯色光照 <code>Program</code>，改绑球体经纬网格 VBO/IBO，上传球体 <code>u_MVP</code> 与绿色 <code>u_BaseColor</code>。</li>
+</ol>
+</li>
+<li><p><strong>单次 Draw Call 内 GPU 七步流水线</strong>：① 顶点拾取 → ② 顶点着色器（乘 <code>MVP</code> 输出齐次裁剪坐标，转发 UV/法线）→ ③ 图元装配与视锥裁剪 → ④ 透视除法 <code>(x/w,y/w,z/w)</code>、背面剔除与视口像素映射 → ⑤ 光栅化器扫描像素并透视校正插值 <code>varying</code> → ⑥ 片元着色器（立方体 <code>texture2D * 红</code> vs 球体纯绿漫反射）→ ⑦ ROP 硬件执行 Z-Test 逐像素比较深度 <code>z</code>，近者覆盖颜色与深度缓冲，远者直接丢弃，最终由浏览器合成上屏。</p>
+</li>
+</ul>
+<h3><code>E0004</code> [主线沉淀] 为什么 WebGL 底层设计成大状态机？是历史原因还是性能考虑？</h3>
+<ul>
+<li><p>章节：<code>ch02</code> · 位置：书 P.22 (PDF P.49) · 专题图解：<a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">map/chapters/ch02-q1-q3-pipeline-state-hardware.html</a> · Markdown纪要：<a href="../notes/mainline/E0004-%E4%B8%BA%E4%BB%80%E4%B9%88-webgl-%E5%BA%95%E5%B1%82%E8%AE%BE%E8%AE%A1%E6%88%90%E5%A4%A7%E7%8A%B6%E6%80%81%E6%9C%BA-%E6%98%AF%E5%8E%86%E5%8F%B2%E5%8E%9F%E5%9B%A0%E8%BF%98%E6%98%AF%E6%80%A7%E8%83%BD%E8%80%83%E8%99%91.md">notes/mainline/E0004-为什么-webgl-底层设计成大状态机-是历史原因还是性能考虑.md</a></p>
+</li>
+<li><p><strong>核心结论</strong>：源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批量绘制免重复传参，负面代价是驱动被迫在 draw 瞬间做延迟全量校验且阻碍多线程录制。</p>
+</li>
+<li><p><strong>状态机本质</strong>：<code>gl</code> 上下文内部持有全局状态表（当前 <code>Program</code>、<code>ARRAY_BUFFER</code>、激活纹理槽、深度测试开关、<code>clearColor</code> 等）。<code>bind* / useProgram / enable</code> 只是拨动插槽开关且持久驻留，<code>drawArrays/drawElements</code> 不接管线参数，而是按调用瞬间的整张状态表快照触发绘制。</p>
+</li>
+<li><p><strong>历史成因</strong>：源于 1992 年 SGI OpenGL 客户端/服务端（X11/GLX）网络传输架构，只发状态增量（Delta）可大幅压缩指令流带宽，且直接对应早期图形硬件的物理锁存控制寄存器。</p>
+</li>
+<li><p><strong>性能双刃剑</strong>：正面是同材质百余物体共享 Program/贴图时免去重复传参与跨语言封送开销；负面是现代 GPU 需把状态与 Shader 联合编译，而状态机允许在 <code>draw</code> 前一微秒任意单点篡改开关，迫使驱动在每次 <code>draw</code> 热路径做**延迟全量校验（Deferred Validation）**甚至临时重编译变体，且全局单可变上下文阻碍多核 CPU 并行录制命令。</p>
+</li>
+</ul>
+<h3><code>E0005</code> [旁支探索（分叉自 E0004）] Direct3D (D3D) 也是大状态机设计吗？</h3>
+<ul>
+<li><p>章节：<code>ch02</code> · 位置：书 P.22 (PDF P.49) · 专题图解：<a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">map/chapters/ch02-q1-q3-pipeline-state-hardware.html</a> · Markdown纪要：<a href="../notes/side-branches/E0005-direct3d-d3d-%E4%B9%9F%E6%98%AF%E5%A4%A7%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1%E5%90%97.md">notes/side-branches/E0005-direct3d-d3d-也是大状态机设计吗.md</a></p>
+</li>
+<li><p><strong>核心结论</strong>：D3D9 同样是细粒度大状态机；D3D10/11 演进为四大不可变状态块半状态机；D3D12/Vulkan/WebGPU 彻底废除全局可变状态机，改用预烘烤 PSO 与多线程命令列表。</p>
+</li>
+<li><p><strong>第一代（D3D9 及更早，~2002）</strong>：与传统 OpenGL 完全一样，也是细粒度全局大状态机（上百个散装 <code>SetRenderState</code> 开关）。</p>
+</li>
+<li><p><strong>第二代（D3D10 / D3D11，2006–2009）</strong>：演进为“半状态机”——将零散开关按硬件模块打包成 4 个创建后不可变的状态对象（<code>InputLayout</code>、<code>RasterizerState</code>、<code>BlendState</code>、<code>DepthStencilState</code>），大幅降低驱动校验成本，但 <code>ImmediateContext</code> 仍保留全局插槽绑定。</p>
+</li>
+<li><p><strong>第三代（D3D12 / Vulkan / Metal / WebGPU，2015–至今）</strong>：彻底废除全局可变状态机！在初始化期将着色器、顶点布局、混合、深度格式一次性预烘烤进不可变的 <strong>PSO（Pipeline State Object / <code>GPURenderPipeline</code>）</strong>，由多核线程各自在独立的 <strong>Command List / <code>GPURenderPassEncoder</code></strong> 中无锁并行录制绘制指令。</p>
+</li>
+</ul>
+<h3><code>E0006</code> [主线沉淀] WebGL/OpenGL 位于应用层与驱动层之间，哪些设计与 GPU 物理硬件强相关？</h3>
+<ul>
+<li>章节：<code>ch02</code> · 位置：书 P.45 (PDF P.72) · 专题图解：<a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">map/chapters/ch02-q1-q3-pipeline-state-hardware.html</a> · Markdown纪要：<a href="../notes/mainline/E0006-webgl-opengl-%E4%BD%8D%E4%BA%8E%E5%BA%94%E7%94%A8%E5%B1%82%E4%B8%8E%E9%A9%B1%E5%8A%A8%E5%B1%82%E4%B9%8B%E9%97%B4-%E5%93%AA%E4%BA%9B%E8%AE%BE%E8%AE%A1%E4%B8%8E-gpu-%E7%89%A9.md">notes/mainline/E0006-webgl-opengl-位于应用层与驱动层之间-哪些设计与-gpu-物.md</a></li>
+<li><strong>核心结论</strong>：显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Shader；SIMT 线程束决定 attribute(保底8槽)/uniform 分离；专用硅片决定三角形光栅化、TMU 纹理槽、ROP 深度混合开关与异步命令队列。</li>
+</ul>
+<ol>
+<li><strong>显存隔离与 DMA 传输</strong> → 淘汰普通 JS 双精度盒装数组，强制用紧凑连续 32 位 <code>Float32Array</code> + <code>VBO</code> 常驻 VRAM（<code>STATIC_DRAW</code> 为显存池分配提示）。</li>
+<li><strong>多厂商异构 GPU 机器码（ISA）</strong> → 无法下发通用二进制码，只能传 GLSL 源码经浏览器 ANGLE 校验转译后由本机显卡驱动实时编译。</li>
+<li><strong>SIMT 线程束锁步执行与物理寄存器限制</strong> → <code>uniform</code> 走全核广播只读常量缓存，<code>attribute</code> 占每线程私有输入寄存器（故 WebGL 保底仅 8 个槽位，书 P.45），且动态 <code>if-else</code> 会触发线程束分支发散双跑代价。</li>
+<li><strong>专用凸三角形边函数与 <code>2×2 Quad</code> 光栅硅片</strong> → 原生只支持点/线/三角形（三点必共面且必凸），硬件自动重心插值 <code>varying</code> 并以 <code>2×2</code> 像素组差分求导选 Mipmap。</li>
+<li><strong>专用纹理单元（TMU）与莫顿码 Z-Order 分块缓存</strong> → 决定 <code>TEXTURE0..7</code> 并发槽上限，以及早期硬件用位移代替乘除带来的 WebGL 1.0 “2 的幂贴图”Mipmap/平铺限制。</li>
+<li><strong>末端 ROP 原子硬件与移动端 TBDR 片上块内存</strong> → 防数千并发片元写同像素竞争，故深度与混合做成固定硬件开关；且每帧 <code>gl.clear</code> 可免除手机 TBDR GPU 从慢显存回读旧 Tile。</li>
+<li><strong>CPU→GPU 异步命令环形队列</strong> → <code>drawArrays</code> 入队即返不阻塞，报错用异步 <code>getError</code>，而 <code>readPixels</code> 会强迫流水线排空停顿（Stall）。</li>
+</ol>
+<h3><code>E0007</code> [主线沉淀] colored_points.js 的详细注释与整体双阶段执行流程</h3>
+<ul>
+<li><p>章节：<code>ch02</code> · 位置：书 P.60 (PDF P.87) · 专题图解：<a href="../map/chapters/ch02-q4-colored-points-diagram.html">map/chapters/ch02-q4-colored-points-diagram.html</a> · 随书实验：<code>labs/ch02-colored-points</code> · Markdown纪要：<a href="../notes/mainline/E0007-colored_points-js-%E7%9A%84%E8%AF%A6%E7%BB%86%E6%B3%A8%E9%87%8A%E4%B8%8E%E6%95%B4%E4%BD%93%E5%8F%8C%E9%98%B6%E6%AE%B5%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.md">notes/mainline/E0007-colored_points-js-的详细注释与整体双阶段执行流程.md</a></p>
+</li>
+<li><p><strong>核心结论</strong>：补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层坐标翻转、清空重置缓冲与历史点集全量回放。</p>
+</li>
+<li><p><strong>源码详注升级</strong>：已在 <code>labs/ch02-colored-points/colored_points.js</code> 补全 120 行逐段中文注释（覆盖 GLSL 精度与内置寄存器、非正方形画布三层坐标翻转公式、7 步着色器编译链接内幕、<code>-1</code> vs <code>null</code> 非对称判空、闭包捕获与全量历史点回放）。</p>
+</li>
+<li><p><strong>承上启下伏笔</strong>：当前点击 <math dir="ltr" data-am-tex="$N$"><mi>N</mi></math> 个点需在 JS 循环调用 <math dir="ltr" data-am-tex="$N$"><mi>N</mi></math> 次 <code>vertexAttrib3f</code> + <math dir="ltr" data-am-tex="$N$"><mi>N</mi></math> 次 <code>drawArrays</code>；当顶点数升至成千上万时必须改用第 3 章的 <strong>VBO 缓冲区对象</strong> 一次性提交显存并单次 <code>drawArrays</code> 绘制。</p>
+</li>
+</ul>
+</div></div>
+</section>
+<section class="am-panel" id="panel-E">
+<header class="am-panel-head"><span class="am-panel-id">E</span><h2>全量结论与悬念检索表</h2></header>
 <div class="am-panel-body"><div class="am-md"><div class="am-table-controls" hidden><label class="am-table-filter"><span>筛选表格</span><input type="search" data-am-table-filter aria-label="筛选表格"></label></div><div class="am-table-wrap"><table data-am-table="sort filter">
 <thead>
 <tr>
@@ -1116,70 +1606,70 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 <td><code>E0001</code></td>
 <td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">主线沉淀</span></span></td>
 <td>书 P.7 (PDF P.34)</td>
-<td>《WebGL Programming Guide》全书 10…</td>
-<td>全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（… · <code>map/00-book-overview.html</code></td>
+<td>《WebGL Programming Guide》全书 10 章与 8 个附录是如何围绕 GP…</td>
+<td>全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（Ch5-6）→ 3D 视锥投影、光照与矩阵栈层级（Ch7-9）→ 11 项独立高级渲染配方（Ch10），并由附录 A-G 补齐双缓冲、投影推导、左右手系与逆转置矩阵底层原理。 · <a href="../map/00-book-overview.html">图解</a></td>
 </tr>
 <tr>
 <td><code>E0002</code></td>
 <td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">主线沉淀</span></span></td>
 <td>书 P.66 (PDF P.93)</td>
-<td>第 2 章核心机制：JS 如何向双着色器动态传参？为什么点击画…</td>
-<td>attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双… · <code>map/chapters/ch02-first-step-webgl.html</code> <code>labs/ch02-colored-points</code></td>
+<td>第 2 章核心机制：JS 如何向双着色器动态传参？为什么点击画点必须用数组保存所有历史点并每次…</td>
+<td>attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双着色器传全局一致数据（失败返 null）；每次事件回调上屏后颜色缓冲默认重置为 (0,0,0,0)，因此必须全量重绘。 · <a href="../map/chapters/ch02-first-step-webgl.html">图解</a> <code>labs/ch02-colored-points</code></td>
 </tr>
 <tr>
 <td><code>E0003</code></td>
 <td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">主线沉淀</span></span></td>
 <td>书 P.38 (PDF P.65)</td>
-<td>场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲染管…</td>
-<td>先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 P… · <code>map/chapters/ch02-q1-q3-pipeline-state-hardware.html</code></td>
+<td>场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲染管线完整工作流程是什么？</td>
+<td>先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 Program/VBO/纹理走完七步流水线（VS→图元裁剪→透视除法→光栅化插值→FS→ROP），由深度缓冲逐像素裁决前后遮挡。 · <a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">图解</a></td>
 </tr>
 <tr>
 <td><code>E0004</code></td>
 <td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">主线沉淀</span></span></td>
 <td>书 P.22 (PDF P.49)</td>
 <td>为什么 WebGL 底层设计成大状态机？是历史原因还是性能考虑？</td>
-<td>源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批… · <code>map/chapters/ch02-q1-q3-pipeline-state-hardware.html</code></td>
+<td>源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批量绘制免重复传参，负面代价是驱动被迫在 draw 瞬间做延迟全量校验且阻碍多线程录制。 · <a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">图解</a></td>
 </tr>
 <tr>
 <td><code>E0005</code></td>
 <td><span class="am-status am-status--no"><span class="am-status-icon" aria-hidden="true">✗</span><span class="am-status-text">旁支归档</span></span></td>
 <td>书 P.22 (PDF P.49)</td>
 <td>Direct3D (D3D) 也是大状态机设计吗？</td>
-<td>D3D9 同样是细粒度大状态机；D3D10/11 演进为四大不可变状态块半状态机；… · <code>map/chapters/ch02-q1-q3-pipeline-state-hardware.html</code></td>
+<td>D3D9 同样是细粒度大状态机；D3D10/11 演进为四大不可变状态块半状态机；D3D12/Vulkan/WebGPU 彻底废除全局可变状态机，改用预烘烤 PSO 与多线程命令列表。 · <a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">图解</a></td>
 </tr>
 <tr>
 <td><code>E0006</code></td>
 <td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">主线沉淀</span></span></td>
 <td>书 P.45 (PDF P.72)</td>
-<td>WebGL/OpenGL 位于应用层与驱动层之间，哪些设计与…</td>
-<td>显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Sh… · <code>map/chapters/ch02-q1-q3-pipeline-state-hardware.html</code></td>
+<td>WebGL/OpenGL 位于应用层与驱动层之间，哪些设计与 GPU 物理硬件强相关？</td>
+<td>显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Shader；SIMT 线程束决定 attribute(保底8槽)/uniform 分离；专用硅片决定三角形光栅化、TMU 纹理槽、ROP 深度混合开关与异步命令队列。 · <a href="../map/chapters/ch02-q1-q3-pipeline-state-hardware.html">图解</a></td>
 </tr>
 <tr>
 <td><code>E0007</code></td>
 <td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">主线沉淀</span></span></td>
 <td>书 P.60 (PDF P.87)</td>
-<td>colored_points.js 的详细注释与整体双阶段执行…</td>
-<td>补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层… · <code>map/chapters/ch02-q4-colored-points-diagram.html</code> <code>labs/ch02-colored-points</code></td>
+<td>colored_points.js 的详细注释与整体双阶段执行流程</td>
+<td>补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层坐标翻转、清空重置缓冲与历史点集全量回放。 · <a href="../map/chapters/ch02-q4-colored-points-diagram.html">图解</a> <code>labs/ch02-colored-points</code></td>
 </tr>
 <tr>
 <td><code>Q001</code></td>
 <td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">待解悬念</span></span></td>
 <td>书 P.30 (PDF P.57)</td>
-<td>辅助函数 initShaders() 内部到底如何把 GLSL…</td>
+<td>辅助函数 initShaders() 内部到底如何把 GLSL 字符串编译链接成 GPU 可执行程序？（后文 Ch9.2 书P.344 揭秘）</td>
 <td>等待后续章节揭晓</td>
 </tr>
 <tr>
 <td><code>Q002</code></td>
 <td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">待解悬念</span></span></td>
 <td>书 P.38 (PDF P.65)</td>
-<td>WebGL 裁剪空间与世界空间到底是左手系还是右手系？（后文…</td>
+<td>WebGL 裁剪空间与世界空间到底是左手系还是右手系？（后文 Ch7 与 Appendix D 书P.455 揭秘）</td>
 <td>等待后续章节揭晓</td>
 </tr>
 <tr>
 <td><code>Q003</code></td>
 <td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">待解悬念</span></span></td>
 <td>书 P.310 (PDF P.337)</td>
-<td>模型发生非均匀缩放或旋转后，为什么法向量不能直接乘模型矩阵，而…</td>
+<td>模型发生非均匀缩放或旋转后，为什么法向量不能直接乘模型矩阵，而要乘逆转置矩阵？（Ch8 与 Appendix E 书P.465 揭秘）</td>
 <td>等待后续章节揭晓</td>
 </tr>
 </tbody></table></div>
@@ -1204,17 +1694,17 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 </div>
 </div>
 <textarea id="am-source" hidden readonly aria-hidden="true">---
-template: sheet
+template: doc
 theme: blueprint
+style: off
 lang: zh
 title: 《WebGL Programming Guide》对话阅读时间线
-subtitle: 主线认知演进、旁支分叉拓扑与悬念追踪看板
+subtitle: 主线认知演进 · 旁支分叉拓扑 · 对话问答完整归档 · 悬念追踪
 file: reading-timeline
-cols: 3
 ---
 当前读至 书 P.67 (PDF P.94)，累计沉淀 6 条主线结论与 1 条支线探索。
 
-## A 阅读现场总览 {span=3}
+## A 阅读现场总览与导航门户
 ```kv cols=2
 * 书名: 《WebGL Programming Guide》
 体裁: 技术 / 工程 / 架构
@@ -1223,47 +1713,119 @@ cols: 3
 待解悬念: 3 个
 ```
 
+- 全书脉络总图：[打开 map/00-book-overview.html](../map/00-book-overview.html)
+- 概念词典与人物档案：[打开 notes/glossary-and-cast.md](../notes/glossary-and-cast.md)
+- 最新现场恢复快照：[打开 handoffs/LATEST.md](../handoffs/LATEST.md)
+
 ```limits
 已读章节 | 2 / 11 | 章
 PDF 页码进度 | 94 / 544 | 页
 ```
 
-## B 主线认知演进时间线 {span=3}
-```timeline v
-书 P.7 (PDF P.34) | E0001 《WebGL Programming… | 全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理…
-书 P.66 (PDF P.93) | E0002 第 2 章核心机制：JS 如何向双着色… | attribute 向顶点着色器传逐顶点数据（失败返 -1），unif…
-书 P.38 (PDF P.65) | E0003 场景含 1 个六面贴图红立方体与 1… | 先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次…
-书 P.22 (PDF P.49) | E0004 为什么 WebGL 底层设计成大状态机… | 源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收…
-书 P.45 (PDF P.72) | E0006 WebGL/OpenGL 位于应用层与… | 显存隔离决定 Float32Array+VBO；异构 ISA 决定运行…
-*书 P.60 (PDF P.87) | E0007 colored_points.js 的… | 补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以…
-```
-
-## C 主线与旁支分叉拓扑 {span=3}
+## B 主线与旁支分叉拓扑图
 ```flow LR
 (开卷起点)
-(开卷起点) -&gt; [E0001 《WebGL Prog… | 书 P.7 (PDF P.34)]: 主线
-[E0001 《WebGL Prog…] -&gt; [E0002 第 2 章核心机制：J… | 书 P.66 (PDF P.9…]: 主线
-[E0002 第 2 章核心机制：J…] -&gt; [E0003 场景含 1 个六面贴图… | 书 P.38 (PDF P.6…]: 主线
-[E0003 场景含 1 个六面贴图…] -&gt; [E0004 为什么 WebGL 底… | 书 P.22 (PDF P.4…]: 主线
-[E0004 为什么 WebGL 底…] -&gt; [E0006 WebGL/OpenG… | 书 P.45 (PDF P.7…]: 主线
-[E0006 WebGL/OpenG…] -&gt; *[E0007 colored_poi… | 书 P.60 (PDF P.8…]: 主线
-[E0004 为什么 WebGL 底…] --&gt; [E0005 Direct3D  D… | 旁支探索]: 旁支
+(开卷起点) -&gt; [E0001 《WebGL Progra… | 书 P.7 (PDF P.34)]: 主线
+[E0001 《WebGL Progra…] -&gt; [E0002 第 2 章核心机制：JS… | 书 P.66 (PDF P.93)]: 主线
+[E0002 第 2 章核心机制：JS…] -&gt; [E0003 场景含 1 个六面贴图红立… | 书 P.38 (PDF P.65)]: 主线
+[E0003 场景含 1 个六面贴图红立…] -&gt; [E0004 为什么 WebGL 底层设… | 书 P.22 (PDF P.49)]: 主线
+[E0004 为什么 WebGL 底层设…] -&gt; [E0006 WebGL/OpenGL… | 书 P.45 (PDF P.72)]: 主线
+[E0006 WebGL/OpenGL…] -&gt; *[E0007 colored_point… | 书 P.60 (PDF P.87)]: 主线
+[E0004 为什么 WebGL 底层设…] --&gt; [E0005 Direct3D  D3D… | 旁支探索]: 旁支
 ```
 
-## D 问答沉淀与悬念全量检索表 {span=3}
+## C 主线认知演进时间轴
+```timeline v
+书 P.7 (PDF P.34) | E0001 《WebGL Programming Guide》全书 1… | 全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（Ch5-6）→ 3D 视锥投影、光照与矩阵栈层级（Ch7-9）→ 11 项独…
+书 P.66 (PDF P.93) | E0002 第 2 章核心机制：JS 如何向双着色器动态传参？为什么点… | attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双着色器传全局一致数据（失败返 null）；每次事件回调上屏后颜色缓冲默认重置…
+书 P.38 (PDF P.65) | E0003 场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲… | 先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 Program/VBO/纹理走完七步流水线（VS→图元裁剪→透视除法→光栅化插…
+书 P.22 (PDF P.49) | E0004 为什么 WebGL 底层设计成大状态机？是历史原因还是性能… | 源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批量绘制免重复传参，负面代价是驱动被迫在 draw 瞬间做延迟全量校验且阻碍多…
+书 P.45 (PDF P.72) | E0006 WebGL/OpenGL 位于应用层与驱动层之间，哪些设计… | 显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Shader；SIMT 线程束决定 attribute(保底8槽)/unifor…
+*书 P.60 (PDF P.87) | E0007 colored_points.js 的详细注释与整体双阶段… | 补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层坐标翻转、清空重置缓冲与历史点集全量回放。
+```
+
+## D 对话问答与核心推演完整归档
+
+### `E0001` [主线沉淀] 《WebGL Programming Guide》全书 10 章与 8 个附录是如何围绕 GPU 渲染管线串联起来的？
+- 章节：`ch01` · 位置：书 P.7 (PDF P.34) · 专题图解：[map/00-book-overview.html](../map/00-book-overview.html) · Markdown纪要：[notes/mainline/E0001-webgl-programming-guide-全书-10-章与-8-个.md](../notes/mainline/E0001-webgl-programming-guide-全书-10-章与-8-个.md)
+- **核心结论**：全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（Ch5-6）→ 3D 视锥投影、光照与矩阵栈层级（Ch7-9）→ 11 项独立高级渲染配方（Ch10），并由附录 A-G 补齐双缓冲、投影推导、左右手系与逆转置矩阵底层原理。
+
+- **四阶段递进关系**：
+  1. **二维管线破冰（Ch1–Ch4）**：先固定 `z=0` 走通双着色器、`attribute/uniform`、VBO 五步法与 4×4 变换矩阵及帧动画循环；
+  2. **插值与语言深潜（Ch5–Ch6）**：揭开顶点与片元着色器之间的光栅化重心插值、`varying`、交错步长缓冲区、多纹理单元及 GLSL ES 类型精度体系；
+  3. **三维核心与光影骨骼（Ch7–Ch9）**：引入相机 `lookAt` 视图矩阵、正交/透视投影、Z-Buffer 深度测试、IBO 索引立方体、平行光/点光源/逆转置法线矩阵，以及矩阵栈骨骼层级建模；
+  4. **工程百宝箱与数学附录（Ch10 &amp; App.A–H）**：11 个独立高级渲染配方（拾取、HUD、雾、圆点、Alpha 混合、切换 Program、FBO、Shadow Map、OBJ 加载、Context Lost），配合附录补齐双缓冲、投影推导、左右手系与逆转置矩阵证明。
+
+### `E0002` [主线沉淀] 第 2 章核心机制：JS 如何向双着色器动态传参？为什么点击画点必须用数组保存所有历史点并每次重绘？
+- 章节：`ch02` · 位置：书 P.66 (PDF P.93) · 专题图解：[map/chapters/ch02-first-step-webgl.html](../map/chapters/ch02-first-step-webgl.html) · 随书实验：`labs/ch02-colored-points` · Markdown纪要：[notes/mainline/E0002-第-2-章核心机制-js-如何向双着色器动态传参-为什么点击画点必须用数.md](../notes/mainline/E0002-第-2-章核心机制-js-如何向双着色器动态传参-为什么点击画点必须用数.md)
+- **核心结论**：attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双着色器传全局一致数据（失败返 null）；每次事件回调上屏后颜色缓冲默认重置为 (0,0,0,0)，因此必须全量重绘。
+
+- **五步递进链**：`HelloCanvas`（清颜色缓冲）→ `HelloPoint1`（硬编码 VS/FS 与齐次坐标）→ `HelloPoint2`（`attribute` 传逐顶点坐标）→ `ClickedPoints`（窗口转 `[-1,1]` 裁剪空间并翻转 Y 轴）→ `ColoredPoints`（`uniform` 向片元着色器传颜色）。
+- **两处关键原书勘误与避坑**：
+  1. **书 P.51 宽高写反 Bug**：`ClickedPoints.js` 将 `x` 除以 `height/2`、`y` 除以 `width/2`，非正方形画布下点击偏移（书 P.60 已修正）；
+  2. **书 P.63/P.65 API 陷阱**：`getAttribLocation` 失败返回 `-1`（用 `&lt; 0` 判断），而 `getUniformLocation` 失败返回 `null`（JS 中 `null &lt; 0` 为 `false`，必须用 `!loc` 判断）；且对 `uniform vec4` 调 `uniform3f` 会报 `INVALID_OPERATION`，不会像 `vertexAttrib3f` 那样自动补 `1.0`。
+- **缓冲区重置实验（书 P.57）**：每次事件结束合成上屏后，颜色缓冲默认重置为透明黑 `(0,0,0,0)`；若注释掉 `gl.clear`，画布会变透明透出网页白底。
+
+### `E0003` [主线沉淀] 场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲染管线完整工作流程是什么？
+- 章节：`ch02` · 位置：书 P.38 (PDF P.65) · 专题图解：[map/chapters/ch02-q1-q3-pipeline-state-hardware.html](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) · Markdown纪要：[notes/mainline/E0003-场景含-1-个六面贴图红立方体与-1-个无贴图绿球体时-渲染管线完整工作.md](../notes/mainline/E0003-场景含-1-个六面贴图红立方体与-1-个无贴图绿球体时-渲染管线完整工作.md)
+- **核心结论**：先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 Program/VBO/纹理走完七步流水线（VS→图元裁剪→透视除法→光栅化插值→FS→ROP），由深度缓冲逐像素裁决前后遮挡。
+
+- **一帧全局双 Draw Call 调度**：
+  1. **帧初始化**：`gl.enable(gl.DEPTH_TEST)` 开启深度测试，调 `gl.clear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT)` 清背景色并将深度缓冲全置为 `1.0`，计算相机 `View` 与 `Proj` 矩阵。
+  2. **Draw Call #1（红贴图立方体）**：激活带贴图 `Program`，绑定立方体 24 独立顶点 VBO/36 索引 IBO（8 个角点因三面法线与 UV 不同需拆为 24 顶点），绑定六面纹理图集（Texture Atlas，或分 6 面绑定绘制），上传立方体 `u_MVP` 与红色基色。
+  3. **Draw Call #2（绿纯色球体）**：切换至无采样器的纯色光照 `Program`，改绑球体经纬网格 VBO/IBO，上传球体 `u_MVP` 与绿色 `u_BaseColor`。
+- **单次 Draw Call 内 GPU 七步流水线**：① 顶点拾取 → ② 顶点着色器（乘 `MVP` 输出齐次裁剪坐标，转发 UV/法线）→ ③ 图元装配与视锥裁剪 → ④ 透视除法 `(x/w,y/w,z/w)`、背面剔除与视口像素映射 → ⑤ 光栅化器扫描像素并透视校正插值 `varying` → ⑥ 片元着色器（立方体 `texture2D * 红` vs 球体纯绿漫反射）→ ⑦ ROP 硬件执行 Z-Test 逐像素比较深度 `z`，近者覆盖颜色与深度缓冲，远者直接丢弃，最终由浏览器合成上屏。
+
+### `E0004` [主线沉淀] 为什么 WebGL 底层设计成大状态机？是历史原因还是性能考虑？
+- 章节：`ch02` · 位置：书 P.22 (PDF P.49) · 专题图解：[map/chapters/ch02-q1-q3-pipeline-state-hardware.html](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) · Markdown纪要：[notes/mainline/E0004-为什么-webgl-底层设计成大状态机-是历史原因还是性能考虑.md](../notes/mainline/E0004-为什么-webgl-底层设计成大状态机-是历史原因还是性能考虑.md)
+- **核心结论**：源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批量绘制免重复传参，负面代价是驱动被迫在 draw 瞬间做延迟全量校验且阻碍多线程录制。
+
+- **状态机本质**：`gl` 上下文内部持有全局状态表（当前 `Program`、`ARRAY_BUFFER`、激活纹理槽、深度测试开关、`clearColor` 等）。`bind* / useProgram / enable` 只是拨动插槽开关且持久驻留，`drawArrays/drawElements` 不接管线参数，而是按调用瞬间的整张状态表快照触发绘制。
+- **历史成因**：源于 1992 年 SGI OpenGL 客户端/服务端（X11/GLX）网络传输架构，只发状态增量（Delta）可大幅压缩指令流带宽，且直接对应早期图形硬件的物理锁存控制寄存器。
+- **性能双刃剑**：正面是同材质百余物体共享 Program/贴图时免去重复传参与跨语言封送开销；负面是现代 GPU 需把状态与 Shader 联合编译，而状态机允许在 `draw` 前一微秒任意单点篡改开关，迫使驱动在每次 `draw` 热路径做**延迟全量校验（Deferred Validation）**甚至临时重编译变体，且全局单可变上下文阻碍多核 CPU 并行录制命令。
+
+### `E0005` [旁支探索（分叉自 E0004）] Direct3D (D3D) 也是大状态机设计吗？
+- 章节：`ch02` · 位置：书 P.22 (PDF P.49) · 专题图解：[map/chapters/ch02-q1-q3-pipeline-state-hardware.html](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) · Markdown纪要：[notes/side-branches/E0005-direct3d-d3d-也是大状态机设计吗.md](../notes/side-branches/E0005-direct3d-d3d-也是大状态机设计吗.md)
+- **核心结论**：D3D9 同样是细粒度大状态机；D3D10/11 演进为四大不可变状态块半状态机；D3D12/Vulkan/WebGPU 彻底废除全局可变状态机，改用预烘烤 PSO 与多线程命令列表。
+
+- **第一代（D3D9 及更早，~2002）**：与传统 OpenGL 完全一样，也是细粒度全局大状态机（上百个散装 `SetRenderState` 开关）。
+- **第二代（D3D10 / D3D11，2006–2009）**：演进为“半状态机”——将零散开关按硬件模块打包成 4 个创建后不可变的状态对象（`InputLayout`、`RasterizerState`、`BlendState`、`DepthStencilState`），大幅降低驱动校验成本，但 `ImmediateContext` 仍保留全局插槽绑定。
+- **第三代（D3D12 / Vulkan / Metal / WebGPU，2015–至今）**：彻底废除全局可变状态机！在初始化期将着色器、顶点布局、混合、深度格式一次性预烘烤进不可变的 **PSO（Pipeline State Object / `GPURenderPipeline`）**，由多核线程各自在独立的 **Command List / `GPURenderPassEncoder`** 中无锁并行录制绘制指令。
+
+### `E0006` [主线沉淀] WebGL/OpenGL 位于应用层与驱动层之间，哪些设计与 GPU 物理硬件强相关？
+- 章节：`ch02` · 位置：书 P.45 (PDF P.72) · 专题图解：[map/chapters/ch02-q1-q3-pipeline-state-hardware.html](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) · Markdown纪要：[notes/mainline/E0006-webgl-opengl-位于应用层与驱动层之间-哪些设计与-gpu-物.md](../notes/mainline/E0006-webgl-opengl-位于应用层与驱动层之间-哪些设计与-gpu-物.md)
+- **核心结论**：显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Shader；SIMT 线程束决定 attribute(保底8槽)/uniform 分离；专用硅片决定三角形光栅化、TMU 纹理槽、ROP 深度混合开关与异步命令队列。
+
+1. **显存隔离与 DMA 传输** → 淘汰普通 JS 双精度盒装数组，强制用紧凑连续 32 位 `Float32Array` + `VBO` 常驻 VRAM（`STATIC_DRAW` 为显存池分配提示）。
+2. **多厂商异构 GPU 机器码（ISA）** → 无法下发通用二进制码，只能传 GLSL 源码经浏览器 ANGLE 校验转译后由本机显卡驱动实时编译。
+3. **SIMT 线程束锁步执行与物理寄存器限制** → `uniform` 走全核广播只读常量缓存，`attribute` 占每线程私有输入寄存器（故 WebGL 保底仅 8 个槽位，书 P.45），且动态 `if-else` 会触发线程束分支发散双跑代价。
+4. **专用凸三角形边函数与 `2×2 Quad` 光栅硅片** → 原生只支持点/线/三角形（三点必共面且必凸），硬件自动重心插值 `varying` 并以 `2×2` 像素组差分求导选 Mipmap。
+5. **专用纹理单元（TMU）与莫顿码 Z-Order 分块缓存** → 决定 `TEXTURE0..7` 并发槽上限，以及早期硬件用位移代替乘除带来的 WebGL 1.0 “2 的幂贴图”Mipmap/平铺限制。
+6. **末端 ROP 原子硬件与移动端 TBDR 片上块内存** → 防数千并发片元写同像素竞争，故深度与混合做成固定硬件开关；且每帧 `gl.clear` 可免除手机 TBDR GPU 从慢显存回读旧 Tile。
+7. **CPU→GPU 异步命令环形队列** → `drawArrays` 入队即返不阻塞，报错用异步 `getError`，而 `readPixels` 会强迫流水线排空停顿（Stall）。
+
+### `E0007` [主线沉淀] colored_points.js 的详细注释与整体双阶段执行流程
+- 章节：`ch02` · 位置：书 P.60 (PDF P.87) · 专题图解：[map/chapters/ch02-q4-colored-points-diagram.html](../map/chapters/ch02-q4-colored-points-diagram.html) · 随书实验：`labs/ch02-colored-points` · Markdown纪要：[notes/mainline/E0007-colored_points-js-的详细注释与整体双阶段执行流程.md](../notes/mainline/E0007-colored_points-js-的详细注释与整体双阶段执行流程.md)
+- **核心结论**：补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层坐标翻转、清空重置缓冲与历史点集全量回放。
+
+- **源码详注升级**：已在 `labs/ch02-colored-points/colored_points.js` 补全 120 行逐段中文注释（覆盖 GLSL 精度与内置寄存器、非正方形画布三层坐标翻转公式、7 步着色器编译链接内幕、`-1` vs `null` 非对称判空、闭包捕获与全量历史点回放）。
+- **承上启下伏笔**：当前点击 $N$ 个点需在 JS 循环调用 $N$ 次 `vertexAttrib3f` + $N$ 次 `drawArrays`；当顶点数升至成千上万时必须改用第 3 章的 **VBO 缓冲区对象** 一次性提交显存并单次 `drawArrays` 绘制。
+
+
+## E 全量结论与悬念检索表
 
 | 编号 | 轨道状态 | 章节与页码 | 问题或悬念 | 核心结论与产物 |
 |---|---|---|---|---|
-| `E0001` | ok 主线沉淀 | 书 P.7 (PDF P.34) | 《WebGL Programming Guide》全书 10… | 全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（… · `map/00-book-overview.html` |
-| `E0002` | ok 主线沉淀 | 书 P.66 (PDF P.93) | 第 2 章核心机制：JS 如何向双着色器动态传参？为什么点击画… | attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双… · `map/chapters/ch02-first-step-webgl.html` `labs/ch02-colored-points` |
-| `E0003` | ok 主线沉淀 | 书 P.38 (PDF P.65) | 场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲染管… | 先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 P… · `map/chapters/ch02-q1-q3-pipeline-state-hardware.html` |
-| `E0004` | ok 主线沉淀 | 书 P.22 (PDF P.49) | 为什么 WebGL 底层设计成大状态机？是历史原因还是性能考虑？ | 源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批… · `map/chapters/ch02-q1-q3-pipeline-state-hardware.html` |
-| `E0005` | no 旁支归档 | 书 P.22 (PDF P.49) | Direct3D (D3D) 也是大状态机设计吗？ | D3D9 同样是细粒度大状态机；D3D10/11 演进为四大不可变状态块半状态机；… · `map/chapters/ch02-q1-q3-pipeline-state-hardware.html` |
-| `E0006` | ok 主线沉淀 | 书 P.45 (PDF P.72) | WebGL/OpenGL 位于应用层与驱动层之间，哪些设计与… | 显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Sh… · `map/chapters/ch02-q1-q3-pipeline-state-hardware.html` |
-| `E0007` | ok 主线沉淀 | 书 P.60 (PDF P.87) | colored_points.js 的详细注释与整体双阶段执行… | 补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层… · `map/chapters/ch02-q4-colored-points-diagram.html` `labs/ch02-colored-points` |
-| `Q001` | warn 待解悬念 | 书 P.30 (PDF P.57) | 辅助函数 initShaders() 内部到底如何把 GLSL… | 等待后续章节揭晓 |
-| `Q002` | warn 待解悬念 | 书 P.38 (PDF P.65) | WebGL 裁剪空间与世界空间到底是左手系还是右手系？（后文… | 等待后续章节揭晓 |
-| `Q003` | warn 待解悬念 | 书 P.310 (PDF P.337) | 模型发生非均匀缩放或旋转后，为什么法向量不能直接乘模型矩阵，而… | 等待后续章节揭晓 |
+| `E0001` | ok 主线沉淀 | 书 P.7 (PDF P.34) | 《WebGL Programming Guide》全书 10 章与 8 个附录是如何围绕 GP… | 全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（Ch5-6）→ 3D 视锥投影、光照与矩阵栈层级（Ch7-9）→ 11 项独立高级渲染配方（Ch10），并由附录 A-G 补齐双缓冲、投影推导、左右手系与逆转置矩阵底层原理。 · [图解](../map/00-book-overview.html) |
+| `E0002` | ok 主线沉淀 | 书 P.66 (PDF P.93) | 第 2 章核心机制：JS 如何向双着色器动态传参？为什么点击画点必须用数组保存所有历史点并每次… | attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双着色器传全局一致数据（失败返 null）；每次事件回调上屏后颜色缓冲默认重置为 (0,0,0,0)，因此必须全量重绘。 · [图解](../map/chapters/ch02-first-step-webgl.html) `labs/ch02-colored-points` |
+| `E0003` | ok 主线沉淀 | 书 P.38 (PDF P.65) | 场景含 1 个六面贴图红立方体与 1 个无贴图绿球体时，渲染管线完整工作流程是什么？ | 先开启深度测试并清空颜色与深度缓冲，再分两次 Draw Call 依次绑定各自 Program/VBO/纹理走完七步流水线（VS→图元裁剪→透视除法→光栅化插值→FS→ROP），由深度缓冲逐像素裁决前后遮挡。 · [图解](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) |
+| `E0004` | ok 主线沉淀 | 书 P.22 (PDF P.49) | 为什么 WebGL 底层设计成大状态机？是历史原因还是性能考虑？ | 源于 90 年代客户端/服务端增量指令压缩与早期硬件锁存寄存器；正面收益是同材质批量绘制免重复传参，负面代价是驱动被迫在 draw 瞬间做延迟全量校验且阻碍多线程录制。 · [图解](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) |
+| `E0005` | no 旁支归档 | 书 P.22 (PDF P.49) | Direct3D (D3D) 也是大状态机设计吗？ | D3D9 同样是细粒度大状态机；D3D10/11 演进为四大不可变状态块半状态机；D3D12/Vulkan/WebGPU 彻底废除全局可变状态机，改用预烘烤 PSO 与多线程命令列表。 · [图解](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) |
+| `E0006` | ok 主线沉淀 | 书 P.45 (PDF P.72) | WebGL/OpenGL 位于应用层与驱动层之间，哪些设计与 GPU 物理硬件强相关？ | 显存隔离决定 Float32Array+VBO；异构 ISA 决定运行时编译 Shader；SIMT 线程束决定 attribute(保底8槽)/uniform 分离；专用硅片决定三角形光栅化、TMU 纹理槽、ROP 深度混合开关与异步命令队列。 · [图解](../map/chapters/ch02-q1-q3-pipeline-state-hardware.html) |
+| `E0007` | ok 主线沉淀 | 书 P.60 (PDF P.87) | colored_points.js 的详细注释与整体双阶段执行流程 | 补全 120 行逐段注释与单测：拆解启动期一次性编译链接与槽位查询，以及点击期三层坐标翻转、清空重置缓冲与历史点集全量回放。 · [图解](../map/chapters/ch02-q4-colored-points-diagram.html) `labs/ch02-colored-points` |
+| `Q001` | warn 待解悬念 | 书 P.30 (PDF P.57) | 辅助函数 initShaders() 内部到底如何把 GLSL 字符串编译链接成 GPU 可执行程序？（后文 Ch9.2 书P.344 揭秘） | 等待后续章节揭晓 |
+| `Q002` | warn 待解悬念 | 书 P.38 (PDF P.65) | WebGL 裁剪空间与世界空间到底是左手系还是右手系？（后文 Ch7 与 Appendix D 书P.455 揭秘） | 等待后续章节揭晓 |
+| `Q003` | warn 待解悬念 | 书 P.310 (PDF P.337) | 模型发生非均匀缩放或旋转后，为什么法向量不能直接乘模型矩阵，而要乘逆转置矩阵？（Ch8 与 Appendix E 书P.465 揭秘） | 等待后续章节揭晓 |
 
 {table sort filter}
 </textarea>

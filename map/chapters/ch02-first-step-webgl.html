@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="80">
+<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="off">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DbixA00uwBAOXKZCpcd3cpL7W8a3uA1BE7P/7+Zkqq4=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Answer me with HTML 0.6.4">
-<title>第 2 章精读：WebGL 起步、双着色器与数据通道</title>
+<title>第 2 章深度精读：Your First Step with WebGL</title>
 <style>
 html[data-theme="blueprint"], html[data-theme="blueprint"][data-mode="light"] {
   color-scheme: light;
@@ -1005,6 +1005,387 @@ table.am-mark { background: none; }
 @media print { .am-remark-pop { display: none !important; } }
 
 
+
+
+@font-face {
+  font-family: 'Temml';
+  src: url('data:font/woff2;base64,d09GMgABAAAAACS8AA4AAAAAQFQAACRnAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgnAILgmXFxEICthwxX8BNgIkA4EQC0oABCAFhlQHIAyBCh+jNTMDwcYBQMLe3iiCjQOEGjwO+K8PuDEE76D6jHAQlli8ik4tRHgIIzcV0wnC7xzHcbCq6swiTZnK574sIY6Ixf/prXV/hCSzw9Oc/r2T5OJ3cSQQI1gIEUiCBGIGxBGTlrpREdv6R8VmtYnVtv12rJ1080618/LQN0b7O7PtzqsjopFHNquaoVRCEbd2oWMeksqaKjb7W6WWSJbzxbdsR1lrSx7QDvMG/P9r+58VJXiaEy5iM4h9GSzPUEnQzLOipihZ6aqdAW/vbwDZV6rmqwXaA0+h/RSm/3cu2pBqN1XEtnvt4hYk6AwSJwFWiFQkPHiliBXPRef/zWlJV+n6bWnqlJPYrb3jlLMbT+P3XOL8VEsA6TW9BgdugHRaYLUq0erG0wBhBa6pJ/z/m1rS+drrhV5KRZ3fIhx0gHn+WBvNl5yVRt57lpRia7uc4rO3ap3ils4a66gVgLT2lVJQWkEX1mBYqYgEAF46CgwO/P//vab7nP/SrnKUbvpL6ctD0TYVx2yAsnwaMI+tJTaosLU1CRVY+7o5W+K8dKqlBMvD5CggNP4oG2EgeG9cBkFrr68M3tEVGLoWFoGQ5FI8kkK7JstNK2lr2dsuVRcfluUgCNh4X+M1mFJiibYFiIzytdwKE+xWI+grUSOeGIEzwUkdHDWNbh43lPWO6x83MG7muHnjFrTG3O56be6PV3vftnW7a2/++O2zD2LA3SKmJe9ZQMpIDwDmHmTwQul8uSQGBDbDZkZTso7GBejQC73AgH7oByYMwACwYCbMBDbMhXnAsRa0S0Ek8OgwF+DCUTgGPDgJJ0EAZ+AsCOECXAYxXIU7D5HqKjW6oUQy5bS42z6GALTXdOEPn1CoBRSPkyQ9/guxrx9Duf0QKTgk6zmvVeJPwN7/wwWX9oXNnfdAtUAOGw8QEEcODQBIy7oBhpbiuRBo/jBk6YCTxeTVx+jNu1KTCF1Fj/XZCfPuZvNzUiUs9Euy0vo7KY6mJS01e65Ea5U1NWR0mbMknU/0V5qRGe2cXN4B4i4xoFBc6RvegEATgXq/FBhfRDALUCw47xOgNKAwb17Liq2C5qYFwGeckwoKIEtfy1HFH9oZjaptO2h+GfML179K0RLDs97GFznF0r3zUY0BKi8MEGweRjGoLW8CwkgPvFqr/Jo5sOX0qZCgMQYXf1FpE5cQa0lkbh5PO8IxUIfimITz3uCMVusAi87JA2G1bYF61qQoqpbWUlCKRW9DeojVRikbcOvH3TwYBgsH5UmAGq4ZE5VKHhiD5nn0znw678cUFircOKeDWWhgY9qSKj5iwYPIQoL1DkSAVdnAgSDMsjP9RaW9KCpsZpUWGGwSsyQCj9/Ein6P08ljK37sm0FmB17Gx68PjvOzi3dxLirE4VuDs4sBaoATSakI9lCZR2BNAeyYQHxRNaANmg7KmtS1t/R2tOe15WgYzL/FuTTB5AyW8EoddzXjxD1WCDpgYwCBygageto5DxsVfP4mwrGgCYzdZaEboATlN6T+ItY2hS32UFr+uZ1gPNyJ1MBHhXgXGgSoYJciNIzICGKjJBkj2RRSTCXVOBLTLrOhFvCuTQ6/TS5/D52GDbpCTqUrTdKckBlGbgSFUZTGyDAFlalkGifLtKla6CjkMcoyRNFIDBq5hHeFOua+NBqQF+QtG/IhzeSN0Podg7LmqXLOp0+v1kWdwQ75y4rp9iReTkqaOus0R9Kvh27ILA3chyjnHQWAEKDhvBAS/oTuvjzjO7ZT9bp9vqEA6jSTOQfkwBeooRDtka7BSF4AcHFkqgkVFuEpteYDKaJ75GFZc2k+6hXnDhoPxcJgVN0+eL7BDCAhqH8EWTI0XlgVjUldMVM2Ksqq5ROCWqD0RcuY3631Ov6A03ZyP+C8fZACDhZxqiiWeI02zaAcTpSxKA34CTDz0kDYL8ETTu8GZRyqu9wh9SaBZpv2O87AOQX2rejpIbPWZE1albL9Pcz777qEPmjWynRBFnhOI91d+jPSzYo9SCjtw7IdctbtlLpKLgNuQdIUO0SPUek8oYRu1R1BsdiqM++AZ5Dk6TG7Q/HMfR5m4LSzGkax7h2yUCbLTVhcP1NO0XXV7HFnVAZTa7nE6auoLrVVo1sXSvPLu72Yb9VeNaZ7fhswB+O4HRRFkaYuYB6qmKctQNmiofc6okzLehjmTZ2wstxh+dhOVLzlIRz/xSwCU4XEmM+d7Tjv86NPclaXQcY2sPvobZO6fFBbnoVggO4GaCxOD9S6Bct+vO99qBDYOkBhfPID05bAX5BwYmo1LYpqq10QIbklEF5VYICgsanSgKoAopC1huk0cSQb0QCimLXGm+47kY3qAKIaa61tGrkuG/UBRA3W2tg0dVM2mgOIWqy1tSm4LRvtAUQd1nMnKDZ17XpjC3hZ1HSrnJ4dJGyy0rsuWYK+UkJ/KakD0+DKYKeUoVLKcCllpJQy2rEwVixMKxamF8uLcfV5GgoXUFP7eol3nkGUoVl55Ys8CACt4bgLJbTwHrqci13urkELXMBmYL9EtqC+p7cuZBWA6mcG9O3GYJNIRekMRuJpIpY0i0Ps5PKoe+QjXEu19uHLalli4XRBt4C9iN3D45+lNUrj61hjwiZy9vzB9Y+vO0eyGBgDTTAQerdVHMPXwXcZN6deOXxG55dr5zRuZW8E31oKq3tb7UF8v2rcarppqV1GoY3E9OC0m9wrr3BUkGoQIAXhVSH4geCm0ATrb9tO2UYYes6jzWGHUih4aG4RMiW4KRS+L72nWkkFxTJuuFYYxTEC/ogFcdHCSwmE7x8rZn5SzMMEKu9mitiEgvP7SKZKiulAEUqlXE/lDIft4cgfcHOqcvMHYJgWFEvzCeFVW4L/1wkMbVsjMgOe4nJKpb9EJxTE38YoX2Bu2gQQCNb4OSVlJWD3BJ9oTn0fPhZyWU8pVWsUhrsd9puCBoiyRp6kiHg6MoITb4rjH8yfRCw4Sp/gQwTxalThPTeuT7SeSZWeW2doH20+ViyZRyjH1KXZgpux5Ngx7OaB4DOHzjQviDcBbixoFprC2JiMwOynX2PrOu80MTA/nfCQLzwRvtQWdstwPIswelZp3a6fv8Xj1aMsBzoOucdbygT2+9XYBCdGStvsmSID6LS85YqE74oLDgi+IW9pHytPkGbwFwWrzeqVOcFNOXprrITjq2if0o727INIP+ySk4Q1OMJKGGaHt20rWPkLAmzLEIJp0TgazVmAkwsULojw6vgF2B11o3H6kTnmmb7mWUtx8m5RxKIw4dznzEOF8F1A+b+bYsQobURx9a5t0qcyKajmz8nUOagiYXifgvFbZTx0rQjAQ1GeQrajThhmg5cSiZ6i8OYzCsUyTuRjk79aeKzGylSehnEbGhW9tlGrJSMRHSaJ21Ot8vKGGdPlEyejkL1BIcv5gGUB1qpMkT+ssBAFtQophEv+eIK52em0IUlAtevqUXC80ta2lk6pu8XNsLKv83Rbk7B0TWWdwmIXRIIFP+jStheeHKz/ofFUam1xM5AQZ5c/YxnmR5r+6tYKN4XSOGzkdvoEdPQFyCLBfzCE54AYjg8XJuOW4Zxg1Ut7M7JE4aDgM4KteVXRrOiDRUU/3WQ2yqeZwbfUYT7pXI2VDtZHxaOJuuylNLNMS98/8dsCN0eY7+3FI+KShat1U+BtBdwcAZ0FugofcUajDyVykQwP2nWN6xq1vC8KB0PgVNdBVNz55fYxHyfp2l4gucoyxbYZJW+UnZlpxyBGkYIyPRXXuVFlyONMt3mYEA89mcsZdixQUF59plxM+F+e2OZ7R8R0lJbYoUTu5h9pYjhoKZRIoijHloqbth28OtBuyd3lZj3SXmnXnCIPTZ3Y25PqvMjCSKVucJpqNVDEAkuqYjg+Wego4Ws4P5Epbm8E2j9oXBJU0b/l6Cv/6sEmAnl1DxED3UwiWJSx8mZ8Afttw34qceWp6LQ84NGbUmQfxCdBIXufd1rGseo0twXtFJomHyDwEfcDwfdTKCUnxD1u3N3EdzOFMAqjmrAmohLZWCWzXvFUQty4Hin+Ls2aBdBkG7Pka3EpnOANpkTl9r9rHMPuNxME7ndSUJS82DLhcFncY3AjFHBh//mqWY34vCl3eV0rMBrdo2R4mAi3aqGTWPzj148DZcqiTFT6LYBdfPELplOqNmKQgnXbFIbynwqFD0byrj7GvzNbIgvXQKOj6Y0h9QRlTtEw6isx8G81kJ9M9WWVk6AG+B6AEn6ZjrVahbC6O1fbwi+fqCWhAUajyLifLmA5w8kDCqFXXgk/fYIGtVe+YFwG15wnZF2n/OFi1uFIC1ZIrRZQrcZZbBXHfrA60o2+ZjiDNMS/G1+D3JjUu8AcoEz4Q4DhG+lfq2P1ZM5Ta28+ptDtS2Oj/JpGlKWRTqXEwEB85o35Ns7esGXpxFVxUdIXeBz/BQopEOlT11lg4Cp3q9TPZ84IJ2y2bXK/GLg4ZTHuzvOXjMuWB4+K/Xog+/+DMV+GQgjjebnvLxjzqmdmTWb2Y3XCxgZDHdBZGTunVD+qU+iWPVd6F50noxQqSSNZwowSYBiomuCKJI3T4M3/K4TSihRih2zDGIj0plcV5YdJI+TpgDqsFKhqW8fTKdjsUegnKWvBWKd+ML65swfmAdhQEuZEL+XAxZNd7otlYJhnGmri3wh3Ctc1ROPAZndQPGQeDYIytMH+a3QFOhYJzKvgSA4r2rUc/ZkGdiuKJw5/EZ9kxHKPgAbiRO5Lra/v0jNLzVudveI48SOZk30oSGEiQfvO38l4qgqNdb8c8Z16xnDA3Khwj3JcMF0viVY441HHelwT8NesyYudDisyw43qPHErPDbJWje8kzbNJkiZ7XfZSjYpKa4zHO6FvrC2N3ZfrqmU1IYDtW3yh/44HRpu6mib0uLm45O0ILujzo9VbMw/0rurTLIUgKNKeuhZy1BWajsyE3zjBIXs2czQ7+DuKmx8DWyyedVlKRSbrsIkP8YUVhnq/EVRZszz+8MXS4mACH+2jnSGeuqwgiqqau67v2gsbVQhv3s2qMrpU3649s4g03MdHG7e4LkyP8x2oqhfclXOtQ+OMMP6R97dKB+2JabWtuOTGauop+M+RetinTnYaAjIsyU6L9/AfRjAG8BK0q7K3018fyZijAx6BDu2hssFtKW5A5g30x5ICnFzRfZh+7CJpSBScrmeDkuFw1uvAmmhMsC+KeUgsa8YYRUP1z6AanoU0V22ylKBJtIGwOgsuIXPaR2Zym5QUlUAZFhFB6V2dbDzJ3extld2HkabyCNQAS/ZsszuzwkrRuwo5vMLMTeLOqmkKx61h8KSqk0DL/h9KY1PBaqSpMScgVdlhm13GOgonGhcDqqejDUDnNmMZEYsGefF4MmwTyBoj/SHk27+wqF93SKA0TsVo9u9ZtTEcrcilfZmlvnAHQVxl+FpCiLIPbck+HFsXEpExAKSgg+U4UixqEtxrhvtwRccWQ5uLzwZtSd7yF5xUx1zZFdPIhKCRr0Rl87o3kkvOZ7CXwx1/OkCMw/W3gE06eCHI5fuR5UepRew4ldmFrg6tYnDLUkaCMC0o8vNkI2fiXLVG64Io+gGIxdO9OpKAZ3d4EGKG/VqLiDvY4MllSqHlXfWKESlWUNRzi3VbfDSeLZtZWvfeWJELBBVs7qh8IPQtryUOJbRvng9GxydZPrH3MkUAQbLeOfUOCyPiDZY/ET33Bi/ZFQ6ZC/QK0J7c+VxsOJgs/3x2Nb0I92qz4A9tk5JFwvnmnDuaHAnK6HMZho8r7Vg1HSDgOjB1e5bNZnCDdIXMI55F1ck4YUT5yFnyqjAW/YQhL6tHgh6wXZBu05/Vg9Ff+DM+2SaavLYtzLR9+9sKnCQEP73g6ABQbPkJc2ZH0+bx4meRkhsrF89CruPza49Nuy/9dWfJGjhZ/6OCbPU25ORjXCINeNQccTXwk7qTTI5CnpIUkhBeiPDF8VcYBhycl2AbG0xp8Zz2efKSDbBifckn4rhVCGFurvQf0fMwiV1yYK/DmMMie5uEVIZvXkRoVqycJ314NvQwY9FE10rjk9UsUbFfguRe/TdxulTBDISAtgWa71UH9PmF/GdTdy4ggQkSdau+fLCCvpichjtTupb8eBlg0cMkj8qmsMtiXra18xfWnfgmKIjmMVk2868LuV2yicd8vwMFR31pMw/ZLCSixYdbtksKgvlQ5OeX0nzHxEBa1oroAr3vV7IJH6tFETjF4vOYDWSalb6Y9XzV3mH0xYpFj2OoEto6Pbt4yOxQHsks14RHPWI8q0bc4TJJrlsNYJlyipIyb3R4ap9L85xzWpzpFVnV+l8aQuR+w4mAEgoaU728eMBjXuDkMiftgXZX+gr7zRXJOJQCfe1bJoqb36OrVL31+R2N4cH1laNYO968q8DH786/bpfdL2HFFGw7r9avFC/PHVkelyyaus3TrpOJTmYQOS0jPp/O42meMuRKIA3fX+z+9bQmhvud5LXzN+fQTOMl8SzNjerVBJ3wf4aAwxbEVkoi/O+wp2W3vPdn4syFPIvIz3e+vj3XzjKwiJOJ01//QWmcslqZbBi7neo9gUNGmJKwZP3dqEMj2plORNaOFswO4ku1ZI4tjonJb9KNfPooiebW3udBd/yZhnrnG7hMnWk+f85wQaMZbYLGxdeXptVu4OkkZAGppFoSo2r9V2pw+amWel5pbl8ETscDr+/acPAPiZipY67lK/coFQlAezLq7P4amHuCXrApTxq9jwuov27MN+R6JWIOTOdgKWKVzSXVvILguV17TgVImDxec4XpsYFS2I5yy9+zmOGSFLID16aKSM7zk0qHk74Z9Rfnx+8I8XlCNgUSTFUQJpRGouKJV6JOVMEdEQGyeZWBJc89+h2LgIg0As9xD5ruZQN/qHD66Y/St7GNtKp0zzSl6+qUEplfvSrY5OdeuEMkTNivzmtUy5I3n3j0pt1ngrF89JkpSv8WwWgy1wn59puVSNZgXtkhtFeVlXVWaI6oP9inl6kQFu8HU5r+aaqOy1Exv9+KVQbZkqj8f9BnpCzUv/Ood0+6fW9Xl5Tv8QdbRqqd1yAGdJYNj/I2hBQXckLzReRJkcRs0Pj0gcVbBvZjeIEKZQcrw41xsrqZpKfX3L8cPRhd1al3FNvjSJaTItZGRT0DA5ILsQvZIPQPaCFPmuh4kKs6AeduJVrdKvGEAaRK/Cc7Ip42nT/tCdLuvI2P2Y5AuA+CV/ECS6cXSk+zmbu6mahE96qsx4yNS85Nce2+M6nbPbqHvvi5y46wShdJGNueunYu4y2Vo7wvxt+QaiH8Vdx1MRVRmhG/Uwa//NUfUYHzMjEAh3sK0l0S2V/8XcvmNx7hWwmX13KD19S22erCbDrOSG8mABoJmThTrCoWEmSAaINrPrigj99+SalRTeQUd78n0xdbgkVPJWZAmfA5KhUO74pi4198FXCM6O+go2tKS8KXB6KU1tIieOYPfXCgz/GuWYLlXvv2drsXeU2/5DG0UvpTHLy+qp5rDhC+X7nYnXiJ5DcbI51rKl9nyAJgC6hYsjCmV25rXzGpujZmt1f3GGmpzP3V7a/CSWmnFhoAVQc+x1HrJ1Qlss7L9Rf35X8itxam5WndS47lJshmCUmjiOMNyGtq6hQleZWprD1itPNtYbc1d0u5+HZgxF70d8UHyjYKxteWvhJqKUgcGg9FxPXbTtjCwJb+Vhk75zJnQg+W4WUeEuDUzkOXWvpeHljSbWGrqQpbCXXn5AbgY2CE3EYW6S3WRI1fMmPkXx/gcNQae6ounnj1g+e2H3m3TaaTV1njh/9zBJLgAFmtevjWZWN9sqZ95qe//yQ0NLUy07jycg2kr9GCAVKhgpMPsOxOLR547THboqF/rPrOz9deWHPmrdXXF23DyIIHLdTkJOi50wv1Sx5dZWOFS2e+Z6Xc55bnUECIl8TE67bB/MKbTh85J3OQFV+138icjG4ksnhOkler5g2ZXghA0L+bGob6CBrAZzAJl6eeHn+r13dDMGXfwh2vZQrkOWeX/i0HkrED7uag57/Cve5F3JrwGqnZ/VbitVLtldiJGIdC5ockOkIQpWFKKh8z32DtwnGkdoTlDM4gE+VRSP+R7eNssFH2Mf5EuGuL6aqWl8pzsPRqQL/20qvXrkiQ7L7N3uBazeC87aJiCUllCMS4psn3eQehHbpe1Ha6PbK0rolwvKmQZKaZ4bHA1d/4tpdXgenj+czxU8D3rJd7+cU1rXMLTCSt8SyTNb9MzWJ6/7O+wAA2GpdrP1IG5rNhT6VZ8/dz+e2cmK+q1PFPpYLI0psDKnAX3TIaOe6EFR4VitdglGpcJysWLjBKflWWnBfV6rxodlxe0/STd2keWwH0NrGSQ4Vm3OSivwPyZUn0xidxYNFAwlfe6RRVX30vF+b+tHjFQyUZ+rXvLbla1ewYrB6ttNxaYjRTOGzL35ct8DR/Js/6sheDq8yiuRnl5qqjhsGkBCWhbXgmJSySYFDwGuWXDRrQeyj3rl3+hrsjLN0Xwlb1Le+enxN1JZ15zdyLk2Vp/1TNnsBrIOp7TgwNNXffu7MsnqRfTMxYXWWRNPeHeTyh1/Fs3+0jN8AiVFRRsYWj0jLH9326N1LOf44zw12rHffpuWfUOFIVNb0ENJm1iucHlPCZmfh6Jx9OLF3d3nTfi13YKwozk9Pk18a3HWdHS7aUzl6rBJy2a9vAdSyLBRJ3TYQWjwj3ZmxbYSXkckD4daHy++tRRg8IxeQeyiot5nLb4VmttrYn8zztMzOg0f9mUIXiylzzXqjNdErVcq58l2KeetWNEbMlw/xqlx84aja9fh7Y+maXmHHp/OPU2Ta4PUcybnk0FfT+3VNyfPkMhJUibtka9XW1gsxXuanqXJvYKYlGo0aPvVqipAW+BGXeag52AnBtU5wVg1/eF6HQF1ZVAcCl1UHh4Z8rdbKQnemmFdZnfz8Cpi/o6K0ATVfeIp8zdlcMeBN9Eygii0BRcrkw7tMxoNcOlOAX23Z+TwMSBgmqdjAm9bCmBRPH0gSJ8+jsFKLwu3dCW7ig/guHUwZw5FCz743EIhACC1H9S8yTnTUFXWv/3vYg8EbEYL7LQt/Dj6DKOryX3Bd7f57dvepbTmtnH3/7U0yFzLCblv1PpKUufZil6qq/trMMCwwGrbc+LAQPreHQU8aYy5SaQrDnzxR2p4c/iYvWduwJjigPmEnCSKOHtSGqlI5C1OyKxAEA27Pzge9Ay5XQL4UwWmIDRjgBxPDEVPdgn3vD9zdJiflZOEilT8sUmGeXI3x6Kmz+z/MXXpgSLlTyGgv4P58Qk0vsIffn1RSUmLFrq2PU6TGJGfbxHBPbR1rET8AJ8JBgkLvji2YcfJ4wpr+Rm9wpyQyl+HXVfTUzQnvK82foeOc6zu9uzQRmykKrKLBG2/9+dwqEkUm30PuJHV7cBhFRB9ZWEvoicBWo8s0yAgUEECCwHGYPsjvKmuIzun3qv5YzNHc2J6Nwrq6HbMR6MI9FIdJqlx42i9C2ZMXsNmHiue0Tf6+vqZG2Z/riZzM8fXbmMmpaYyz7vkf7TC5xe0ULkFOwrRkUpy0+HuNa9PgvZ/wPHVucucnK8YSE/0HWULTR0P0q+2PfYdgS6lI52skMMwttWk9rJn2B6Ni3nOuqprwVGtDT4V9/qGkVlnIDo5gdZJMyUsuyije4PPY2/8vmtFrKe93lysZD6ar4JYl3Rsh+vFQkLmUIoZ8S8zeemtk+okyTsqtLj5S/bn2lXefTksZV41v1f2QF1m+ODXHZx5b6QnlhKgjpHpXTJxqe02V/qik6//vrw7a7XoA/vCzbndXGs73kDDCtDE/CTkKXnZzWb4ahVDPd/GspohSlueUUfTZvZNzP9imVIXs/vbmBdx4Pr8wWGCVbZ+RGh0x+TYnPVawicIf9VH5d56UprsPZf8PwF9t+Xk0wD4HqaeyONN6hUOjnn86fD2AMwtzqCM7UZY644UZqlpJGOY5KX01BgJgiHWR8ob222Jm/sO3PcwNXzh2Ts0iz1Jy88nECWvDaL2vVzmFCUz+Jc7PHkwMb+aNSBr3HxCwrNu3u3DMTu/m33ft0TlVLpN3apbWGb+y6yDU2lgXJDBe3f3z89ghMo1LdafvuGpOK0Z++JyxZZ8iKOqvnrJPZteF7Ikn5lQxPhEVRRDw30/uqp9b0o6H5Z0rUj0D9rZrrNtfw5E2osyZJtqYln3Hy1rYzPmJy+k+nydxOogc18lMOJUKwGap9um4NMdQIQobIUWz8pcsZihCfWzEGFl2QEhw+FezM+/z15uj23VSiLhMwXHqNP6IvchWHGKfFVjlIoIUEeFnzgwqD6tt/vISpoTu0HqMl+nVGk8WG4dvF9aUiMmS6Y+sPm2LnsmnjSAEDc3d+9LMR0pjf33KAtiOm+lT1TYOWUCZfb+1sszLwLT5xLEjX7pytI6E4Sdl26JwT76d+x3UmMLSfrBMwy0k5VIMpbLkMgQzbGt27FzMD6uJgrUsjNiSdfGdTn9DoP8fA0HI3LurCj4WNr9Bi20Aj930OSx+YyQ8bzURWo5i0RIKNm3q9H5nh8Z1dKfTa2tJfPjhyuPSOIx+UGPbLRpm2b9BMwUy3a6MthzRnivQFw+Y6bnCo2fKmzzeSwTOwtFZoqwqmVM7WxL4prihL9S0oabVHeggCRqTir6o9WnH1F05oTxnbG4PD3q73tsVPSoubMr2PGFwuTJv4XAcRm1APqHLcSVyAy+Evt/1/njDcJz4nhBSsDnEhaOhx308feR3Kjxv09XPmtuvAKjn4+m2ODv/UzU/e+ReRk02y9jLJfmfgv9M2xF0ryWuGyVle0XJJ45DTU2qVXLJrYVdPda0V/MWSVs6ncOlcnvg0PqakaSW0QUs/oNUMs6hFGGOqRfzg97Kjukgg6pFOEwYJQm1eu85exvmpUeqUf7nztSqoQlDCEMBzGf4Gp8Je0u+sBKRmyb1IwS5Ul5ZUak58G5I7CN/FCffyi0RqjLoPE4efQznTM40k0JHarT9vLFiSSrJpSEUGSGXm8Ivm9vLNcNaQ49ludZ6GmVq9OxR49PDpkqmFRHCMPkMoC0lOZp9rG1R07FRaLfIC+byRNyG0Y77E/a7nI5V0AepgtGtR+YM7ctYb7wnlKRxjW09LWuP/kL59IfvdLYsDF2Po9tv1Cd5Jywzlpn8h+cGkwiNPaoKQXXzWU3nDRh4eBtCpXlFeUxrI2PGuluIFr6NwxuRwjeykq6ZCoPO5s1vSEsbiJ9CzAP9BZWns5MbZdwNL2mdOvdlIU0MwLMw9lVVtpCN0u1mr/+rinLI0JR9V/XJ4Kxb5uoOduAEB81bJk8qPcggTy6bU+rbuGDuIb7mh0GCt/neeNvizJ8IRHU1hcvjgkGIB8GFr+TugQhLac/axfXv3Hdx9bk1ufVkgQJw4/M34pSl35VzViR+/q2D/geRDE/1NUDnOfva8ubxLkzVjNhAysZlZ7kuUo6iydKpE6PPvbpotogQXWMSCsl4k7Ai9DDHZUao6hLW0sLrTcfzWRAYg9EPTA187v76l+4/xDFrdIs8Wa+jj5B7ASDvXrMosWDhuTDDqX/5FXjJpKX8fR50Z4FDx85ny2XNnNLz/oaRX/55f9Wefy4cx8erdM/t//+j+jzegiAcvKQNv60U1NVuBrvCd2vvRpX+op8adDGwjyNWLsiZNa8X1O5PTV4nyWwl2YedkfY/10oPPU0ulFnN0lJBEbslJwVyRhtmTdWQm0lyBUl8oiV/U5fTGLODJL7RkFKmGGLODJo8ozteUZSFolKep3QLuiNYjmIzQdDTtphOMwYBKq2tfRd0ASD25QUwtndvQhTMuzdKdwFmTkm9gEJYtl/A8ma5/PqwtcUiDsNGzDamV7ce00llaZdNSk/rgyJ5r6QOlVJOnabRyyFjUd6gU7bvpDpr+qbHpkHnvl6nAMwywDNbOYPNa9WBYNDs1hI/qUdRKmKYxyUDhvWLjHYbN9CCMbFJDmYoT3LBTY6YVyxRNcf00oZ5DzS0902uRktUaf+FVcPaxOUmPbVE0sAid+PXSocxal1Cp6ZCXvqjp1fUpbFmGm3yjDa9pktcu/VieiI5rWe6+Gek72UGbRZIzeQR9JA+W9lJKoc5KztJzY6trhPvrKsZWaUGsjbKjPcgZ9vKIcNSmjennR9oukyZLk2pvWexM8fixGs1UJEj5+XYjoa58EUaf3LIkdgrlu+1mThP97bMOyuHI+qNLJ1zb36fSIFzMQphWjFPq25dqLN/Qeci7q7x4VJ6Ww/ch66tq6kArN8K+CNuuLtClL9iKjkvbr7FQgG+WcyDR6krHiKLKJKmBh4vgazJCTlvKMGqtRHr9xqwDk3l/Mf5Rk377W8imdzqdvWDgwJmzv3ycPn1uu5GnPWxjpU=') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+math {
+  font-family: "Cambria Math", 'STIXTwoMath-Regular', 'NotoSansMath-Regular', math;
+  font-style: normal;
+  font-weight: normal;
+  line-height: normal;
+  font-size-adjust: none;
+  text-indent: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  direction: ltr;
+  
+  font-feature-settings: "dtls" off;
+}
+
+math * {
+  border-color: currentColor;
+}
+
+
+ math.tml-display {
+  display: block;
+  width: 100%;
+}
+
+*.mathcal {
+  
+  font-feature-settings: 'ss01';
+}
+
+math .mathscr {
+  font-family: "Temml";
+}
+
+mo.tml-prime {
+  font-family: Temml;
+}
+
+
+mfrac > :nth-child(2),
+msqrt,
+mover > :first-child {
+  math-shift: compact
+}
+
+.menclose {
+  display: inline-block;
+  position: relative;
+  padding: 0.5ex 0ex;
+}
+.tml-cancelto {
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.5ex 0ex;
+  background-color: currentColor;
+  
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cmarker id='a' markerHeight='5' markerUnits='strokeWidth' markerWidth='7' orient='auto' refX='7' refY='2.5'%3E%3Cpath fill='black' d='m0 0 7 2.5L0 5z'/%3E%3C/marker%3E%3C/defs%3E%3Cline x2='100%25' y1='100%25' stroke='black' stroke-width='.06em' marker-end='url(%23a)' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cmarker id='a' markerHeight='5' markerUnits='strokeWidth' markerWidth='7' orient='auto' refX='7' refY='2.5'%3E%3Cpath fill='black' d='m0 0 7 2.5L0 5z'/%3E%3C/marker%3E%3C/defs%3E%3Cline x2='100%25' y1='100%25' stroke='black' stroke-width='.06em' marker-end='url(%23a)' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-position: 0 0;
+          mask-position: 0 0;
+}
+
+@supports (-moz-appearance: none) {
+  
+  .tml-vec {
+    transform: scale(0.75)
+  }
+  
+  .ff-narrow {
+    width: 0em;
+  }
+  .ff-nudge-left {
+    margin-left: -0.2em;
+  }
+  
+  .ff-squash mtd {
+    display: block;
+    height: 0;
+  }
+}
+
+@supports (not (-moz-appearance: none)) {
+  
+  
+  mo.tml-prime {
+    font-family: Temml;
+  }
+  
+  .tml-sml-pad {
+    padding-left: 0.05em;
+  }
+  .tml-med-pad {
+    padding-left: 0.10em;
+  }
+  .tml-lrg-pad {
+    padding-left: 0.15em;
+  }
+}
+
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  
+  .wbk-acc {
+    
+    transform: translate(0em, 0.431em);
+  }
+  .wbk-sml {
+    transform: translate(0.07em, 0);
+  }
+  .wbk-sml-acc {
+    transform: translate(0.07em, 0.431em);
+  }
+  .wbk-sml-vec {
+    transform: scale(0.75) translate(0.07em, 0);
+  }
+  .wbk-med {
+    transform: translate(0.14em, 0);
+  }
+  .wbk-med-acc {
+    transform: translate(0.14em, 0.431em);
+  }
+  .wbk-med-vec {
+    transform: scale(0.75) translate(0.14em, 0);
+  }
+  .wbk-lrg {
+    transform: translate(0.21em, 0);
+  }
+  .wbk-lrg-acc {
+    transform: translate(0.21em, 0.431em);
+  }
+  .wbk-lrg-vec {
+    transform: scale(0.75) translate(0.21em, 0);
+  }
+}
+
+
+menclose {
+  -webkit-print-color-adjust: exact;  
+          print-color-adjust: exact;
+}
+
+
+.tml-right {
+  text-align: right;
+}
+.tml-left {
+  text-align: left;
+}
+
+
+.tml-shift-left { margin-left:-200% }
+
+
+@supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
+  
+  .chr-sml {
+    transform: translate(0.07em, 0)
+  }
+  .chr-sml-vec {
+    transform: scale(0.75) translate(0.07em, 0)
+  }
+  .chr-med {
+    transform: translate(0.14em, 0)
+  }
+  .chr-med-vec {
+    transform: scale(0.75) translate(0.14em, 0)
+  }
+  .chr-lrg {
+    transform: translate(0.21em, 0)
+  }
+  .chr-lrg-vec {
+    transform: scale(0.75) translate(0.21em, 0)
+  }
+
+  
+  .tml-shift-left { margin-left:-100% }
+
+  
+  
+  menclose {
+    position: relative;
+    padding: 0.5ex 0ex;
+  }
+  
+    .tml-overline {
+    padding: 0.1em 0 0 0;
+    border-top: 0.065em solid;
+  }
+
+  .tml-underline {
+    padding: 0 0 0.1em 0;
+    border-bottom: 0.065em solid;
+  }
+
+  .tml-cancel {
+    display: inline-block;
+    position: absolute;
+    left: 0.5px;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+  }
+  .upstrike {
+    clip-path: polygon(0.05em 100%, 0em calc(100% - 0.05em), calc(100% - 0.05em) 0em, 100% 0.05em);
+  }
+  .downstrike {
+    clip-path: polygon(0em 0.05em, 0.05em 0em, 100% calc(100% - 0.05em), calc(100% - 0.05em) 100%);
+  }
+  .sout {
+    clip-path: polygon(0em calc(55% + 0.0333em), 0em calc(55% - 0.0333em), 100% calc(55% - 0.0333em), 100% calc(55% + 0.0333em));
+  }
+  .tml-xcancel {
+    clip-path: polygon(0.05em 0em, 0em 0.05em, calc(50% - 0.05em) 50%, 0em calc(100% - 0.05em), 0.05em 100%, 50% calc(50% + 0.05em), calc(100% - 0.05em) 100%, 100% calc(100% - 0.05em), calc(50% + 0.05em) 50%, 100% 0.05em, calc(100% - 0.05em) 0%, 50% calc(50% - 0.05em));
+  }
+
+  .longdiv-top {
+    border-top: 0.067em solid;
+    padding: 0.1em 0.2em 0.2em 0.433em;
+  }
+  .longdiv-arc {
+    position: absolute;
+    top: 0;
+    bottom: 0.1em;
+    left: -0.4em;
+    width: 0.7em;
+    border: 0.067em solid;
+    transform: translateY(-0.067em);
+    border-radius: 70%;
+    clip-path: inset(0 0 0 0.4em);
+    box-sizing: border-box;}
+    .menclose {display: inline-block;
+    text-align: left;
+    position: relative;
+  }
+  
+  .phasor-bottom {
+    border-bottom: 0.067em solid;
+    padding: 0.2em 0.2em 0.1em 0.6em;
+  }
+  .phasor-angle {
+    display: inline-block;
+    position: absolute;
+    left: 0.5px;
+    bottom: -0.04em;
+    height: 100%;
+    aspect-ratio: 0.5;
+    background-color: currentColor;
+    clip-path: polygon(0.05em 100%, 0em calc(100% - 0.05em), calc(100% - 0.05em) 0em, 100% 0.05em);
+  }
+
+  .tml-fbox {
+    padding: 3pt;
+    border: 1px solid;
+  }
+
+  .circle-pad {
+    padding: 0.267em;
+  }
+  .textcircle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    border: 0.067em solid;
+    border-radius: 50%;
+   }
+
+   .actuarial {
+    padding: 0.03889em 0.03889em 0 0.03889em;
+    border-width: 0.08em 0.08em 0em 0em;
+    border-style: solid;
+    margin-right: 0.03889em;
+   }
+
+   
+  .tml-tilde-2 {
+    transform: scale(2.0, 1.1)
+  }
+  .tml-tilde-3 {
+    transform: scale(3.0, 1.1)
+  }
+  .tml-tilde-4 {
+    transform: scale(4.0, 1.1)
+  }
+  
+  .tml-hat-1 {
+    transform: scale(1.9, 1.0)
+  }
+  .tml-hat-2 {
+    transform: scale(3.9, 1.0)
+  }
+  .tml-hat-3 {
+    transform: scale(5.8, 1.0)
+  }
+  .tml-hat-4 {
+    transform: scale(7.8, 1.0)
+  }
+  
+  
+  .tml-right {
+    text-align: -webkit-right;
+  }
+  .tml-left {
+    text-align: -webkit-left;
+  }
+}
+
+.special-fraction {
+  font-family: 'STIX TWO', 'Times New Roman', Times, Tinos, serif;
+}
+
+
+math {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+math > mrow {
+  padding: 0.5ex 0ex;
+}
+
+
+
+mtable.tml-jot > mtr > mtd {
+  padding-top: 0.7ex;
+  padding-bottom: 0.7ex;
+}
+mtable.tml-small mtd {
+  padding-top: 0.35ex;
+  padding-bottom: 0.35ex;
+}
+
+
+@-moz-document url-prefix() {
+  
+  math { display: inline; }
+  math > mrow { padding: 0 }
+  
+  mtd, mtable.tml-small mtd { padding-top: 0; padding-bottom: 0; }
+  mtable.tml-jot > mtr > mtd { padding-top: 0.2ex; padding-bottom: 0.2ex; }
+}
+
+
+.tml-eqn::before {
+  counter-increment: tmlEqnNo;
+  content: "(" counter(tmlEqnNo) ")";
+}
+
+body {
+  counter-reset: tmlEqnNo;
+}
+
+/* Math (src/math.js). Temml's own rules come before this file (src/themes/math-css.js). MathML takes its colour from the text around it, so every theme and mode works. */
+.am-math-block { display: block; max-width: 100%; overflow-x: auto; margin: 10px 0; }
+/* A marked $$ block is dir="ltr", but the note chip inside it is the reader's text and follows the page. */
+html[dir="rtl"] .am-math-block .am-mark-note { direction: rtl; }
+/* Inline formulas wrap at relations and operators (Chromium, wrap: "tex"); one part that cannot break scrolls inside its box and never widens the panel. */
+math:not(.tml-display) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* A formula that Temml could not read: the TeX as written, in the error colour. */
+.am-math-error {
+  font-family: var(--font-mono); font-size: 0.9em; color: var(--err); background: var(--err-bg);
+  padding: 1px 5px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+
 /* Node subtitles (flow, "Name | subtitle"). Only a page with one carries this file, the way only a page with a chart carries the chart styles.
    The subtitle reads the usual tokens, so every theme and mode works. */
 .am-diagram .am-node-sub { fill: var(--ink-2, #4b5260); font-size: var(--am-fs-d-edge); font-weight: 400; }
@@ -1146,7 +1527,7 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 </style>
 </head>
 <body>
-<div class="am-toolbar" data-am-root-lang="zh-CN" data-am-root-theme="blueprint" data-am-root-mode="auto" data-am-root-style="80">
+<div class="am-toolbar" data-am-root-lang="zh-CN" data-am-root-theme="blueprint" data-am-root-mode="auto" data-am-root-style="off">
 <label class="am-pick">主题<select data-am="theme"><option value="blueprint" selected>图纸</option><option value="shadcn">卡片</option><option value="paper">纸张</option></select></label>
 <label class="am-pick">明暗<select data-am="mode"><option value="auto" selected>跟随系统</option><option value="light">亮</option><option value="dark">暗</option></select></label>
 <button class="am-btn" type="button" data-am="scale-down" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="缩小文字" title="缩小文字" hidden>A−</button><button class="am-btn" type="button" data-am="scale-up" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="放大文字" title="放大文字" hidden>A+</button>
@@ -1160,84 +1541,163 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 <button class="am-export-item" type="button" role="menuitem" data-export="download" aria-describedby="am-export-download-note"><span>下载 PNG</span><small class="am-export-note" id="am-export-download-note" aria-hidden="true"></small></button>
 <button class="am-export-item" type="button" role="menuitem" data-export="pdf" aria-describedby="am-export-pdf-note"><span>保存为 PDF</span><small class="am-export-note" id="am-export-pdf-note" aria-hidden="true"></small></button>
 </div>
-<main class="am-sheet">
-<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-13 09:10 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>第 2 章精读：WebGL 起步、双着色器与数据通道</h1><p class="am-sub">书 P.9–66（PDF P.36–93）· 五步递进示例 · 坐标轴翻转 · 原书勘误与代码走读</p><div class="am-intro am-md"><div class="am-md"><p>第 2 章建立最小 WebGL 渲染链路：顶点着色器逐点算坐标与尺寸，片元着色器逐像素涂颜色，JS 用 attribute 与 uniform 跨端传参。</p>
+<main class="am-doc">
+<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-13 09:52 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>第 2 章深度精读：Your First Step with WebGL</h1><p class="am-sub">书 P.9–66（PDF P.36–93）· 五步递进示例 · 双着色器机制 · 坐标变换推导 · 原书勘误实证</p><div class="am-intro am-md"><div class="am-md"><p>第 2 章通过 5 个层层递进的完整程序，走通了 WebGL 最核心的“<strong>CPU（JavaScript）准备状态与数据 → 顶点着色器逐点定位 → 光栅化拆解 → 片元着色器逐像素上色 → 颜色缓冲上屏重置</strong>”全链路。</p>
+<ul>
+<li><strong>关联导航</strong>：<a href="../00-book-overview.html">← 返回全书脉络门户</a> · <a href="../../timeline/timeline.html">查看对话时间线</a> · <a href="ch02-q1-q3-pipeline-state-hardware.html">本章深度答疑：双物体管线 / 大状态机与 D3D / 7 大 GPU 硬件根因 →</a> · <a href="ch02-q4-colored-points-diagram.html">详注版 <code>colored_points.js</code> 流程图与代码精讲 →</a></li>
+</ul>
 </div></div></header>
-<div class="am-frame">
-<div class="am-ruler am-ruler--top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="am-ruler am-ruler--right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
-<div class="am-grid" style="--cols: 3">
-<section class="am-panel am-span-wide" id="panel-A" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">A</span><h2>本章 5 个示例递进链</h2></header>
-<div class="am-panel-body"><div class="am-tl-wrap"><ol class="am-timeline am-timeline--h" style="--n: 5"><li class="am-tl-item"><span class="am-tl-when">书P.16 HelloCanvas</span><span class="am-tl-dot"></span><span class="am-tl-title">清空颜色缓冲区</span><span class="am-tl-text">getWebGLContext + clearColor + clear(COLOR_BUFFER_BIT)</span></li><li class="am-tl-item"><span class="am-tl-when">书P.23 HelloPoint1</span><span class="am-tl-dot"></span><span class="am-tl-title">硬编码双着色器</span><span class="am-tl-text">首次引入 gl_Position(vec4)、gl_PointSize 与 gl_FragColor</span></li><li class="am-tl-item"><span class="am-tl-when">书P.41 HelloPoint2</span><span class="am-tl-dot"></span><span class="am-tl-title">attribute 动态传点位</span><span class="am-tl-text">getAttribLocation + vertexAttrib3f 自动补 w=1.0</span></li><li class="am-tl-item"><span class="am-tl-when">书P.50 ClickedPoints</span><span class="am-tl-dot"></span><span class="am-tl-title">鼠标交互与重绘循环</span><span class="am-tl-text">DOM 像素转 [-1,1] 裁剪坐标，全量数组重绘防缓冲丢失</span></li><li class="am-tl-item am-tl-item--hi"><span class="am-tl-when">书P.58 ColoredPoints</span><span class="am-tl-dot"></span><span class="am-tl-title">uniform 动态传颜色</span><span class="am-tl-text">getUniformLocation + uniform4f 按象限变色</span></li></ol></div></div>
+<div class="am-doc-layout am-doc-layout--rail-end">
+<nav class="am-toc" aria-label="目录" data-side="end" data-flow="in"><details class="am-outline"><summary aria-label="目录"><span class="am-ticks" aria-hidden="true"><i class="am-tick" data-id="A" data-title="A · 本章 5 个递进示例的设计主线"></i><i class="am-tick" data-id="B" data-title="B · 从 2D Canvas 到 WebGL 三大底层缓冲区（书 P.9–23）"></i><i class="am-tick" data-id="C" data-title="C · 双着色器职责、齐次坐标与右手裁剪空间（书 P.23–40）"></i><i class="am-tick" data-id="D" data-title="D · CPU → GPU 双数据通道：`attribute` 与 `uniform`（书 P.41–66）"></i><i class="am-tick" data-id="E" data-title="E · 鼠标点击坐标三层换算与颜色缓冲自动重置实验（书 P.50–58）"></i><i class="am-tick" data-id="F" data-title="F · 原书勘误与 WebGL 规范实证避坑表"></i><i class="am-tick" data-id="G" data-title="G · 随书实验室执行阶段总览（上图）"></i><i class="am-tick" data-id="H" data-title="H · 随书实验室主循环代码走读（下码）"></i><i class="am-tick" data-id="I" data-title="I · 第 2 章通关费曼自测（2 题）"></i></span></summary><ol class="am-outline-list"><li><a href="#panel-A">A · 本章 5 个递进示例的设计主线</a></li><li><a href="#panel-B">B · 从 2D Canvas 到 WebGL 三大底层缓冲区（书 P.9–23）</a></li><li><a href="#panel-C">C · 双着色器职责、齐次坐标与右手裁剪空间（书 P.23–40）</a></li><li><a href="#panel-D">D · CPU → GPU 双数据通道：`attribute` 与 `uniform`（书 P.41–66）</a></li><li><a href="#panel-E">E · 鼠标点击坐标三层换算与颜色缓冲自动重置实验（书 P.50–58）</a></li><li><a href="#panel-F">F · 原书勘误与 WebGL 规范实证避坑表</a></li><li><a href="#panel-G">G · 随书实验室执行阶段总览（上图）</a></li><li><a href="#panel-H">H · 随书实验室主循环代码走读（下码）</a></li><li><a href="#panel-I">I · 第 2 章通关费曼自测（2 题）</a></li></ol></details></nav>
+<div class="am-doc-body">
+<section class="am-panel" id="panel-A">
+<header class="am-panel-head"><span class="am-panel-id">A</span><h2>本章 5 个递进示例的设计主线</h2></header>
+<div class="am-panel-body"><div class="am-tl-wrap"><ol class="am-timeline am-timeline--h" style="--n: 5"><li class="am-tl-item"><span class="am-tl-when">书P.16 HelloCanvas</span><span class="am-tl-dot"></span><span class="am-tl-title">最小清屏程序</span><span class="am-tl-text">获取 WebGL 上下文，设置驻留清屏色并清空颜色缓冲区</span></li><li class="am-tl-item"><span class="am-tl-when">书P.23 HelloPoint1</span><span class="am-tl-dot"></span><span class="am-tl-title">硬编码双着色器</span><span class="am-tl-text">引入 GLSL 顶点与片元着色器，理解齐次坐标与右手裁剪空间</span></li><li class="am-tl-item"><span class="am-tl-when">书P.41 HelloPoint2</span><span class="am-tl-dot"></span><span class="am-tl-title">attribute 动态传点位</span><span class="am-tl-text">打通 JS 向顶点着色器传逐顶点数据的标准三步法</span></li><li class="am-tl-item"><span class="am-tl-when">书P.50 ClickedPoints</span><span class="am-tl-dot"></span><span class="am-tl-title">鼠标交互与重绘循环</span><span class="am-tl-text">推导窗口到裁剪空间的坐标转换，揭示颜色缓冲上屏后自动重置机制</span></li><li class="am-tl-item am-tl-item--hi"><span class="am-tl-when">书P.58 ColoredPoints</span><span class="am-tl-dot"></span><span class="am-tl-title">uniform 动态传颜色</span><span class="am-tl-text">打通 JS 向片元着色器传全局一致常量的通道，实现四象限动态变色</span></li></ol></div>
+<div class="am-md"><p>作者没有一上来就堆砌三角形与矩阵，而是故意只画“一个点”，把每次新增的复杂度严格控制在 <strong>1 个新概念</strong>：先跑通上下文与缓冲区（<code>HelloCanvas</code>），再引入固定写死坐标的 GPU 双着色器（<code>HelloPoint1</code>），接着解决“位置怎么从 JS 传进顶点着色器”（<code>HelloPoint2</code> + <code>attribute</code>），再结合鼠标点击引入坐标轴换算与重绘机制（<code>ClickedPoints</code>），最后解决“颜色怎么从 JS 传进片元着色器”（<code>ColoredPoints</code> + <code>uniform</code>）。</p>
+</div></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-B" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">B</span><h2>CPU 到 GPU 双着色器传参通道</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 1241 170" width="1241" height="170" role="img" aria-label="流程图：JavaScript 主程序、attribute 变量、uniform 变量、Vertex Shader、Fragment Shader、光栅化拆解片元、Color Buffer" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M146.6,98.5 L192.3,111 Q238,123.5 281.2,123.5 L324.5,123.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="192.7" y="114.5" width="90.5" height="18" rx="3"/><text x="238" y="123.5" text-anchor="middle" dominant-baseline="central">逐顶点变化数据</text></g></g><g data-step="1"><path class="am-edge" d="M146.6,63.5 L192.3,51 Q238,38.5 287.8,38.5 L337.6,38.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="175.5" y="29.5" width="125" height="18" rx="3"/><text x="238" y="38.5" text-anchor="middle" dominant-baseline="central">单次绘制全局一致数据</text></g></g><g data-step="2"><path class="am-edge" d="M454.1,123.5 L465.6,123.5 Q477.1,123.5 488.6,121.8 L500.1,120.2" marker-end="url(#am1-arrow)"/></g><g data-step="3"><path class="am-edge" d="M441,56 L459.1,62.1 Q477.1,68.3 488.6,73.8 L500.1,79.3" marker-end="url(#am1-arrow)"/></g><g data-step="4"><path class="am-edge" d="M441,32.6 L459.1,30.6 Q477.1,28.5 521.3,28.5 Q565.4,28.5 609.6,28.5 Q653.7,28.5 711,28.5 Q768.4,28.5 825.7,28.5 Q883.1,28.5 902.9,38.4 L922.7,48.3" marker-end="url(#am1-arrow)"/></g><g data-step="5"><path class="am-edge" d="M630.7,130.9 L642.2,134.5 Q653.7,138 681.3,138 L708.9,138" marker-end="url(#am1-arrow)"/></g><g data-step="5"><path class="am-edge" d="M827.9,138 L855.5,138 Q883.1,138 910.8,117.6 L938.5,97.3" marker-end="url(#am1-arrow)"/></g><g data-step="6"><path class="am-edge" d="M1037.5,72.8 L1049,72.8 Q1060.5,72.8 1072,72.8 L1083.5,72.8" marker-end="url(#am1-arrow)"/></g><g data-step="7"><path class="am-edge am-edge--dashed" d="M630.7,82.6 L642.2,77.7 Q653.7,72.8 711,72.8 Q768.4,72.8 825.7,72.8 Q883.1,72.8 894.6,72.8 L906.1,72.8" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="677.7" y="63.8" width="181.4" height="18" rx="3"/><text x="768.4" y="72.8" text-anchor="middle" dominant-baseline="central">varying 插值桥梁（第 5 章解锁）</text></g></g></g><g><g class="am-node am-node--rect" data-key="JavaScript 主程序" data-step="0"><rect class="am-node-shape" x="14" y="63.5" width="137.5" height="35" rx="3"/><text x="82.7" y="81" text-anchor="middle" dominant-baseline="central" class="am-node-text">JavaScript 主程序</text></g><g class="am-node am-node--rect am-node--hi" data-key="attribute 变量" data-step="0"><rect class="am-node-shape" x="324.5" y="99" width="129.7" height="49" rx="3"/><text x="389.3" y="116.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">attribute 变量</text><text x="389.3" y="132" text-anchor="middle" dominant-baseline="central" class="am-node-sub">仅限 Vertex Shader</text></g><g class="am-node am-node--rect am-node--hi" data-key="uniform 变量" data-step="1"><rect class="am-node-shape" x="337.6" y="14" width="103.4" height="49" rx="3"/><text x="389.3" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">uniform 变量</text><text x="389.3" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">双着色器通用</text></g><g class="am-node am-node--rect" data-key="Vertex Shader" data-step="2"><rect class="am-node-shape" x="500.1" y="79.3" width="130.6" height="63" rx="3"/><text x="565.4" y="96.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">Vertex Shader</text><text x="565.4" y="112.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">输出 gl_Position 与</text><text x="565.4" y="126.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">gl_PointSize</text></g><g class="am-node am-node--rect" data-key="Fragment Shader" data-step="4"><rect class="am-node-shape" x="906.1" y="48.3" width="131.5" height="49" rx="3"/><text x="971.8" y="65.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">Fragment Shader</text><text x="971.8" y="81.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">输出 gl_FragColor</text></g><g class="am-node am-node--rect" data-key="光栅化拆解片元" data-step="5"><rect class="am-node-shape" x="708.9" y="120.5" width="119" height="35" rx="3"/><text x="768.4" y="138" text-anchor="middle" dominant-baseline="central" class="am-node-text">光栅化拆解片元</text></g><g class="am-node am-node--db" data-key="Color Buffer" data-step="6"><path class="am-node-shape" d="M1083.5,41.3 A71.5,7 0 0 1 1226.5,41.3 V104.3 A71.5,7 0 0 1 1083.5,104.3 Z"/><path class="am-node-shape" d="M1083.5,41.3 A71.5,7 0 0 0 1226.5,41.3"/><text x="1155" y="62.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">Color Buffer</text><text x="1155" y="78.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">绘制上屏后默认重置为</text><text x="1155" y="92.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">0,0,0,0</text></g></g></svg></figure></div>
-</section>
-<section class="am-panel am-span-wide" id="panel-C" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">C</span><h2>坐标转换与齐次坐标显微镜</h2></header>
-<div class="am-panel-body"><div class="am-annot"><div class="am-annot-head"><span>鼠标坐标 → WebGL 裁剪空间</span><span class="am-annot-meta">书 P.54–55 &amp; P.60</span></div><div class="am-annot-scroll"><div class="am-annot-line" style="--rows: 2">clipX = ((<span class="am-seg"><span class="am-seg-t">ev.clientX - rect.left</span><span class="am-seg-n" style="--row: 0">1. 浏览器窗口转 Canvas 左上角像素</span></span>) - <span class="am-seg"><span class="am-seg-t">width / 2</span><span class="am-seg-n" style="--row: 0">2. 原点移至画布中心</span></span>) / <span class="am-seg"><span class="am-seg-t">(width / 2)</span><span class="am-seg-n" style="--row: 1">3. 归一化到 [-1.0, +1.0]</span></span></div></div><div class="am-annot-scroll"><div class="am-annot-line" style="--rows: 1">clipY = (<span class="am-seg am-seg--err"><span class="am-seg-t">height / 2 - (ev.clientY - rect.top)</span><span class="am-seg-n" style="--row: 0">Canvas Y 轴向下为正，WebGL 向上为正，必须相减翻转</span></span>) / (height / 2)</div></div><div class="am-annot-caption">齐次坐标 (x, y, z, w) 等价于三维坐标 (x/w, y/w, z/w)；w=1.0 表示常规空间点，w→0 趋向无穷远（书 P.35）</div></div></div>
-</section>
-<section class="am-panel am-span-wide" id="panel-D" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">D</span><h2>D attribute 与 uniform 对照及原书勘误避坑</h2></header>
-<div class="am-panel-body"><div class="am-md"><div class="am-table-wrap"><table>
+<section class="am-panel" id="panel-B">
+<header class="am-panel-head"><span class="am-panel-id">B</span><h2>从 2D Canvas 到 WebGL 三大底层缓冲区（书 P.9–23）</h2></header>
+<div class="am-panel-body"><div class="am-md"><ul>
+<li><strong>颜色归一化范围差异</strong>：2D Canvas 使用 <code>0 ~ 255</code> 整数描述 RGB（如 <code>rgba(0, 0, 255, 1.0)</code>），而 WebGL 继承 OpenGL 传统，所有颜色与透明度分量统一使用 <strong><code>0.0 ~ 1.0</code> 浮点数</strong>（超出范围会被截断到 <code>0.0</code> 或 <code>1.0</code>）。</li>
+<li><strong>状态驻留机制（书 P.22）</strong>：调用 <code>gl.clearColor(r, g, b, a)</code> 并不会立刻把画布涂成该颜色，它只是在 WebGL 状态机里登记“以后每次清屏用什么颜色”。一旦登记，这个值会一直保留在 WebGL 系统中，后续重绘只需调用 <code>gl.clear(gl.COLOR_BUFFER_BIT)</code> 即可，无需重复调用 <code>clearColor</code>。</li>
+<li><strong>多缓冲区模型（书 P.22–23 Table 2.1）</strong>：<code>gl.clear()</code> 的参数不是画布元素，而是底层硬件缓冲区的位掩码（可用按位或 <code>|</code> 同时清空多个缓冲区）：</li>
+</ul>
+<div class="am-table-wrap"><table>
 <thead>
 <tr>
-<th>维度 / 勘误点</th>
-<th><code>attribute</code>（逐顶点属性）</th>
-<th><code>uniform</code>（全局一致常量）</th>
-<th>实战避坑与原书勘误锚点</th>
+<th>缓冲区名称</th>
+<th>位掩码常量</th>
+<th>默认清屏值</th>
+<th>修改默认值 API</th>
+<th>核心职责与解锁章节</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>可用着色器范围</td>
-<td>仅 <code>Vertex Shader</code></td>
-<td><code>Vertex</code> 与 <code>Fragment</code> 均可</td>
-<td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">片元着色器不可声明 <code>attribute</code>（书 P.61）</span></span></td>
+<td>颜色缓冲区（Color Buffer）</td>
+<td><code>gl.COLOR_BUFFER_BIT</code></td>
+<td><code>(0.0, 0.0, 0.0, 0.0)</code> 透明黑</td>
+<td><code>gl.clearColor(r,g,b,a)</code></td>
+<td>存放最终显示到屏幕上的像素 RGBA 颜色（本章核心）</td>
 </tr>
 <tr>
-<td>查无此变量返回值</td>
-<td>返回整数 <strong><code>-1</code></strong></td>
-<td>返回对象 <strong><code>null</code></strong></td>
-<td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text"><strong>高频踩坑</strong>：JS 中 <code>null &lt; 0</code> 为 <code>false</code>，<code>uniform</code> 必须用 <code>if (!loc)</code> 判空（书 P.63）</span></span></td>
+<td>深度缓冲区（Depth Buffer / Z-Buffer）</td>
+<td><code>gl.DEPTH_BUFFER_BIT</code></td>
+<td><code>1.0</code>（最远裁剪面）</td>
+<td><code>gl.clearDepth(depth)</code></td>
+<td>记录每个像素当前最近片元的深度 <code>z</code>，解决三维前后遮挡（第 7 章解锁）</td>
 </tr>
 <tr>
-<td>缺省分量补齐规则</td>
-<td><code>vertexAttrib3f</code> 自动补 <code>(x,y,z,1.0)</code></td>
-<td>必须与着色器声明维度严格一致</td>
-<td><span class="am-status am-status--no"><span class="am-status-icon" aria-hidden="true">✗</span><span class="am-status-text"><strong>原书勘误（书 P.65）</strong>：书中误写 <code>uniform1f/2f/3f</code> 也会对 <code>vec4</code> 自动补 <code>0.0/1.0</code>，实际 WebGL 规范要求维度严格匹配否则报 <code>INVALID_OPERATION</code></span></span></td>
-</tr>
-<tr>
-<td>非正方形画布坐标公式</td>
-<td>Listing 2.7（书 P.51）宽高写反</td>
-<td>Listing 2.8（书 P.60）已修正</td>
-<td><span class="am-status am-status--no"><span class="am-status-icon" aria-hidden="true">✗</span><span class="am-status-text"><strong>原书勘误（书 P.51）</strong>：<code>ClickedPoints.js</code> 误把 <code>x</code> 除以 <code>height/2</code>、<code>y</code> 除以 <code>width/2</code>，仅在正方形画布碰巧不出错</span></span></td>
-</tr>
-<tr>
-<td>颜色缓冲区生命周期</td>
-<td>每次事件回调结束上屏后重置</td>
-<td>默认重置为透明 <code>(0,0,0,0)</code></td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">每次点击必须遍历 <code>points</code> 数组全量重绘，且先 <code>gl.clear</code> 防止画布变透明透出网页白底（书 P.56–57）</span></span></td>
-</tr>
-<tr>
-<td>GLSL ES 强类型检查</td>
-<td><code>float</code> 必须带小数点 <code>10.0</code></td>
-<td><code>vec4</code> 分量同样须为浮点字面量</td>
-<td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">写 <code>gl_PointSize = 10;</code> 会直接触发着色器编译报错（书 P.34）</span></span></td>
+<td>模板缓冲区（Stencil Buffer）</td>
+<td><code>gl.STENCIL_BUFFER_BIT</code></td>
+<td><code>0</code></td>
+<td><code>gl.clearStencil(s)</code></td>
+<td>按像素掩码裁剪任意形状绘制区域（如镜面反射、描边）</td>
 </tr>
 </tbody></table></div>
 </div></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-E" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">E</span><h2>随书实验室执行阶段总览（上下布局·上图）</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 862 80" width="862" height="80" role="img" aria-label="流程图：1. 获取上下文与链接着色器、2. 查询 attribute/uniform 槽位、3. 监听点击换算裁剪坐标、4. 清空缓冲并全量回放点集" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M187.3,40 L198.8,40 Q210.3,40 221.8,40 L233.3,40" marker-end="url(#am2-arrow)"/></g><g data-step="0"><path class="am-edge" d="M409.3,40 L420.8,40 Q432.3,40 443.8,40 L455.3,40" marker-end="url(#am2-arrow)"/></g><g data-step="0"><path class="am-edge" d="M628.6,40 L640.1,40 Q651.6,40 663.1,40 L674.6,40" marker-end="url(#am2-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="1. 获取上下文与链接着色器" data-step="0"><rect class="am-node-shape" x="14" y="14" width="173.3" height="52" rx="3"/><text x="100.7" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">1. 获取上下文与链接着色</text><text x="100.7" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">器</text></g><g class="am-node am-node--rect" data-key="2. 查询 attribute/uniform 槽位" data-step="0"><rect class="am-node-shape" x="233.3" y="14" width="175.9" height="52" rx="3"/><text x="321.3" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">2. 查询 attribute/uniform</text><text x="321.3" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">槽位</text></g><g class="am-node am-node--rect" data-key="3. 监听点击换算裁剪坐标" data-step="0"><rect class="am-node-shape" x="455.3" y="22.5" width="173.3" height="35" rx="3"/><text x="541.9" y="40" text-anchor="middle" dominant-baseline="central" class="am-node-text">3. 监听点击换算裁剪坐标</text></g><g class="am-node am-node--rect" data-key="4. 清空缓冲并全量回放点集" data-step="0"><rect class="am-node-shape" x="674.6" y="14" width="173.3" height="52" rx="3"/><text x="761.3" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">4. 清空缓冲并全量回放点</text><text x="761.3" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">集</text></g></g></svg></figure></div>
+<section class="am-panel" id="panel-C">
+<header class="am-panel-head"><span class="am-panel-id">C</span><h2>双着色器职责、齐次坐标与右手裁剪空间（书 P.23–40）</h2></header>
+<div class="am-panel-body"><div class="am-md"><p>传统 2D API 只需调一句 <code>fillRect</code> 就能画图，但三维场景的光照、材质、骨骼形变组合无穷无尽，固定函数根本无法穷举。因此 OpenGL ES 2.0 / WebGL 强制要求开发者编写运行在 GPU 上的两段类 C 语言（GLSL ES）着色器：</p>
+<ol>
+<li><strong>顶点着色器（Vertex Shader）—— 逐顶点执行（Per-Vertex）</strong>：<ul>
+<li>调用 <code>gl.drawArrays(gl.POINTS, 0, 1)</code> 时，<code>count = 1</code>，顶点着色器的 <code>void main()</code> 执行 1 次。</li>
+<li><strong><code>gl_Position</code>（必写内置变量，类型 <code>vec4</code>）</strong>：输出顶点在裁剪空间中的齐次坐标。如果不赋值，行为未定义。</li>
+<li><strong><code>gl_PointSize</code>（可选内置变量，类型 <code>float</code>）</strong>：输出点光栅化后的方形像素边长（默认 <code>1.0</code>）。注意 GLSL ES 是严格强类型语言，写 <code>gl_PointSize = 10;</code>（整数赋给 <code>float</code>）会直接编译报错，必须写 <code>10.0</code>（书 P.34）。并且硬件为了极速光栅化，默认把点画成 <code>10×10</code> 像素的<strong>实心正方形</strong>而非圆形（圆点需在第 10 章片元着色器里按圆心距离 <code>discard</code> 边角片元）。</li>
+</ul>
+</li>
+<li><strong>片元着色器（Fragment Shader）—— 逐片元执行（Per-Fragment）</strong>：<ul>
+<li>光栅化器把 <code>10×10</code> 的点拆成 100 个候选像素片元后，片元着色器对这 100 个片元并行各跑 1 次，向必写内置变量 <strong><code>gl_FragColor</code>（<code>vec4</code>）</strong> 写入 RGBA 颜色。</li>
+</ul>
+</li>
+<li><strong>齐次坐标（Homogeneous Coordinates，书 P.35）</strong>：<div class="am-math-block" dir="ltr"><math dir="ltr" data-am-tex="$$ (x, y, z, w) \equiv \left(\frac{x}{w}, \frac{y}{w}, \frac{z}{w}\right) \quad (w \ge 0) $$" display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>w</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≡</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mi>x</mi><mi>w</mi></mfrac><mo separator="true">,</mo><mfrac><mi>y</mi><mi>w</mi></mfrac><mo separator="true">,</mo><mfrac><mi>z</mi><mi>w</mi></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>w</mi><mo>≥</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<ul>
+<li>当 <code>w = 1.0</code> 时，<code>(x, y, z, 1.0)</code> 完全等价于三维空间点 <code>(x, y, z)</code>；当 <math dir="ltr" data-am-tex="$w \to 0$"><mrow><mi>w</mi><mo>→</mo></mrow><mrow><mn>0</mn></mrow></math> 时，坐标趋向无穷远（常用于表示平行光方向向量，不受平移影响）。引入第四维 <code>w</code> 的最大工程价值是：<strong>让三维空间中的平移、旋转、缩放与透视投影都能统一写成同一个 4×4 矩阵与 <code>vec4</code> 的乘法</strong>，GPU 硬件只需猛算 <code>4×4</code> 矩阵乘加指令即可（第 3 章与第 7 章展开）。</li>
+</ul>
+</li>
+<li><strong>WebGL 默认裁剪空间坐标系（书 P.38–39）</strong>：<ul>
+<li>面向屏幕时：中心为原点 <code>(0.0, 0.0, 0.0)</code>，<strong>X 轴向右为正</strong> <code>[-1.0, +1.0]</code>，<strong>Y 轴向上为正</strong> <code>[-1.0, +1.0]</code>，<strong>Z 轴垂直屏幕指向观察者为正</strong>（右手坐标系，手指从 +X 弯向 +Y 时大拇指指向屏幕外的你）。</li>
+</ul>
+</li>
+</ol>
+</div></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-F" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">F</span><h2>随书实验室主循环代码走读（上下布局·下码）</h2></header>
+<section class="am-panel" id="panel-D">
+<header class="am-panel-head"><span class="am-panel-id">D</span><h2>CPU → GPU 双数据通道：`attribute` 与 `uniform`（书 P.41–66）</h2></header>
+<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 1416 170" width="1416" height="170" role="img" aria-label="流程图：JavaScript 主程序、attribute 变量、uniform 变量、Vertex Shader、Fragment Shader、光栅化拆解片元、Color Buffer" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M151.5,93.9 L229.9,108.7 Q308.3,123.5 386.8,123.5 L465.2,123.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="199.6" y="114.5" width="217.5" height="18" rx="3"/><text x="308.3" y="123.5" text-anchor="middle" dominant-baseline="central">逐顶点变化数据（坐标/尺寸/UV/法线）</text></g></g><g data-step="1"><path class="am-edge" d="M151.5,68.1 L229.9,53.3 Q308.3,38.5 393.3,38.5 L478.4,38.5" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="175.5" y="29.5" width="265.8" height="18" rx="3"/><text x="308.3" y="38.5" text-anchor="middle" dominant-baseline="central">单次 draw 全局一致常量（颜色/MVP矩阵/光源）</text></g></g><g data-step="2"><path class="am-edge" d="M594.9,123.5 L606.4,123.5 Q617.9,123.5 629.4,121.8 L640.9,120.2" marker-end="url(#am1-arrow)"/></g><g data-step="3"><path class="am-edge" d="M581.8,56 L599.8,62.1 Q617.9,68.3 629.4,73.8 L640.9,79.3" marker-end="url(#am1-arrow)"/></g><g data-step="4"><path class="am-edge" d="M581.8,32.6 L599.8,30.6 Q617.9,28.5 662,28.5 Q706.2,28.5 750.3,28.5 Q794.5,28.5 860.4,28.5 Q926.4,28.5 992.3,28.5 Q1058.3,28.5 1078.1,38.4 L1097.9,48.3" marker-end="url(#am1-arrow)"/></g><g data-step="5"><path class="am-edge" d="M771.5,130.9 L783,134.5 Q794.5,138 830.7,138 L866.9,138" marker-end="url(#am1-arrow)"/></g><g data-step="5"><path class="am-edge" d="M985.9,138 L1022.1,138 Q1058.3,138 1086,117.6 L1113.7,97.3" marker-end="url(#am1-arrow)"/></g><g data-step="6"><path class="am-edge" d="M1212.8,72.8 L1224.3,72.8 Q1235.8,72.8 1247.3,72.8 L1258.8,72.8" marker-end="url(#am1-arrow)"/></g><g data-step="7"><path class="am-edge am-edge--dashed" d="M771.5,82.6 L783,77.7 Q794.5,72.8 860.4,72.8 Q926.4,72.8 992.3,72.8 Q1058.3,72.8 1069.8,72.8 L1081.3,72.8" marker-end="url(#am1-arrow)"/><g class="am-edge-label"><rect x="818.5" y="63.8" width="215.9" height="18" rx="3"/><text x="926.4" y="72.8" text-anchor="middle" dominant-baseline="central">varying 光栅化插值桥梁（第 5 章解锁）</text></g></g></g><g><g class="am-node am-node--rect" data-key="JavaScript 主程序" data-step="0"><rect class="am-node-shape" x="14" y="63.5" width="137.5" height="35" rx="3"/><text x="82.7" y="81" text-anchor="middle" dominant-baseline="central" class="am-node-text">JavaScript 主程序</text></g><g class="am-node am-node--rect am-node--hi" data-key="attribute 变量" data-step="0"><rect class="am-node-shape" x="465.2" y="99" width="129.7" height="49" rx="3"/><text x="530.1" y="116.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">attribute 变量</text><text x="530.1" y="132" text-anchor="middle" dominant-baseline="central" class="am-node-sub">仅限 Vertex Shader</text></g><g class="am-node am-node--rect am-node--hi" data-key="uniform 变量" data-step="1"><rect class="am-node-shape" x="478.4" y="14" width="103.4" height="49" rx="3"/><text x="530.1" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">uniform 变量</text><text x="530.1" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">双着色器通用</text></g><g class="am-node am-node--rect" data-key="Vertex Shader" data-step="2"><rect class="am-node-shape" x="640.9" y="79.3" width="130.6" height="63" rx="3"/><text x="706.2" y="96.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">Vertex Shader</text><text x="706.2" y="112.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">输出 gl_Position 与</text><text x="706.2" y="126.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">gl_PointSize</text></g><g class="am-node am-node--rect" data-key="Fragment Shader" data-step="4"><rect class="am-node-shape" x="1081.3" y="48.3" width="131.5" height="49" rx="3"/><text x="1147.1" y="65.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">Fragment Shader</text><text x="1147.1" y="81.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">输出 gl_FragColor</text></g><g class="am-node am-node--rect" data-key="光栅化拆解片元" data-step="5"><rect class="am-node-shape" x="866.9" y="120.5" width="119" height="35" rx="3"/><text x="926.4" y="138" text-anchor="middle" dominant-baseline="central" class="am-node-text">光栅化拆解片元</text></g><g class="am-node am-node--db" data-key="Color Buffer" data-step="6"><path class="am-node-shape" d="M1258.8,41.3 A71.5,7 0 0 1 1401.8,41.3 V104.3 A71.5,7 0 0 1 1258.8,104.3 Z"/><path class="am-node-shape" d="M1258.8,41.3 A71.5,7 0 0 0 1401.8,41.3"/><text x="1330.3" y="62.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">Color Buffer</text><text x="1330.3" y="78.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">绘制上屏后默认重置为</text><text x="1330.3" y="92.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">0,0,0,0</text></g></g></svg></figure>
+<div class="am-md"><ul>
+<li><strong>GLSL 全局输入声明格式</strong>：<code>存储限定符 数据类型 变量名;</code>，本书统一约定 <code>a_</code> 前缀代表 <code>attribute</code>（如 <code>attribute vec4 a_Position;</code>），<code>u_</code> 前缀代表 <code>uniform</code>（如 <code>uniform vec4 u_FragColor;</code>）。</li>
+<li><strong>WebGL 族函数命名规律（书 P.48 Figure 2.24）</strong>：<code>基础函数名 + 分量个数(1|2|3|4) + 参数类型(f|i) + 可选数组标记(v)</code>：<ul>
+<li>例如 <code>gl.vertexAttrib3f(loc, v0, v1, v2)</code> 表示向 <code>attribute</code> 槽位传 <strong>3 个 float</strong> 标量；</li>
+<li>末尾带 <code>v</code>（vector）如 <code>gl.vertexAttrib4fv(loc, new Float32Array([1,2,3,1]))</code> 表示接收一个包含 4 个元素的类型化数组。</li>
+</ul>
+</li>
+<li><strong>为什么片元着色器不能声明 <code>attribute</code>？（书 P.61）</strong>：因为 <code>attribute</code> 是逐<strong>顶点</strong>绑定的（一个三角形只有 3 个顶点，却可能光栅化出上万个像素片元，片元与顶点不是 1:1 关系）。要把数据传进片元着色器只有两条路：① 所有片元共用同一个常量值时用 <strong><code>uniform</code></strong>；② 需要把三个顶点的不同颜色平滑过渡到内部每个片元时，用第 5 章解锁的 <strong><code>varying</code></strong>（硬件自动插值）。</li>
+</ul>
+</div></div>
+</section>
+<section class="am-panel" id="panel-E">
+<header class="am-panel-head"><span class="am-panel-id">E</span><h2>鼠标点击坐标三层换算与颜色缓冲自动重置实验（书 P.50–58）</h2></header>
+<div class="am-panel-body"><div class="am-annot"><div class="am-annot-head"><span>鼠标点击坐标 → WebGL 裁剪空间换算公式</span><span class="am-annot-meta">书 P.54–55 &amp; P.60</span></div><div class="am-annot-scroll"><div class="am-annot-line" style="--rows: 2">clipX = ((<span class="am-seg"><span class="am-seg-t">ev.clientX - rect.left</span><span class="am-seg-n" style="--row: 0">1. 减去 Canvas 左边缘在浏览器视口中的偏移，转为画布局部像素</span></span>) - <span class="am-seg"><span class="am-seg-t">canvas.width / 2</span><span class="am-seg-n" style="--row: 1">2. 将原点从左上角平移到画布正中心</span></span>) / <span class="am-seg"><span class="am-seg-t">(canvas.width / 2)</span><span class="am-seg-n" style="--row: 0">3. 按半宽缩放归一化到 [-1.0, +1.0]</span></span></div></div><div class="am-annot-scroll"><div class="am-annot-line" style="--rows: 1">clipY = (<span class="am-seg am-seg--err"><span class="am-seg-t">canvas.height / 2 - (ev.clientY - rect.top)</span><span class="am-seg-n" style="--row: 0">关键翻转：Canvas 像素 Y 轴向下为正，WebGL Y 轴向上为正，用半高减去局部 y 同时完成平移与正负翻转</span></span>) / (canvas.height / 2)</div></div><div class="am-annot-caption">代数验算：点击左上角 (canvasX=0, canvasY=0) 得 (-1, +1)；点击正中心得 (0, 0)；点击右下角 (width, height) 得 (+1, -1)。</div></div>
+<div class="am-md"><h3>为什么每次点击必须把历史点存在数组里从头重画一遍？（书 P.56–57 关键实验）</h3>
+<p>在 2D Canvas 中，画上去的矩形会一直留在画布位图里；但在 WebGL 默认配置（<code>preserveDrawingBuffer: false</code>）下，<strong>一旦鼠标点击事件回调执行完毕、浏览器把当前颜色缓冲区合成显示到屏幕上之后，底层颜色缓冲区会被自动重置回默认值 <code>(0.0, 0.0, 0.0, 0.0)</code>（完全透明的黑色）</strong>！</p>
+<ul>
+<li>如果不在 <code>points[]</code> 数组里保存之前点过的所有坐标并在每次点击时循环重画，点第 2 下时第 1 个点就会消失。</li>
+<li><strong>书 P.57 经典动手实验</strong>：如果把点击回调开头的 <code>gl.clear(gl.COLOR_BUFFER_BIT)</code> 注释掉会发生什么？页面刚加载时 <code>main()</code> 清屏成了黑底，但当你点下第 1 鼠标时，由于上一帧结束后颜色缓冲区已被重置为 <code>alpha = 0.0</code> 的全透明状态，跳过 <code>gl.clear</code> 直接画点会导致整个画布变成透明玻璃，直接透出底下 HTML 网页的纯白背景！（可在 <code>labs/ch02-colored-points/index.html</code> 中取消勾选“每次点击前调用 gl.clear”亲眼复现。）</li>
+</ul>
+</div></div>
+</section>
+<section class="am-panel" id="panel-F">
+<header class="am-panel-head"><span class="am-panel-id">F</span><h2>原书勘误与 WebGL 规范实证避坑表</h2></header>
+<div class="am-panel-body"><div class="am-md"><div class="am-table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>位置与主题</th>
+<th>原书写法或表述</th>
+<th>勘误与真实 WebGL 1.0 规范行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>勘误 1</td>
+<td>书 P.51 &amp; P.54 <code>ClickedPoints.js</code></td>
+<td><code>x = ((x - rect.left) - canvas.height/2)/(canvas.height/2)</code><br><code>y = (canvas.width/2 - (y - rect.top))/(canvas.width/2)</code></td>
+<td><span class="am-status am-status--no"><span class="am-status-icon" aria-hidden="true">✗</span><span class="am-status-text"><strong>宽高写反 Bug</strong>：计算 <code>x</code> 误用了 <code>height</code>，计算 <code>y</code> 误用了 <code>width</code>。原书示例是 <code>400×400</code> 正方形所以碰巧没暴露；一旦换成 <code>480×360</code> 长方形画布，点击位置立刻偏移。作者在书 P.60 <code>ColoredPoints.js</code> 中修正了该问题。</span></span></td>
+</tr>
+<tr>
+<td>勘误 2</td>
+<td>书 P.65 <code>gl.uniform[1234]f()</code></td>
+<td>书中称对 <code>vec4</code> 类型的 <code>uniform</code> 调用 <code>uniform1f/2f/3f</code> 也会像 <code>vertexAttrib3f</code> 一样自动补齐第 2/3 分量为 <code>0.0</code>、第 4 分量为 <code>1.0</code></td>
+<td><span class="am-status am-status--no"><span class="am-status-icon" aria-hidden="true">✗</span><span class="am-status-text"><strong>与规范不符</strong>：GPU 通用顶点属性寄存器硬件固定为 <code>vec4</code>（默认 <code>(0,0,0,1)</code>），故 <code>vertexAttrib1f/2f/3f</code> 确实自动补齐；但 <code>uniform</code> 变量类型固定，对 <code>uniform vec4</code> 调用 <code>gl.uniform3f</code> 在标准 WebGL 中会直接报错 <code>GL_INVALID_OPERATION</code>，函数维度后缀必须与 GLSL 声明类型严格一致！</span></span></td>
+</tr>
+<tr>
+<td>避坑 3</td>
+<td>书 P.44 vs P.63 槽位判空</td>
+<td><code>a_Position &lt; 0</code> vs <code>!u_FragColor</code></td>
+<td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text"><strong>返回值类型不对称陷阱</strong>：<code>getAttribLocation</code> 找不到变量返回整数 <strong><code>-1</code></strong>；而 <code>getUniformLocation</code> 找不到变量返回对象 <strong><code>null</code></strong>。在 JavaScript 中 <code>null &lt; 0</code> 会将 <code>null</code> 隐式转为 <code>0</code>，结果恒为 <strong><code>false</code></strong>！若误写 <code>if (u_FragColor &lt; 0)</code> 将完全无法拦截错误。</span></span></td>
+</tr>
+<tr>
+<td>注解 4</td>
+<td>书 P.24 脚注 3 &amp; P.16</td>
+<td>第 2 章未绑 VBO 画点；P.16 误印 <code>ctx.fillRects</code></td>
+<td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">早期桌面 OpenGL 驱动在不绑定任何 VBO、仅靠常量通用属性 <code>vertexAttrib3f</code> 调 <code>drawArrays</code> 时（属性 0 未启用数组）存在兼容问题，第 3 章引入 VBO 后彻底消除；另书 P.16 <code>fillRects</code> 实为 <code>fillRect</code> 排印笔误，书 P.24 提圆点在第 9 章实为第 10 章（书 P.377）。</span></span></td>
+</tr>
+</tbody></table></div>
+</div></div>
+</section>
+<section class="am-panel" id="panel-G">
+<header class="am-panel-head"><span class="am-panel-id">G</span><h2>随书实验室执行阶段总览（上图）</h2></header>
+<div class="am-panel-body"><div class="am-md"><p>完整详细注释版源码见 <code>labs/ch02-colored-points/colored_points.js</code>（三段全量走读与跨层时序图见 <a href="ch02-q4-colored-points-diagram.html">ch02-q4-colored-points-diagram.html</a>）：</p>
+</div>
+<figure class="am-diagram am-flow"><svg viewBox="0 0 862 80" width="862" height="80" role="img" aria-label="流程图：1. 获取上下文与链接着色器、2. 查询 attribute/uniform 槽位、3. 监听点击换算裁剪坐标、4. 清空缓冲并全量回放点集" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M187.3,40 L198.8,40 Q210.3,40 221.8,40 L233.3,40" marker-end="url(#am2-arrow)"/></g><g data-step="0"><path class="am-edge" d="M409.3,40 L420.8,40 Q432.3,40 443.8,40 L455.3,40" marker-end="url(#am2-arrow)"/></g><g data-step="0"><path class="am-edge" d="M628.6,40 L640.1,40 Q651.6,40 663.1,40 L674.6,40" marker-end="url(#am2-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="1. 获取上下文与链接着色器" data-step="0"><rect class="am-node-shape" x="14" y="14" width="173.3" height="52" rx="3"/><text x="100.7" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">1. 获取上下文与链接着色</text><text x="100.7" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">器</text></g><g class="am-node am-node--rect" data-key="2. 查询 attribute/uniform 槽位" data-step="0"><rect class="am-node-shape" x="233.3" y="14" width="175.9" height="52" rx="3"/><text x="321.3" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">2. 查询 attribute/uniform</text><text x="321.3" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">槽位</text></g><g class="am-node am-node--rect" data-key="3. 监听点击换算裁剪坐标" data-step="0"><rect class="am-node-shape" x="455.3" y="22.5" width="173.3" height="35" rx="3"/><text x="541.9" y="40" text-anchor="middle" dominant-baseline="central" class="am-node-text">3. 监听点击换算裁剪坐标</text></g><g class="am-node am-node--rect" data-key="4. 清空缓冲并全量回放点集" data-step="0"><rect class="am-node-shape" x="674.6" y="14" width="173.3" height="52" rx="3"/><text x="761.3" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">4. 清空缓冲并全量回放点</text><text x="761.3" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">集</text></g></g></svg></figure></div>
+</section>
+<section class="am-panel" id="panel-H">
+<header class="am-panel-head"><span class="am-panel-id">H</span><h2>随书实验室主循环代码走读（下码）</h2></header>
 <div class="am-panel-body"><div class="am-steps" data-steps="4" data-count="第 {n} 步，共 {m} 步：{item}" data-idle="共 4 步" data-prev="← 上一步" data-next="下一步 →" data-hint="点节点或行号；← → 切换，Esc 取消" data-bar="步骤控制"><div class="am-steps-pair"><figure class="am-codeblock" data-am-src="labs/ch02-colored-points/colored_points.js" data-am-lines="75-112"><figcaption class="am-code-head"><span class="am-code-title">labs/ch02-colored-points/colored_points.js:75-112</span><span class="am-code-lang">js</span><button class="am-code-copy" type="button" data-am="copy-code" data-done="已复制 ✓" data-failed="复制失败">复制</button></figcaption><pre class="am-code am-code--num"><code data-lang="js"><span class="am-ln" data-n="75" data-link="0" data-sn="1">function main() {</span><span class="am-ln" data-n="76" data-link="0">  const canvas = document.getElementById(&quot;webgl&quot;);</span><span class="am-ln" data-n="77" data-link="0">  const gl = canvas.getContext(&quot;webgl&quot;);                   // 获取 WebGL 1.0 渲染上下文（大状态机实例）</span><span class="am-ln" data-n="78" data-link="0">  const program = initProgram(gl, VSHADER_SOURCE, FSHADER_SOURCE);</span><span class="am-ln" data-n="79"></span><span class="am-ln" data-n="80">  // 向已链接的 Program 查询变量存储位置（注意两类 API 失败返回值截然不同！）</span><span class="am-ln" data-n="81" data-link="1" data-sn="2">  const a_Position = gl.getAttribLocation(program, &quot;a_Position&quot;);   // 失败返回整数 -1</span><span class="am-ln" data-n="82" data-link="1">  const a_PointSize = gl.getAttribLocation(program, &quot;a_PointSize&quot;); // 失败返回整数 -1</span><span class="am-ln" data-n="83" data-link="1">  const u_FragColor = gl.getUniformLocation(program, &quot;u_FragColor&quot;);// 失败返回对象 null（切勿用 &lt; 0 判断！）</span><span class="am-ln" data-n="84" data-link="1">  if (a_Position &lt; 0 || a_PointSize &lt; 0 || !u_FragColor) return;</span><span class="am-ln" data-n="85"></span><span class="am-ln" data-n="86">  const points = [];                                       // CPU 侧持久保存所有历史点击点（应对缓冲自动重置）</span><span class="am-ln" data-n="87">  gl.clearColor(0.05, 0.08, 0.16, 1.0);                    // 状态机设置：登记清空颜色（驻留生效，无需每次重设）</span><span class="am-ln" data-n="88">  gl.clear(gl.COLOR_BUFFER_BIT);                           // 首次用登记的深蓝色清空颜色缓冲区</span><span class="am-ln" data-n="89"></span><span class="am-ln" data-n="90">  // 核心重绘函数：每次交互后全量回放历史点集</span><span class="am-ln" data-n="91" data-link="2" data-sn="3">  const render = () =&gt; {</span><span class="am-ln" data-n="92" data-link="2">    if (document.getElementById(&quot;autoClear&quot;).checked) {</span><span class="am-ln" data-n="93" data-link="2">      gl.clear(gl.COLOR_BUFFER_BIT);                       // 若不清空，缓冲区已重置为透明 (0,0,0,0)，会透出白底</span><span class="am-ln" data-n="94" data-link="2">    }</span><span class="am-ln" data-n="95" data-link="2">    for (const pt of points) {</span><span class="am-ln" data-n="96" data-link="2">      gl.vertexAttrib3f(a_Position, pt.x, pt.y, 0.0);      // 更新当前顶点槽位坐标，第 4 分量自动补 w = 1.0</span><span class="am-ln" data-n="97" data-link="2">      gl.vertexAttrib1f(a_PointSize, pt.size);             // 更新当前顶点槽位尺寸</span><span class="am-ln" data-n="98" data-link="2">      gl.uniform4f(u_FragColor, ...pt.rgba);               // 更新片元着色器全局颜色寄存器（必须传齐 4 个 float）</span><span class="am-ln" data-n="99" data-link="2">      gl.drawArrays(gl.POINTS, 0, 1);                      // 按状态机当前快照触发 1 次 GPU 绘点流水线</span><span class="am-ln" data-n="100" data-link="2">    }</span><span class="am-ln" data-n="101" data-link="2">  };</span><span class="am-ln" data-n="102"></span><span class="am-ln" data-n="103">  // 注册鼠标点击回调：用闭包捕获 gl / canvas / 变量位置，避免污染全局变量</span><span class="am-ln" data-n="104" data-link="3" data-sn="4">  canvas.addEventListener(&quot;mousedown&quot;, (ev) =&gt; {</span><span class="am-ln" data-n="105" data-link="3">    const rect = canvas.getBoundingClientRect();</span><span class="am-ln" data-n="106" data-link="3">    const c = clientToClipSpace(ev.clientX, ev.clientY, rect, canvas.width, canvas.height);</span><span class="am-ln" data-n="107" data-link="3">    const size = Number(document.getElementById(&quot;pointSize&quot;).value);</span><span class="am-ln" data-n="108" data-link="3">    points.push({ x: c.clipX, y: c.clipY, size, rgba: pickQuadrantColor(c.clipX, c.clipY) });</span><span class="am-ln" data-n="109" data-link="3">    document.getElementById(&quot;readout&quot;).textContent =</span><span class="am-ln" data-n="110" data-link="3">      `Browser: (${ev.clientX}, ${ev.clientY})\nCanvas:  (${c.canvasX.toFixed(0)}, ${c.canvasY.toFixed(0)})\nClip:    (${c.clipX.toFixed(3)}, ${c.clipY.toFixed(3)})`;</span><span class="am-ln" data-n="111" data-link="3">    render();                                              // 触发全量重绘并等待事件结束合成上屏</span><span class="am-ln" data-n="112" data-link="3">  });</span></code></pre></figure></div><ol class="am-steps-list" aria-label="步骤"><li data-link="0"><span class="am-steps-item">1. 获取上下文与链接着色器</span> <span class="am-steps-lines">第 75-78 行</span> <span class="am-steps-text">获取 WebGL 状态机上下文，编译并激活顶点与片元着色器程序。</span></li><li data-link="1"><span class="am-steps-item">2. 查询 attribute/uniform 槽位</span> <span class="am-steps-lines">第 81-84 行</span> <span class="am-steps-text">attribute 用 &lt; 0 校验失败，uniform 用 !u_FragColor 判空。</span></li><li data-link="2"><span class="am-steps-item">3. 清空缓冲并全量回放点集</span> <span class="am-steps-lines">第 91-101 行</span> <span class="am-steps-text">每次渲染先调 gl.clear，再遍历全部历史点写入槽位并调用 drawArrays。</span></li><li data-link="3"><span class="am-steps-item">4. 监听点击换算裁剪坐标</span> <span class="am-steps-lines">第 104-112 行</span> <span class="am-steps-text">将浏览器点击坐标换算为 [-1, 1] 裁剪坐标压入数组并触发重绘。</span></li></ol></div></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-G" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">G</span><h2>第 2 章通关费曼自测（2 题）</h2></header>
+<section class="am-panel" id="panel-I">
+<header class="am-panel-head"><span class="am-panel-id">I</span><h2>第 2 章通关费曼自测（2 题）</h2></header>
 <div class="am-panel-body"><fieldset class="am-ask" data-ask="am3"><legend class="am-ask-q">1. 如果在 ColoredPoints 中把 gl.clear(gl.COLOR_BUFFER_BIT) 注释掉，第一次点击黑底画布会发生什么？</legend><div class="am-ask-opts"><div class="am-ask-card"><label class="am-ask-opt"><input type="radio" name="am3" value="背景瞬间变成网页底色（白色），只画出当前点" data-suggested><span class="am-ask-body"><span class="am-ask-label">背景瞬间变成网页底色（白色），只画出当前点</span> <span class="am-ask-tag">建议</span><small class="am-ask-note">上一帧上屏后颜色缓冲重置为透明 (0,0,0,0)（书 P.57）</small></span></label></div><div class="am-ask-card"><label class="am-ask-opt"><input type="radio" name="am3" value="原来的黑底保留，新点叠加在黑底上"><span class="am-ask-body"><span class="am-ask-label">原来的黑底保留，新点叠加在黑底上</span><small class="am-ask-note">这是 2D Canvas 的保留模式错觉，WebGL 默认不保留缓冲</small></span></label></div><div class="am-ask-card"><label class="am-ask-opt"><input type="radio" name="am3" value="浏览器抛出 INVALID_OPERATION 异常"><span class="am-ask-body"><span class="am-ask-label">浏览器抛出 INVALID_OPERATION 异常</span><small class="am-ask-note">不调 clear 合法但会暴露透明默认缓冲</small></span></label></div></div></fieldset>
 <fieldset class="am-ask" data-ask="am4"><legend class="am-ask-q">2. 为什么检查 u_FragColor 获取失败不能模仿 a_Position 写成 if (u_FragColor &lt; 0)？</legend><div class="am-ask-opts"><div class="am-ask-card"><label class="am-ask-opt"><input type="radio" name="am4" value="getUniformLocation 失败返回 null，而在 JS 中 null &lt; 0 结果为 false 会漏判" data-suggested><span class="am-ask-body"><span class="am-ask-label">getUniformLocation 失败返回 null，而在 JS 中 null &lt; 0 结果为 false 会漏判</span> <span class="am-ask-tag">建议</span><small class="am-ask-note">必须写 if (!u_FragColor)（书 P.63）</small></span></label></div><div class="am-ask-card"><label class="am-ask-opt"><input type="radio" name="am4" value="getUniformLocation 失败会直接抛异常中断执行"><span class="am-ask-body"><span class="am-ask-label">getUniformLocation 失败会直接抛异常中断执行</span><small class="am-ask-note">不会抛异常，而是静默返回 null</small></span></label></div><div class="am-ask-card"><label class="am-ask-opt"><input type="radio" name="am4" value="uniform 位置编号从 1 开始，失败返回 0"><span class="am-ask-body"><span class="am-ask-label">uniform 位置编号从 1 开始，失败返回 0</span><small class="am-ask-note">返回的是 WebGLUniformLocation 对象而非数字下标</small></span></label></div></div></fieldset></div>
 </section>
@@ -1260,62 +1720,110 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 </div>
 </div>
 <textarea id="am-source" hidden readonly aria-hidden="true">---
-template: sheet
+template: doc
 theme: blueprint
+style: off
 lang: zh
-title: 第 2 章精读：WebGL 起步、双着色器与数据通道
-subtitle: 书 P.9–66（PDF P.36–93）· 五步递进示例 · 坐标轴翻转 · 原书勘误与代码走读
+title: 第 2 章深度精读：Your First Step with WebGL
+subtitle: 书 P.9–66（PDF P.36–93）· 五步递进示例 · 双着色器机制 · 坐标变换推导 · 原书勘误实证
 file: ch02-first-step-webgl
-cols: 3
 ---
-第 2 章建立最小 WebGL 渲染链路：顶点着色器逐点算坐标与尺寸，片元着色器逐像素涂颜色，JS 用 attribute 与 uniform 跨端传参。
+第 2 章通过 5 个层层递进的完整程序，走通了 WebGL 最核心的“**CPU（JavaScript）准备状态与数据 → 顶点着色器逐点定位 → 光栅化拆解 → 片元着色器逐像素上色 → 颜色缓冲上屏重置**”全链路。
 
-## A 本章 5 个示例递进链 {span=3}
+- **关联导航**：[← 返回全书脉络门户](../00-book-overview.html) · [查看对话时间线](../../timeline/timeline.html) · [本章深度答疑：双物体管线 / 大状态机与 D3D / 7 大 GPU 硬件根因 →](ch02-q1-q3-pipeline-state-hardware.html) · [详注版 `colored_points.js` 流程图与代码精讲 →](ch02-q4-colored-points-diagram.html)
+
+## A 本章 5 个递进示例的设计主线
+
 ```timeline h
-书P.16 HelloCanvas | 清空颜色缓冲区 | getWebGLContext + clearColor + clear(COLOR_BUFFER_BIT)
-书P.23 HelloPoint1 | 硬编码双着色器 | 首次引入 gl_Position(vec4)、gl_PointSize 与 gl_FragColor
-书P.41 HelloPoint2 | attribute 动态传点位 | getAttribLocation + vertexAttrib3f 自动补 w=1.0
-书P.50 ClickedPoints | 鼠标交互与重绘循环 | DOM 像素转 [-1,1] 裁剪坐标，全量数组重绘防缓冲丢失
-*书P.58 ColoredPoints | uniform 动态传颜色 | getUniformLocation + uniform4f 按象限变色
+书P.16 HelloCanvas | 最小清屏程序 | 获取 WebGL 上下文，设置驻留清屏色并清空颜色缓冲区
+书P.23 HelloPoint1 | 硬编码双着色器 | 引入 GLSL 顶点与片元着色器，理解齐次坐标与右手裁剪空间
+书P.41 HelloPoint2 | attribute 动态传点位 | 打通 JS 向顶点着色器传逐顶点数据的标准三步法
+书P.50 ClickedPoints | 鼠标交互与重绘循环 | 推导窗口到裁剪空间的坐标转换，揭示颜色缓冲上屏后自动重置机制
+*书P.58 ColoredPoints | uniform 动态传颜色 | 打通 JS 向片元着色器传全局一致常量的通道，实现四象限动态变色
 ```
 
-## B CPU 到 GPU 双着色器传参通道 {span=3}
+作者没有一上来就堆砌三角形与矩阵，而是故意只画“一个点”，把每次新增的复杂度严格控制在 **1 个新概念**：先跑通上下文与缓冲区（`HelloCanvas`），再引入固定写死坐标的 GPU 双着色器（`HelloPoint1`），接着解决“位置怎么从 JS 传进顶点着色器”（`HelloPoint2` + `attribute`），再结合鼠标点击引入坐标轴换算与重绘机制（`ClickedPoints`），最后解决“颜色怎么从 JS 传进片元着色器”（`ColoredPoints` + `uniform`）。
+
+## B 从 2D Canvas 到 WebGL 三大底层缓冲区（书 P.9–23）
+
+- **颜色归一化范围差异**：2D Canvas 使用 `0 ~ 255` 整数描述 RGB（如 `rgba(0, 0, 255, 1.0)`），而 WebGL 继承 OpenGL 传统，所有颜色与透明度分量统一使用 **`0.0 ~ 1.0` 浮点数**（超出范围会被截断到 `0.0` 或 `1.0`）。
+- **状态驻留机制（书 P.22）**：调用 `gl.clearColor(r, g, b, a)` 并不会立刻把画布涂成该颜色，它只是在 WebGL 状态机里登记“以后每次清屏用什么颜色”。一旦登记，这个值会一直保留在 WebGL 系统中，后续重绘只需调用 `gl.clear(gl.COLOR_BUFFER_BIT)` 即可，无需重复调用 `clearColor`。
+- **多缓冲区模型（书 P.22–23 Table 2.1）**：`gl.clear()` 的参数不是画布元素，而是底层硬件缓冲区的位掩码（可用按位或 `|` 同时清空多个缓冲区）：
+
+| 缓冲区名称 | 位掩码常量 | 默认清屏值 | 修改默认值 API | 核心职责与解锁章节 |
+|---|---|---|---|---|
+| 颜色缓冲区（Color Buffer） | `gl.COLOR_BUFFER_BIT` | `(0.0, 0.0, 0.0, 0.0)` 透明黑 | `gl.clearColor(r,g,b,a)` | 存放最终显示到屏幕上的像素 RGBA 颜色（本章核心） |
+| 深度缓冲区（Depth Buffer / Z-Buffer） | `gl.DEPTH_BUFFER_BIT` | `1.0`（最远裁剪面） | `gl.clearDepth(depth)` | 记录每个像素当前最近片元的深度 `z`，解决三维前后遮挡（第 7 章解锁） |
+| 模板缓冲区（Stencil Buffer） | `gl.STENCIL_BUFFER_BIT` | `0` | `gl.clearStencil(s)` | 按像素掩码裁剪任意形状绘制区域（如镜面反射、描边） |
+
+## C 双着色器职责、齐次坐标与右手裁剪空间（书 P.23–40）
+
+传统 2D API 只需调一句 `fillRect` 就能画图，但三维场景的光照、材质、骨骼形变组合无穷无尽，固定函数根本无法穷举。因此 OpenGL ES 2.0 / WebGL 强制要求开发者编写运行在 GPU 上的两段类 C 语言（GLSL ES）着色器：
+
+1. **顶点着色器（Vertex Shader）—— 逐顶点执行（Per-Vertex）**：
+   - 调用 `gl.drawArrays(gl.POINTS, 0, 1)` 时，`count = 1`，顶点着色器的 `void main()` 执行 1 次。
+   - **`gl_Position`（必写内置变量，类型 `vec4`）**：输出顶点在裁剪空间中的齐次坐标。如果不赋值，行为未定义。
+   - **`gl_PointSize`（可选内置变量，类型 `float`）**：输出点光栅化后的方形像素边长（默认 `1.0`）。注意 GLSL ES 是严格强类型语言，写 `gl_PointSize = 10;`（整数赋给 `float`）会直接编译报错，必须写 `10.0`（书 P.34）。并且硬件为了极速光栅化，默认把点画成 `10×10` 像素的**实心正方形**而非圆形（圆点需在第 10 章片元着色器里按圆心距离 `discard` 边角片元）。
+2. **片元着色器（Fragment Shader）—— 逐片元执行（Per-Fragment）**：
+   - 光栅化器把 `10×10` 的点拆成 100 个候选像素片元后，片元着色器对这 100 个片元并行各跑 1 次，向必写内置变量 **`gl_FragColor`（`vec4`）** 写入 RGBA 颜色。
+3. **齐次坐标（Homogeneous Coordinates，书 P.35）**：
+   $$ (x, y, z, w) \equiv \left(\frac{x}{w}, \frac{y}{w}, \frac{z}{w}\right) \quad (w \ge 0) $$
+   - 当 `w = 1.0` 时，`(x, y, z, 1.0)` 完全等价于三维空间点 `(x, y, z)`；当 $w \to 0$ 时，坐标趋向无穷远（常用于表示平行光方向向量，不受平移影响）。引入第四维 `w` 的最大工程价值是：**让三维空间中的平移、旋转、缩放与透视投影都能统一写成同一个 4×4 矩阵与 `vec4` 的乘法**，GPU 硬件只需猛算 `4×4` 矩阵乘加指令即可（第 3 章与第 7 章展开）。
+4. **WebGL 默认裁剪空间坐标系（书 P.38–39）**：
+   - 面向屏幕时：中心为原点 `(0.0, 0.0, 0.0)`，**X 轴向右为正** `[-1.0, +1.0]`，**Y 轴向上为正** `[-1.0, +1.0]`，**Z 轴垂直屏幕指向观察者为正**（右手坐标系，手指从 +X 弯向 +Y 时大拇指指向屏幕外的你）。
+
+## D CPU → GPU 双数据通道：`attribute` 与 `uniform`（书 P.41–66）
+
 ```flow LR
-[JavaScript 主程序] -&gt; *[attribute 变量 | 仅限 Vertex Shader]: 逐顶点变化数据
-[JavaScript 主程序] -&gt; *[uniform 变量 | 双着色器通用]: 单次绘制全局一致数据
+[JavaScript 主程序] -&gt; *[attribute 变量 | 仅限 Vertex Shader]: 逐顶点变化数据（坐标/尺寸/UV/法线）
+[JavaScript 主程序] -&gt; *[uniform 变量 | 双着色器通用]: 单次 draw 全局一致常量（颜色/MVP矩阵/光源）
 *[attribute 变量] -&gt; [Vertex Shader | 输出 gl_Position 与 gl_PointSize]
 *[uniform 变量] -&gt; [Vertex Shader]
 *[uniform 变量] -&gt; [Fragment Shader | 输出 gl_FragColor]
 [Vertex Shader] -&gt; [光栅化拆解片元] -&gt; [Fragment Shader]
 [Fragment Shader] -&gt; [(Color Buffer | 绘制上屏后默认重置为 0,0,0,0)]
-[Vertex Shader] --&gt; [Fragment Shader]: varying 插值桥梁（第 5 章解锁）
+[Vertex Shader] --&gt; [Fragment Shader]: varying 光栅化插值桥梁（第 5 章解锁）
 ```
 
-## C 坐标转换与齐次坐标显微镜 {span=3}
+- **GLSL 全局输入声明格式**：`存储限定符 数据类型 变量名;`，本书统一约定 `a_` 前缀代表 `attribute`（如 `attribute vec4 a_Position;`），`u_` 前缀代表 `uniform`（如 `uniform vec4 u_FragColor;`）。
+- **WebGL 族函数命名规律（书 P.48 Figure 2.24）**：`基础函数名 + 分量个数(1|2|3|4) + 参数类型(f|i) + 可选数组标记(v)`：
+  - 例如 `gl.vertexAttrib3f(loc, v0, v1, v2)` 表示向 `attribute` 槽位传 **3 个 float** 标量；
+  - 末尾带 `v`（vector）如 `gl.vertexAttrib4fv(loc, new Float32Array([1,2,3,1]))` 表示接收一个包含 4 个元素的类型化数组。
+- **为什么片元着色器不能声明 `attribute`？（书 P.61）**：因为 `attribute` 是逐**顶点**绑定的（一个三角形只有 3 个顶点，却可能光栅化出上万个像素片元，片元与顶点不是 1:1 关系）。要把数据传进片元着色器只有两条路：① 所有片元共用同一个常量值时用 **`uniform`**；② 需要把三个顶点的不同颜色平滑过渡到内部每个片元时，用第 5 章解锁的 **`varying`**（硬件自动插值）。
+
+## E 鼠标点击坐标三层换算与颜色缓冲自动重置实验（书 P.50–58）
+
 ```annot
-# 鼠标坐标 → WebGL 裁剪空间 | 书 P.54–55 &amp; P.60
-clipX = (([ev.clientX - rect.left]{1. 浏览器窗口转 Canvas 左上角像素}) - [width / 2]{2. 原点移至画布中心}) / [(width / 2)]{3. 归一化到 [-1.0, +1.0]}
-clipY = ([height / 2 - (ev.clientY - rect.top)]{!Canvas Y 轴向下为正，WebGL 向上为正，必须相减翻转}) / (height / 2)
-&gt; 齐次坐标 (x, y, z, w) 等价于三维坐标 (x/w, y/w, z/w)；w=1.0 表示常规空间点，w→0 趋向无穷远（书 P.35）
+# 鼠标点击坐标 → WebGL 裁剪空间换算公式 | 书 P.54–55 &amp; P.60
+clipX = (([ev.clientX - rect.left]{1. 减去 Canvas 左边缘在浏览器视口中的偏移，转为画布局部像素}) - [canvas.width / 2]{2. 将原点从左上角平移到画布正中心}) / [(canvas.width / 2)]{3. 按半宽缩放归一化到 [-1.0, +1.0]}
+clipY = ([canvas.height / 2 - (ev.clientY - rect.top)]{!关键翻转：Canvas 像素 Y 轴向下为正，WebGL Y 轴向上为正，用半高减去局部 y 同时完成平移与正负翻转}) / (canvas.height / 2)
+&gt; 代数验算：点击左上角 (canvasX=0, canvasY=0) 得 (-1, +1)；点击正中心得 (0, 0)；点击右下角 (width, height) 得 (+1, -1)。
 ```
 
-## D attribute 与 uniform 对照及原书勘误避坑 {span=3}
+### 为什么每次点击必须把历史点存在数组里从头重画一遍？（书 P.56–57 关键实验）
+在 2D Canvas 中，画上去的矩形会一直留在画布位图里；但在 WebGL 默认配置（`preserveDrawingBuffer: false`）下，**一旦鼠标点击事件回调执行完毕、浏览器把当前颜色缓冲区合成显示到屏幕上之后，底层颜色缓冲区会被自动重置回默认值 `(0.0, 0.0, 0.0, 0.0)`（完全透明的黑色）**！
+- 如果不在 `points[]` 数组里保存之前点过的所有坐标并在每次点击时循环重画，点第 2 下时第 1 个点就会消失。
+- **书 P.57 经典动手实验**：如果把点击回调开头的 `gl.clear(gl.COLOR_BUFFER_BIT)` 注释掉会发生什么？页面刚加载时 `main()` 清屏成了黑底，但当你点下第 1 鼠标时，由于上一帧结束后颜色缓冲区已被重置为 `alpha = 0.0` 的全透明状态，跳过 `gl.clear` 直接画点会导致整个画布变成透明玻璃，直接透出底下 HTML 网页的纯白背景！（可在 `labs/ch02-colored-points/index.html` 中取消勾选“每次点击前调用 gl.clear”亲眼复现。）
 
-| 维度 / 勘误点 | `attribute`（逐顶点属性） | `uniform`（全局一致常量） | 实战避坑与原书勘误锚点 |
+## F 原书勘误与 WebGL 规范实证避坑表
+
+| 编号 | 位置与主题 | 原书写法或表述 | 勘误与真实 WebGL 1.0 规范行为 |
 |---|---|---|---|
-| 可用着色器范围 | 仅 `Vertex Shader` | `Vertex` 与 `Fragment` 均可 | warn 片元着色器不可声明 `attribute`（书 P.61） |
-| 查无此变量返回值 | 返回整数 **`-1`** | 返回对象 **`null`** | warn **高频踩坑**：JS 中 `null &lt; 0` 为 `false`，`uniform` 必须用 `if (!loc)` 判空（书 P.63） |
-| 缺省分量补齐规则 | `vertexAttrib3f` 自动补 `(x,y,z,1.0)` | 必须与着色器声明维度严格一致 | no **原书勘误（书 P.65）**：书中误写 `uniform1f/2f/3f` 也会对 `vec4` 自动补 `0.0/1.0`，实际 WebGL 规范要求维度严格匹配否则报 `INVALID_OPERATION` |
-| 非正方形画布坐标公式 | Listing 2.7（书 P.51）宽高写反 | Listing 2.8（书 P.60）已修正 | no **原书勘误（书 P.51）**：`ClickedPoints.js` 误把 `x` 除以 `height/2`、`y` 除以 `width/2`，仅在正方形画布碰巧不出错 |
-| 颜色缓冲区生命周期 | 每次事件回调结束上屏后重置 | 默认重置为透明 `(0,0,0,0)` | ok 每次点击必须遍历 `points` 数组全量重绘，且先 `gl.clear` 防止画布变透明透出网页白底（书 P.56–57） |
-| GLSL ES 强类型检查 | `float` 必须带小数点 `10.0` | `vec4` 分量同样须为浮点字面量 | warn 写 `gl_PointSize = 10;` 会直接触发着色器编译报错（书 P.34） |
+| 勘误 1 | 书 P.51 &amp; P.54 `ClickedPoints.js` | `x = ((x - rect.left) - canvas.height/2)/(canvas.height/2)`&lt;br&gt;`y = (canvas.width/2 - (y - rect.top))/(canvas.width/2)` | no **宽高写反 Bug**：计算 `x` 误用了 `height`，计算 `y` 误用了 `width`。原书示例是 `400×400` 正方形所以碰巧没暴露；一旦换成 `480×360` 长方形画布，点击位置立刻偏移。作者在书 P.60 `ColoredPoints.js` 中修正了该问题。 |
+| 勘误 2 | 书 P.65 `gl.uniform[1234]f()` | 书中称对 `vec4` 类型的 `uniform` 调用 `uniform1f/2f/3f` 也会像 `vertexAttrib3f` 一样自动补齐第 2/3 分量为 `0.0`、第 4 分量为 `1.0` | no **与规范不符**：GPU 通用顶点属性寄存器硬件固定为 `vec4`（默认 `(0,0,0,1)`），故 `vertexAttrib1f/2f/3f` 确实自动补齐；但 `uniform` 变量类型固定，对 `uniform vec4` 调用 `gl.uniform3f` 在标准 WebGL 中会直接报错 `GL_INVALID_OPERATION`，函数维度后缀必须与 GLSL 声明类型严格一致！ |
+| 避坑 3 | 书 P.44 vs P.63 槽位判空 | `a_Position &lt; 0` vs `!u_FragColor` | warn **返回值类型不对称陷阱**：`getAttribLocation` 找不到变量返回整数 **`-1`**；而 `getUniformLocation` 找不到变量返回对象 **`null`**。在 JavaScript 中 `null &lt; 0` 会将 `null` 隐式转为 `0`，结果恒为 **`false`**！若误写 `if (u_FragColor &lt; 0)` 将完全无法拦截错误。 |
+| 注解 4 | 书 P.24 脚注 3 &amp; P.16 | 第 2 章未绑 VBO 画点；P.16 误印 `ctx.fillRects` | warn 早期桌面 OpenGL 驱动在不绑定任何 VBO、仅靠常量通用属性 `vertexAttrib3f` 调 `drawArrays` 时（属性 0 未启用数组）存在兼容问题，第 3 章引入 VBO 后彻底消除；另书 P.16 `fillRects` 实为 `fillRect` 排印笔误，书 P.24 提圆点在第 9 章实为第 10 章（书 P.377）。 |
 
-## E 随书实验室执行阶段总览（上下布局·上图） {span=3}
+## G 随书实验室执行阶段总览（上图）
+
+完整详细注释版源码见 `labs/ch02-colored-points/colored_points.js`（三段全量走读与跨层时序图见 [ch02-q4-colored-points-diagram.html](ch02-q4-colored-points-diagram.html)）：
+
 ```flow LR
 [1. 获取上下文与链接着色器] -&gt; [2. 查询 attribute/uniform 槽位] -&gt; [3. 监听点击换算裁剪坐标] -&gt; [4. 清空缓冲并全量回放点集]
 ```
 
-## F 随书实验室主循环代码走读（上下布局·下码） {span=3}
+## H 随书实验室主循环代码走读（下码）
+
 ```js src=labs/ch02-colored-points/colored_points.js lines=75-112
 ```
 
@@ -1326,7 +1834,8 @@ clipY = ([height / 2 - (ev.clientY - rect.top)]{!Canvas Y 轴向下为正，WebG
 4. 监听点击换算裁剪坐标 104-112: 将浏览器点击坐标换算为 [-1, 1] 裁剪坐标压入数组并触发重绘。
 ```
 
-## G 第 2 章通关费曼自测（2 题） {span=3}
+## I 第 2 章通关费曼自测（2 题）
+
 ```ask
 1. 如果在 ColoredPoints 中把 gl.clear(gl.COLOR_BUFFER_BIT) 注释掉，第一次点击黑底画布会发生什么？
 * 背景瞬间变成网页底色（白色），只画出当前点 | 上一帧上屏后颜色缓冲重置为透明 (0,0,0,0)（书 P.57）

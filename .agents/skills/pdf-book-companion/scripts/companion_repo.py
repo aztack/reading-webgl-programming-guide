@@ -406,17 +406,17 @@ def build_am_timeline_draft(
 
     lines = [
         "---",
-        "template: sheet",
+        "template: doc",
         "theme: blueprint",
+        "style: off",
         "lang: zh",
         f"title: 《{title}》对话阅读时间线",
-        "subtitle: 主线认知演进、旁支分叉拓扑与悬念追踪看板",
+        "subtitle: 主线认知演进 · 旁支分叉拓扑 · 对话问答完整归档 · 悬念追踪",
         "file: reading-timeline",
-        "cols: 3",
         "---",
         lead,
         "",
-        "## A 阅读现场总览 {span=3}",
+        "## A 阅读现场总览与导航门户",
         "```kv cols=2",
         f"* 书名: 《{title}》",
         f"体裁: {GENRE_LABELS.get(book.get('genre', 'other'), '综合')}",
@@ -424,6 +424,10 @@ def build_am_timeline_draft(
         f"主线 / 旁支: {len(main_events)} 条 / {len(side_events)} 条",
         f"待解悬念: {len(open_qs)} 个",
         "```",
+        "",
+        f"- 全书脉络总图：[打开 {book.get('overview_visual') or 'map/00-book-overview.html'}](../{book.get('overview_visual') or 'map/00-book-overview.html'})",
+        "- 概念词典与人物档案：[打开 notes/glossary-and-cast.md](../notes/glossary-and-cast.md)",
+        "- 最新现场恢复快照：[打开 handoffs/LATEST.md](../handoffs/LATEST.md)",
     ]
     if total_pages > 0 or len(chapters) > 0:
         lines.append("")
@@ -434,39 +438,20 @@ def build_am_timeline_draft(
             lines.append(f"PDF 页码进度 | {min(current_pdf, total_pages)} / {total_pages} | 页")
         lines.append("```")
 
-    lines.extend(["", "## B 主线认知演进时间线 {span=3}"])
-    if main_events:
-        lines.append("```timeline v")
-        for idx, ev in enumerate(main_events):
-            prefix = "*" if idx == len(main_events) - 1 else ""
-            when_lbl = clean_inline(ev.get("pages") or ev.get("timestamp_short") or ev["id"], 22)
-            q_short = clean_inline(f"{ev['id']} {ev['question']}", 26)
-            c_short = clean_inline(ev["conclusion"], 36)
-            lines.append(f"{prefix}{when_lbl} | {q_short} | {c_short}")
-        lines.append("```")
-    else:
-        lines.extend(
-            [
-                "```callout info 尚无主线节点",
-                "开始章节共读或晋升支线后，主线结论按阅读顺序展示。",
-                "```",
-            ]
-        )
-
-    lines.extend(["", "## C 主线与旁支分叉拓扑 {span=3}"])
+    lines.extend(["", "## B 主线与旁支分叉拓扑图"])
     if events:
         lines.append("```flow LR")
         node_names: dict[str, str] = {}
         declared: set[str] = set()
 
         def node_ref(ev_id: str, title_text: str, sub_text: str = "", highlight: bool = False) -> str:
-            safe_title = re.sub(r"[:&\[\](){}]", " ", clean_inline(title_text, 12)).strip()
+            safe_title = re.sub(r"[:&\[\](){}]", " ", clean_inline(title_text, 14)).strip()
             ident = node_names.setdefault(ev_id, f"{ev_id} {safe_title}")
             if ev_id not in declared:
                 declared.add(ev_id)
                 star = "*" if highlight else ""
                 if sub_text:
-                    clean_sub = re.sub(r"[\[\]{}]", "", clean_inline(sub_text, 16)).strip()
+                    clean_sub = re.sub(r"[\[\]{}]", "", clean_inline(sub_text, 18)).strip()
                     return f"{star}[{ident} | {clean_sub}]"
                 return f"{star}[{ident}]"
             return f"[{ident}]"
@@ -499,7 +484,45 @@ def build_am_timeline_draft(
             ]
         )
 
-    lines.extend(["", "## D 问答沉淀与悬念全量检索表 {span=3}", ""])
+    lines.extend(["", "## C 主线认知演进时间轴"])
+    if main_events:
+        lines.append("```timeline v")
+        for idx, ev in enumerate(main_events):
+            prefix = "*" if idx == len(main_events) - 1 else ""
+            when_lbl = clean_inline(ev.get("pages") or ev.get("timestamp_short") or ev["id"], 22)
+            q_short = clean_inline(f"{ev['id']} {ev['question']}", 36)
+            c_short = clean_inline(ev["conclusion"], 80)
+            lines.append(f"{prefix}{when_lbl} | {q_short} | {c_short}")
+        lines.append("```")
+    else:
+        lines.extend(
+            [
+                "```callout info 尚无主线节点",
+                "开始章节共读或晋升支线后，主线结论按阅读顺序展示。",
+                "```",
+            ]
+        )
+
+    if events:
+        lines.extend(["", "## D 对话问答与核心推演完整归档", ""])
+        for ev in events:
+            track_tag = "主线沉淀" if ev.get("track") == "mainline" else f"旁支探索（分叉自 {ev.get('fork_from') or 'START'}）"
+            lines.append(f"### `{ev['id']}` [{track_tag}] {ev['question']}")
+            meta_parts = [f"章节：`{ev.get('chapter') or '-'}`", f"位置：{ev.get('pages') or '-'}"]
+            if ev.get("visual"):
+                meta_parts.append(f"专题图解：[{ev['visual']}](../{ev['visual']})")
+            if ev.get("lab"):
+                meta_parts.append(f"随书实验：`{ev['lab']}`")
+            if ev.get("note_path"):
+                meta_parts.append(f"Markdown纪要：[{ev['note_path']}](../{ev['note_path']})")
+            lines.append("- " + " · ".join(meta_parts))
+            lines.append(f"- **核心结论**：{ev['conclusion']}")
+            if ev.get("detail"):
+                lines.append("")
+                lines.append(ev["detail"].strip())
+            lines.append("")
+
+    lines.extend(["", "## E 全量结论与悬念检索表", ""])
     if events or questions:
         lines.append("| 编号 | 轨道状态 | 章节与页码 | 问题或悬念 | 核心结论与产物 |")
         lines.append("|---|---|---|---|---|")
@@ -507,20 +530,20 @@ def build_am_timeline_draft(
             badge = "ok 主线沉淀" if ev.get("track") == "mainline" else "no 旁支归档"
             extras: list[str] = []
             if ev.get("visual"):
-                extras.append(f"`{ev['visual']}`")
+                extras.append(f"[图解](../{ev['visual']})")
             if ev.get("lab"):
                 extras.append(f"`{ev['lab']}`")
             extra_str = (" · " + " ".join(extras)) if extras else ""
             lines.append(
                 f"| `{ev['id']}` | {badge} | {clean_inline(ev.get('pages') or '-', 24)} | "
-                f"{clean_inline(ev['question'], 32)} | {clean_inline(ev['conclusion'], 42)}{extra_str} |"
+                f"{clean_inline(ev['question'], 48)} | {clean_inline(ev['conclusion'])}{extra_str} |"
             )
         for q in questions:
             badge = "ok 悬念已解" if q.get("status") == "resolved" else "warn 待解悬念"
-            ans = clean_inline(q.get("answer") or "等待后续章节揭晓", 42)
+            ans = clean_inline(q.get("answer") or "等待后续章节揭晓")
             lines.append(
                 f"| `{q['id']}` | {badge} | {clean_inline(q.get('raised_anchor') or '-', 24)} | "
-                f"{clean_inline(q['question'], 32)} | {ans} |"
+                f"{clean_inline(q['question'])} | {ans} |"
             )
         lines.append("")
         lines.append("{table sort filter}")

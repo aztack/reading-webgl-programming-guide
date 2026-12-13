@@ -16,6 +16,9 @@
   1. **严禁**将横向流程图（`flow LR`）与右侧很长的内容（如长代码块、长表格、多字段说明卡片）左右并列排布，防止左侧横向流程图被压缩至窄列而出现水平滚动条、看不全节点。
   2. 凡包含 `flow LR`、`timeline h` 或 `sequence` 的面板，在 `sheet` 网格中**必须独占整行全宽**（例如 `cols: 3` 时必须标注 `{span=3}`，`cols: 2` 时必须标注 `{span=2}`），与上下文面板改为**上下垂直布局**。
   3. **代码联动走读（`steps`）专项约束**：`am.mjs` 在单个面板同时包含「图 + 代码块 + `steps`」时，会在容器宽度 ≥720px 时自动启用左图（最多 45% 宽）右代码的左右并列布局。因此**禁止在含 `code` 的同一面板内放置 `flow LR`**；必须拆分为**上方独立全宽流程图面板 + 下方独立全宽 `code` + `steps`（无图单栏走读模式）面板**的上下布局。
+- **仓库 HTML 内容完整性铁律（严禁只存缩写提纲）**：
+  1. 对话框回复保持精炼，但沉淀进 `map/` 与 `timeline/` 的 HTML 页面**必须承载对话中产生的全部完整解答、具体案例推演、数学/坐标公式、历史与性能权衡、原书勘误实证与跨页跳转导航**，确保读者日后脱离对话窗口只打开仓库 HTML 就能看到完整上下文。
+  2. 章节精读、专题问答与时间线页面默认采用 `template: doc` + `style: off`（单栏上下布局 + 自动侧边大纲导航），避免因 `sheet` 面板数限制或 45 字短句告警而删减关键技术细节；同时在调用 `companion_repo.py log` 时必须通过 `--detail` 或 `--detail-file` 写入完整解答纪要。
 - **渲染零告警要求**：每次执行 `am.mjs render` 后必须检查输出，消除语法错误、连线穿节点告警（`diagram warnings`）与文风告警（`STE warnings`）。
 
 ## 3. 双重页码锚定与原书勘误规范
@@ -29,11 +32,3 @@
 - 跨技术栈外延对比（如纯 D3D 演进分支）、历史轶事、临时发散验证记入 `--track side`，挂接在对应主线节点上；高价值支线可随时通过 `retrack --track mainline` 晋升。
 - 每完成一章精读、一批重点答疑或用户要求保存现场时，同步刷新 `timeline/timeline.html` 与 `handoffs/LATEST.md` 并执行清晰的中文分段或里程碑 Git 提交。
 
-## 5. Git 提交身份与远端推送规范
-
-- 本仓库远端为 `https://github.com/aztack/reading-webgl-programming-guide.git`（推送地址 `git@github.com:aztack/reading-webgl-programming-guide.git`），提交身份固定为 `aztack <aztack@163.com>`。
-- 容器环境默认注入了 `GIT_AUTHOR_*`、`GIT_COMMITTER_*` 与 `GIT_CONFIG_*` 环境变量；手动执行 `git commit` 时必须清理这些环境变量，避免覆盖 `.git/config` 中的 `[user]` 配置或注入内部尾注：
-  ```bash
-  env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL -u GIT_CONFIG_COUNT git commit -m "..."
-  ```
-  （仓内 `companion_repo.py` 已内置自动识别 `.git/config` 本地身份并屏蔽外部环境变量的逻辑。）

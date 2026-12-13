@@ -1,6 +1,6 @@
 # Handoff 现场快照：《WebGL Programming Guide》
 
-- 保存时间：2026-12-13T09:13:49+00:00
+- 保存时间：2026-12-13T09:53:57+00:00
 - 伴读仓库路径：`/root/sdma/source/reading-webgl-programming-guide`
 - 原书 PDF 路径：`/root/sdma/source/reading-webgl-programming-guide/source/WebGL-Programming-Guide.pdf`
 - 页码偏移：`page_offset = 27` (`书页码 = PDF页码 - 27`)
@@ -9,7 +9,7 @@
 
 ## 本轮共读摘要
 
-落地工程 AGENTS.md 与仓内 .agents/skills 零外部依赖规范，修复全部 HTML 为全宽上下布局，并完成 Ch02 渲染管线、大状态机/D3D 对比、GPU 硬件映射与详注版 colored_points.js 深度图解。
+将全部沉淀 HTML 升级为无删减 doc 长文图解模式（含侧边大纲与跨页导航），完整收录双物体管线、大状态机/D3D 三代演进、7 大 GPU 硬件映射与详注版 colored_points.js 全部推导。
 
 ## 已沉淀关键主线结论（最近 8 条）
 

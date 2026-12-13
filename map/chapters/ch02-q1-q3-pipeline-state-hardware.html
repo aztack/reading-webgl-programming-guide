@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="80">
+<html lang="zh-CN" data-theme="blueprint" data-mode="auto" data-style="off">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z6gLM2QzdhjgTQRxopn3wrGYSzRCQAqnCrs1Nsn3FaU=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y0t6qf1+IsMUv8VCsvpeHhOJgBiVtJq5tW0S3qs/BUE=' 'sha256-U29bHzy4sZKP875375HeDK+KOJw9yvgTM3ocXP1TGOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Answer me with HTML 0.6.4">
-<title>第 2 章深度拓展：双物体管线、大状态机与 GPU 硬件映射</title>
+<title>第 2 章深度答疑全录：双物体渲染管线 · 大状态机与 D3D 演进 · 驱动与 GPU 硬件映射</title>
 <style>
 html[data-theme="blueprint"], html[data-theme="blueprint"][data-mode="light"] {
   color-scheme: light;
@@ -1005,31 +1005,391 @@ table.am-mark { background: none; }
 @media print { .am-remark-pop { display: none !important; } }
 
 
+
+
+@font-face {
+  font-family: 'Temml';
+  src: url('data:font/woff2;base64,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') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+math {
+  font-family: "Cambria Math", 'STIXTwoMath-Regular', 'NotoSansMath-Regular', math;
+  font-style: normal;
+  font-weight: normal;
+  line-height: normal;
+  font-size-adjust: none;
+  text-indent: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  direction: ltr;
+  
+  font-feature-settings: "dtls" off;
+}
+
+math * {
+  border-color: currentColor;
+}
+
+
+ math.tml-display {
+  display: block;
+  width: 100%;
+}
+
+*.mathcal {
+  
+  font-feature-settings: 'ss01';
+}
+
+math .mathscr {
+  font-family: "Temml";
+}
+
+mo.tml-prime {
+  font-family: Temml;
+}
+
+
+mfrac > :nth-child(2),
+msqrt,
+mover > :first-child {
+  math-shift: compact
+}
+
+.menclose {
+  display: inline-block;
+  position: relative;
+  padding: 0.5ex 0ex;
+}
+.tml-cancelto {
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.5ex 0ex;
+  background-color: currentColor;
+  
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cmarker id='a' markerHeight='5' markerUnits='strokeWidth' markerWidth='7' orient='auto' refX='7' refY='2.5'%3E%3Cpath fill='black' d='m0 0 7 2.5L0 5z'/%3E%3C/marker%3E%3C/defs%3E%3Cline x2='100%25' y1='100%25' stroke='black' stroke-width='.06em' marker-end='url(%23a)' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cmarker id='a' markerHeight='5' markerUnits='strokeWidth' markerWidth='7' orient='auto' refX='7' refY='2.5'%3E%3Cpath fill='black' d='m0 0 7 2.5L0 5z'/%3E%3C/marker%3E%3C/defs%3E%3Cline x2='100%25' y1='100%25' stroke='black' stroke-width='.06em' marker-end='url(%23a)' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+  -webkit-mask-position: 0 0;
+          mask-position: 0 0;
+}
+
+@supports (-moz-appearance: none) {
+  
+  .tml-vec {
+    transform: scale(0.75)
+  }
+  
+  .ff-narrow {
+    width: 0em;
+  }
+  .ff-nudge-left {
+    margin-left: -0.2em;
+  }
+  
+  .ff-squash mtd {
+    display: block;
+    height: 0;
+  }
+}
+
+@supports (not (-moz-appearance: none)) {
+  
+  
+  mo.tml-prime {
+    font-family: Temml;
+  }
+  
+  .tml-sml-pad {
+    padding-left: 0.05em;
+  }
+  .tml-med-pad {
+    padding-left: 0.10em;
+  }
+  .tml-lrg-pad {
+    padding-left: 0.15em;
+  }
+}
+
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  
+  .wbk-acc {
+    
+    transform: translate(0em, 0.431em);
+  }
+  .wbk-sml {
+    transform: translate(0.07em, 0);
+  }
+  .wbk-sml-acc {
+    transform: translate(0.07em, 0.431em);
+  }
+  .wbk-sml-vec {
+    transform: scale(0.75) translate(0.07em, 0);
+  }
+  .wbk-med {
+    transform: translate(0.14em, 0);
+  }
+  .wbk-med-acc {
+    transform: translate(0.14em, 0.431em);
+  }
+  .wbk-med-vec {
+    transform: scale(0.75) translate(0.14em, 0);
+  }
+  .wbk-lrg {
+    transform: translate(0.21em, 0);
+  }
+  .wbk-lrg-acc {
+    transform: translate(0.21em, 0.431em);
+  }
+  .wbk-lrg-vec {
+    transform: scale(0.75) translate(0.21em, 0);
+  }
+}
+
+
+menclose {
+  -webkit-print-color-adjust: exact;  
+          print-color-adjust: exact;
+}
+
+
+.tml-right {
+  text-align: right;
+}
+.tml-left {
+  text-align: left;
+}
+
+
+.tml-shift-left { margin-left:-200% }
+
+
+@supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
+  
+  .chr-sml {
+    transform: translate(0.07em, 0)
+  }
+  .chr-sml-vec {
+    transform: scale(0.75) translate(0.07em, 0)
+  }
+  .chr-med {
+    transform: translate(0.14em, 0)
+  }
+  .chr-med-vec {
+    transform: scale(0.75) translate(0.14em, 0)
+  }
+  .chr-lrg {
+    transform: translate(0.21em, 0)
+  }
+  .chr-lrg-vec {
+    transform: scale(0.75) translate(0.21em, 0)
+  }
+
+  
+  .tml-shift-left { margin-left:-100% }
+
+  
+  
+  menclose {
+    position: relative;
+    padding: 0.5ex 0ex;
+  }
+  
+    .tml-overline {
+    padding: 0.1em 0 0 0;
+    border-top: 0.065em solid;
+  }
+
+  .tml-underline {
+    padding: 0 0 0.1em 0;
+    border-bottom: 0.065em solid;
+  }
+
+  .tml-cancel {
+    display: inline-block;
+    position: absolute;
+    left: 0.5px;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+  }
+  .upstrike {
+    clip-path: polygon(0.05em 100%, 0em calc(100% - 0.05em), calc(100% - 0.05em) 0em, 100% 0.05em);
+  }
+  .downstrike {
+    clip-path: polygon(0em 0.05em, 0.05em 0em, 100% calc(100% - 0.05em), calc(100% - 0.05em) 100%);
+  }
+  .sout {
+    clip-path: polygon(0em calc(55% + 0.0333em), 0em calc(55% - 0.0333em), 100% calc(55% - 0.0333em), 100% calc(55% + 0.0333em));
+  }
+  .tml-xcancel {
+    clip-path: polygon(0.05em 0em, 0em 0.05em, calc(50% - 0.05em) 50%, 0em calc(100% - 0.05em), 0.05em 100%, 50% calc(50% + 0.05em), calc(100% - 0.05em) 100%, 100% calc(100% - 0.05em), calc(50% + 0.05em) 50%, 100% 0.05em, calc(100% - 0.05em) 0%, 50% calc(50% - 0.05em));
+  }
+
+  .longdiv-top {
+    border-top: 0.067em solid;
+    padding: 0.1em 0.2em 0.2em 0.433em;
+  }
+  .longdiv-arc {
+    position: absolute;
+    top: 0;
+    bottom: 0.1em;
+    left: -0.4em;
+    width: 0.7em;
+    border: 0.067em solid;
+    transform: translateY(-0.067em);
+    border-radius: 70%;
+    clip-path: inset(0 0 0 0.4em);
+    box-sizing: border-box;}
+    .menclose {display: inline-block;
+    text-align: left;
+    position: relative;
+  }
+  
+  .phasor-bottom {
+    border-bottom: 0.067em solid;
+    padding: 0.2em 0.2em 0.1em 0.6em;
+  }
+  .phasor-angle {
+    display: inline-block;
+    position: absolute;
+    left: 0.5px;
+    bottom: -0.04em;
+    height: 100%;
+    aspect-ratio: 0.5;
+    background-color: currentColor;
+    clip-path: polygon(0.05em 100%, 0em calc(100% - 0.05em), calc(100% - 0.05em) 0em, 100% 0.05em);
+  }
+
+  .tml-fbox {
+    padding: 3pt;
+    border: 1px solid;
+  }
+
+  .circle-pad {
+    padding: 0.267em;
+  }
+  .textcircle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    border: 0.067em solid;
+    border-radius: 50%;
+   }
+
+   .actuarial {
+    padding: 0.03889em 0.03889em 0 0.03889em;
+    border-width: 0.08em 0.08em 0em 0em;
+    border-style: solid;
+    margin-right: 0.03889em;
+   }
+
+   
+  .tml-tilde-2 {
+    transform: scale(2.0, 1.1)
+  }
+  .tml-tilde-3 {
+    transform: scale(3.0, 1.1)
+  }
+  .tml-tilde-4 {
+    transform: scale(4.0, 1.1)
+  }
+  
+  .tml-hat-1 {
+    transform: scale(1.9, 1.0)
+  }
+  .tml-hat-2 {
+    transform: scale(3.9, 1.0)
+  }
+  .tml-hat-3 {
+    transform: scale(5.8, 1.0)
+  }
+  .tml-hat-4 {
+    transform: scale(7.8, 1.0)
+  }
+  
+  
+  .tml-right {
+    text-align: -webkit-right;
+  }
+  .tml-left {
+    text-align: -webkit-left;
+  }
+}
+
+.special-fraction {
+  font-family: 'STIX TWO', 'Times New Roman', Times, Tinos, serif;
+}
+
+
+math {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+math > mrow {
+  padding: 0.5ex 0ex;
+}
+
+
+
+mtable.tml-jot > mtr > mtd {
+  padding-top: 0.7ex;
+  padding-bottom: 0.7ex;
+}
+mtable.tml-small mtd {
+  padding-top: 0.35ex;
+  padding-bottom: 0.35ex;
+}
+
+
+@-moz-document url-prefix() {
+  
+  math { display: inline; }
+  math > mrow { padding: 0 }
+  
+  mtd, mtable.tml-small mtd { padding-top: 0; padding-bottom: 0; }
+  mtable.tml-jot > mtr > mtd { padding-top: 0.2ex; padding-bottom: 0.2ex; }
+}
+
+
+.tml-eqn::before {
+  counter-increment: tmlEqnNo;
+  content: "(" counter(tmlEqnNo) ")";
+}
+
+body {
+  counter-reset: tmlEqnNo;
+}
+
+/* Math (src/math.js). Temml's own rules come before this file (src/themes/math-css.js). MathML takes its colour from the text around it, so every theme and mode works. */
+.am-math-block { display: block; max-width: 100%; overflow-x: auto; margin: 10px 0; }
+/* A marked $$ block is dir="ltr", but the note chip inside it is the reader's text and follows the page. */
+html[dir="rtl"] .am-math-block .am-mark-note { direction: rtl; }
+/* Inline formulas wrap at relations and operators (Chromium, wrap: "tex"); one part that cannot break scrolls inside its box and never widens the panel. */
+math:not(.tml-display) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* A formula that Temml could not read: the TeX as written, in the error colour. */
+.am-math-error {
+  font-family: var(--font-mono); font-size: 0.9em; color: var(--err); background: var(--err-bg);
+  padding: 1px 5px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+
 /* Node subtitles (flow, "Name | subtitle"). Only a page with one carries this file, the way only a page with a chart carries the chart styles.
    The subtitle reads the usual tokens, so every theme and mode works. */
 .am-diagram .am-node-sub { fill: var(--ink-2, #4b5260); font-size: var(--am-fs-d-edge); font-weight: 400; }
 .am-diagram .am-node--hi .am-node-sub { fill: var(--hi-text, var(--accent, #1d5fbf)); }
-
-
-.am-table-controls { margin: 0 0 8px; }
-.am-table-filter { display: flex; align-items: center; gap: 8px; font-size: var(--am-fs-small); color: var(--ink-2); }
-.am-table-filter input {
-  min-width: 0; flex: 1; padding: 6px 8px; color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line-2); border-radius: var(--radius); font: var(--am-fs-small)/1.4 var(--font-sans);
-}
-.am-table-filter input:focus-visible, .am-table-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.am-table-sort {
-  appearance: none; display: block; width: 100%; margin: 0; padding: 0; border: 0;
-  color: inherit; background: transparent; font: inherit; font-weight: inherit; text-align: inherit; cursor: pointer;
-}
-.am-table-sort::after { margin-inline-start: 5px; color: var(--ink-3); font-size: var(--am-fs-label); }
-.am-md th[aria-sort="ascending"] .am-table-sort::after { content: '▲'; }
-.am-md th[aria-sort="descending"] .am-table-sort::after { content: '▼'; }
-@media print {
-  .am-table-controls { display: none !important; }
-  .am-table-sort { cursor: default; }
-  .am-table-sort::after { content: none !important; }
-}
 
 
 html[data-theme="blueprint"] .am-frame { border: 1px solid var(--line); padding: 30px; }
@@ -1059,7 +1419,7 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 </style>
 </head>
 <body>
-<div class="am-toolbar" data-am-root-lang="zh-CN" data-am-root-theme="blueprint" data-am-root-mode="auto" data-am-root-style="80">
+<div class="am-toolbar" data-am-root-lang="zh-CN" data-am-root-theme="blueprint" data-am-root-mode="auto" data-am-root-style="off">
 <label class="am-pick">主题<select data-am="theme"><option value="blueprint" selected>图纸</option><option value="shadcn">卡片</option><option value="paper">纸张</option></select></label>
 <label class="am-pick">明暗<select data-am="mode"><option value="auto" selected>跟随系统</option><option value="light">亮</option><option value="dark">暗</option></select></label>
 <button class="am-btn" type="button" data-am="scale-down" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="缩小文字" title="缩小文字" hidden>A−</button><button class="am-btn" type="button" data-am="scale-up" data-min="0.8" data-max="1.5" data-step="0.05" aria-label="放大文字" title="放大文字" hidden>A+</button>
@@ -1073,119 +1433,222 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 <button class="am-export-item" type="button" role="menuitem" data-export="download" aria-describedby="am-export-download-note"><span>下载 PNG</span><small class="am-export-note" id="am-export-download-note" aria-hidden="true"></small></button>
 <button class="am-export-item" type="button" role="menuitem" data-export="pdf" aria-describedby="am-export-pdf-note"><span>保存为 PDF</span><small class="am-export-note" id="am-export-pdf-note" aria-hidden="true"></small></button>
 </div>
-<main class="am-sheet">
-<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-13 09:13 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>第 2 章深度拓展：双物体管线、大状态机与 GPU 硬件映射</h1><p class="am-sub">红贴图立方体 + 绿纯色球体全流程 · OpenGL/D3D 状态模型演进 · 驱动与硅片硬件根因</p><div class="am-intro am-md"><div class="am-md"><p>一帧多物体靠分批切换状态机并调用 Draw Call 绘制，再由深度缓冲逐像素裁决遮挡；API 限制均源于 GPU 物理硬件。</p>
+<main class="am-doc">
+<header class="am-head"><p class="am-colophon">Generated by <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">Answer me with HTML</a> 0.6.4 · 2026-12-13 09:52 · <a href="https://github.com/QingYunA/answer-me-with-html" target="_blank" rel="noopener">★ Star on GitHub</a></p><h1>第 2 章深度答疑全录：双物体渲染管线 · 大状态机与 D3D 演进 · 驱动与 GPU 硬件映射</h1><p class="am-sub">收录对话全部完整推演、步骤细节、历史/性能权衡与硅片物理根因</p><div class="am-intro am-md"><div class="am-md"><p>本页完整沉淀第 2 章延伸的三大核心工程问题：从<strong>具体双物体场景（六面贴图红立方体 + 无贴图绿球体）的一帧完整渲染管线</strong>，下探到 <strong>WebGL 全局大状态机的设计根源与 Direct3D 三代演进对比</strong>，最终穿透驱动层直达 <strong>决定 WebGL API 形态的 7 大物理 GPU 硬件机制</strong>。</p>
+<ul>
+<li><strong>关联导航</strong>：<a href="../00-book-overview.html">← 返回全书脉络门户</a> · <a href="ch02-first-step-webgl.html">← 返回第 2 章深度精读</a> · <a href="../../timeline/timeline.html">查看对话时间线</a> · <a href="ch02-q4-colored-points-diagram.html">问题 4：详注版 <code>colored_points.js</code> 流程与代码全解 →</a></li>
+</ul>
 </div></div></header>
-<div class="am-frame">
-<div class="am-ruler am-ruler--top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="am-ruler am-ruler--left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div><div class="am-ruler am-ruler--right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
-<div class="am-grid" style="--cols: 3">
-<section class="am-panel am-span-wide" id="panel-A" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">A</span><h2>问题1（上）：红贴图立方体 + 绿纯色球体的一帧调度总流</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 1069 122" width="1069" height="122" role="img" aria-label="流程图：帧初始化、Draw Call 1 红贴图立方体、Draw Call 2 绿纯色球体、深度缓冲逐像素前后裁决、事件返回 浏览器合成上屏" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M183.7,61 L195.2,61 Q206.7,61 218.2,61 L229.7,61" marker-end="url(#am1-arrow)"/></g><g data-step="1"><path class="am-edge" d="M399.9,61 L411.4,61 Q422.9,61 434.4,61 L445.9,61" marker-end="url(#am1-arrow)"/></g><g data-step="2"><path class="am-edge" d="M616.1,61 L627.6,61 Q639.1,61 650.6,61 L662.1,61" marker-end="url(#am1-arrow)"/></g><g data-step="2"><path class="am-edge" d="M833.1,61 L844.6,61 Q856.1,61 867.6,61 L879.1,61" marker-end="url(#am1-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="帧初始化" data-step="0"><rect class="am-node-shape" x="14" y="29.5" width="169.7" height="63" rx="3"/><text x="98.8" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-text">帧初始化</text><text x="98.8" y="62.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">开启 DEPTH_TEST + 清空</text><text x="98.8" y="76.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">颜色与深度缓冲</text></g><g class="am-node am-node--rect" data-key="Draw Call 1 红贴图立方体" data-step="0"><rect class="am-node-shape" x="229.7" y="14" width="170.2" height="94" rx="3"/><text x="314.8" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">Draw Call 1 红贴图立方</text><text x="314.8" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">体</text><text x="314.8" y="64" text-anchor="middle" dominant-baseline="central" class="am-node-sub">激活带贴图 Program + 绑立</text><text x="314.8" y="78" text-anchor="middle" dominant-baseline="central" class="am-node-sub">方体 VBO/IBO + 绑六面贴</text><text x="314.8" y="92" text-anchor="middle" dominant-baseline="central" class="am-node-sub">图</text></g><g class="am-node am-node--rect" data-key="Draw Call 2 绿纯色球体" data-step="1"><rect class="am-node-shape" x="445.9" y="22.5" width="170.2" height="77" rx="3"/><text x="531" y="40" text-anchor="middle" dominant-baseline="central" class="am-node-text">Draw Call 2 绿纯色球体</text><text x="531" y="55.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">切换纯色 Program + 改绑球</text><text x="531" y="69.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">体网格 VBO/IBO + 传绿色</text><text x="531" y="83.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">uniform</text></g><g class="am-node am-node--rect am-node--hi" data-key="深度缓冲逐像素前后裁决" data-step="2"><rect class="am-node-shape" x="662.1" y="36.5" width="171" height="49" rx="3"/><text x="747.6" y="54" text-anchor="middle" dominant-baseline="central" class="am-node-text">深度缓冲逐像素前后裁决</text><text x="747.6" y="69.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">近处片元覆盖 远处片元丢弃</text></g><g class="am-node am-node--db" data-key="事件返回 浏览器合成上屏" data-step="2"><path class="am-node-shape" d="M879.1,43.5 A87.5,7 0 0 1 1054,43.5 V78.5 A87.5,7 0 0 1 879.1,78.5 Z"/><path class="am-node-shape" d="M879.1,43.5 A87.5,7 0 0 0 1054,43.5"/><text x="966.6" y="65" text-anchor="middle" dominant-baseline="central" class="am-node-text">事件返回 浏览器合成上屏</text></g></g></svg></figure></div>
+<div class="am-doc-layout am-doc-layout--rail-end">
+<nav class="am-toc" aria-label="目录" data-side="end" data-flow="in"><details class="am-outline"><summary aria-label="目录"><span class="am-ticks" aria-hidden="true"><i class="am-tick" data-id="A" data-title="A · 问题 1：场景中有「1 个六面贴图红色立方体 + 1 个无贴图绿色球体」，渲染管线整体怎么工作？"></i><i class="am-tick" data-id="B" data-title="B · 问题 2：WebGL 底层「大状态机」展开讲——为什么这么设计（历史 vs 性能）？D3D 也是这样吗？"></i><i class="am-tick" data-id="C" data-title="C · 问题 3：WebGL/OpenGL 处于应用层与驱动层之间，哪些设计直接由 GPU 物理硬件决定？"></i></span></summary><ol class="am-outline-list"><li><a href="#panel-A">A · 问题 1：场景中有「1 个六面贴图红色立方体 + 1 个无贴图绿色球体」，渲染管线整体怎么工作？</a></li><li><a href="#panel-B">B · 问题 2：WebGL 底层「大状态机」展开讲——为什么这么设计（历史 vs 性能）？D3D 也是这样吗？</a></li><li><a href="#panel-C">C · 问题 3：WebGL/OpenGL 处于应用层与驱动层之间，哪些设计直接由 GPU 物理硬件决定？</a></li></ol></details></nav>
+<div class="am-doc-body">
+<section class="am-panel" id="panel-A">
+<header class="am-panel-head"><span class="am-panel-id">A</span><h2>问题 1：场景中有「1 个六面贴图红色立方体 + 1 个无贴图绿色球体」，渲染管线整体怎么工作？</h2></header>
+<div class="am-panel-body"><div class="am-md"><h3>1.1 一帧全局调度：为什么一帧画面需要 2 次 Draw Call？</h3>
+<p>很多初学者的第一直觉是“把整个场景一次性塞进 GPU 画出来”。但在实际渲染中，<strong>红色贴图立方体</strong>（带纹理 UV、需采样贴图）与<strong>绿色纯色球体</strong>（无 UV、纯色光照、独立网格与空间位置）的数据布局和片元计算逻辑不同，因此 CPU 在一帧内会<strong>先清双缓冲，再分 2 次 Draw Call 依次切换状态机提交绘制，最后靠深度缓冲区（Z-Buffer）逐像素裁决谁挡住谁</strong>：</p>
+</div>
+<figure class="am-diagram am-flow"><svg viewBox="0 0 1068 108" width="1068" height="108" role="img" aria-label="流程图：帧初始化、Draw Call 1 红贴图立方体、Draw Call 2 绿纯色球体、Z-Buffer 逐像素前后裁决、JS 回调结束 浏览器合成上屏" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M183.7,54 L195.2,54 Q206.7,54 218.2,54 L229.7,54" marker-end="url(#am1-arrow)"/></g><g data-step="1"><path class="am-edge" d="M399.9,54 L411.4,54 Q422.9,54 434.4,54 L445.9,54" marker-end="url(#am1-arrow)"/></g><g data-step="2"><path class="am-edge" d="M616.1,54 L627.6,54 Q639.1,54 650.6,54 L662.1,54" marker-end="url(#am1-arrow)"/></g><g data-step="2"><path class="am-edge" d="M837,54 L848.5,54 Q860,54 871.5,54 L883,54" marker-end="url(#am1-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="帧初始化" data-step="0"><rect class="am-node-shape" x="14" y="22.5" width="169.7" height="63" rx="3"/><text x="98.8" y="40" text-anchor="middle" dominant-baseline="central" class="am-node-text">帧初始化</text><text x="98.8" y="55.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">开启 DEPTH_TEST + 同时</text><text x="98.8" y="69.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">清空 Color 与 Depth 缓冲</text></g><g class="am-node am-node--rect" data-key="Draw Call 1 红贴图立方体" data-step="0"><rect class="am-node-shape" x="229.7" y="14" width="170.2" height="80" rx="3"/><text x="314.8" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">Draw Call 1 红贴图立方</text><text x="314.8" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">体</text><text x="314.8" y="64" text-anchor="middle" dominant-baseline="central" class="am-node-sub">激活纹理 Program + 绑立方</text><text x="314.8" y="78" text-anchor="middle" dominant-baseline="central" class="am-node-sub">体 VBO/IBO + 绑贴图</text></g><g class="am-node am-node--rect" data-key="Draw Call 2 绿纯色球体" data-step="1"><rect class="am-node-shape" x="445.9" y="15.5" width="170.2" height="77" rx="3"/><text x="531" y="33" text-anchor="middle" dominant-baseline="central" class="am-node-text">Draw Call 2 绿纯色球体</text><text x="531" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">切换纯色 Program + 改绑球</text><text x="531" y="62.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">体网格 VBO/IBO + 传绿色</text><text x="531" y="76.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">uniform</text></g><g class="am-node am-node--rect am-node--hi" data-key="Z-Buffer 逐像素前后裁决" data-step="2"><rect class="am-node-shape" x="662.1" y="22.5" width="174.9" height="63" rx="3"/><text x="749.6" y="40" text-anchor="middle" dominant-baseline="central" class="am-node-text">Z-Buffer 逐像素前后裁决</text><text x="749.6" y="55.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">比较每个像素深度 z 留近弃</text><text x="749.6" y="69.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">远</text></g><g class="am-node am-node--db" data-key="JS 回调结束 浏览器合成上屏" data-step="2"><path class="am-node-shape" d="M883,28 A85.2,7 0 0 1 1053.5,28 V80 A85.2,7 0 0 1 883,80 Z"/><path class="am-node-shape" d="M883,28 A85.2,7 0 0 0 1053.5,28"/><text x="968.3" y="49.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS 回调结束 浏览器合成</text><text x="968.3" y="66.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">上屏</text></g></g></svg></figure>
+<div class="am-md"><h3>1.2 单次 Draw Call 内部的 GPU 七步完整流水线（一个不少）</h3>
+<p>无论是画立方体还是画球体，每次调用 <code>gl.drawElements(...)</code> 触发管线后，数据都会在 GPU 上依次流过以下 <strong>7 个标准阶段</strong>（实心框为开发者写 GLSL 控制的可编程阶段，其余为 GPU 固定功能硅片自动执行的阶段）：</p>
+</div>
+<figure class="am-diagram am-flow"><svg viewBox="0 0 1450 91" width="1450" height="91" role="img" aria-label="流程图：1. 顶点拾取、2. 顶点着色器、3. 图元装配与视锥裁剪、4. 透视除法与背面剔除、5. 光栅化器、6. 片元着色器、7. 逐片元光栅操作 ROP" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M183.2,45.5 L194.7,45.5 Q206.2,45.5 217.7,45.5 L229.2,45.5" marker-end="url(#am2-arrow)"/></g><g data-step="0"><path class="am-edge" d="M381.7,45.5 L393.2,45.5 Q404.7,45.5 416.2,45.5 L427.7,45.5" marker-end="url(#am2-arrow)"/></g><g data-step="1"><path class="am-edge" d="M588,45.5 L599.5,45.5 Q611,45.5 622.5,45.5 L634,45.5" marker-end="url(#am2-arrow)"/></g><g data-step="1"><path class="am-edge" d="M803.2,45.5 L814.7,45.5 Q826.2,45.5 837.7,45.5 L849.2,45.5" marker-end="url(#am2-arrow)"/></g><g data-step="2"><path class="am-edge" d="M995.7,45.5 L1007.2,45.5 Q1018.7,45.5 1030.2,45.5 L1041.7,45.5" marker-end="url(#am2-arrow)"/></g><g data-step="2"><path class="am-edge" d="M1215.9,45.5 L1227.4,45.5 Q1238.9,45.5 1250.4,45.5 L1261.9,45.5" marker-end="url(#am2-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="1. 顶点拾取" data-step="0"><rect class="am-node-shape" x="14" y="21" width="169.2" height="49" rx="3"/><text x="98.6" y="38.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">1. 顶点拾取</text><text x="98.6" y="54" text-anchor="middle" dominant-baseline="central" class="am-node-sub">按 IBO 索引从 VBO 读属性</text></g><g class="am-node am-node--rect am-node--hi" data-key="2. 顶点着色器" data-step="0"><rect class="am-node-shape" x="229.2" y="21" width="152.4" height="49" rx="3"/><text x="305.4" y="38.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">2. 顶点着色器</text><text x="305.4" y="54" text-anchor="middle" dominant-baseline="central" class="am-node-sub">乘 MVP 矩阵算裁剪坐标</text></g><g class="am-node am-node--rect" data-key="3. 图元装配与视锥裁剪" data-step="0"><rect class="am-node-shape" x="427.7" y="21" width="160.3" height="49" rx="3"/><text x="507.8" y="38.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">3. 图元装配与视锥裁剪</text><text x="507.8" y="54" text-anchor="middle" dominant-baseline="central" class="am-node-sub">三点成面 切掉出界部分</text></g><g class="am-node am-node--rect" data-key="4. 透视除法与背面剔除" data-step="1"><rect class="am-node-shape" x="634" y="14" width="169.2" height="63" rx="3"/><text x="718.6" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">4. 透视除法与背面剔除</text><text x="718.6" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">除以 w 转 NDC 并映射屏幕</text><text x="718.6" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">像素</text></g><g class="am-node am-node--rect am-node--hi" data-key="5. 光栅化器" data-step="1"><rect class="am-node-shape" x="849.2" y="14" width="146.5" height="63" rx="3"/><text x="922.4" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">5. 光栅化器</text><text x="922.4" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">扫描覆盖像素 重心插值</text><text x="922.4" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">varying</text></g><g class="am-node am-node--rect am-node--hi" data-key="6. 片元着色器" data-step="2"><rect class="am-node-shape" x="1041.7" y="14" width="174.3" height="63" rx="3"/><text x="1128.8" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">6. 片元着色器</text><text x="1128.8" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">立方体采贴图乘红 vs 球体算</text><text x="1128.8" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">纯绿光照</text></g><g class="am-node am-node--rect" data-key="7. 逐片元光栅操作 ROP" data-step="2"><rect class="am-node-shape" x="1261.9" y="14" width="173.6" height="63" rx="3"/><text x="1348.7" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">7. 逐片元光栅操作 ROP</text><text x="1348.7" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">Z-Test 深度比较后写颜色缓</text><text x="1348.7" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">冲</text></g></g></svg></figure>
+<div class="am-md"><h3>1.3 结合「红贴图立方体」与「绿无贴图球体」的逐阶段细节拆解</h3>
+<ol>
+<li><p><strong>阶段 0：帧级初始化（CPU 侧）</strong></p>
+<ul>
+<li>调用 <code>gl.enable(gl.DEPTH_TEST)</code> 开启硬件深度测试；调用 <code>gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)</code> 将整张画布涂成背景色，并将深度缓冲区每个像素的深度值重置为最远端 <code>1.0</code>。</li>
+<li>根据当前相机位置算出本帧两个物体共用的<strong>视图矩阵 <math dir="ltr" data-am-tex="$V$"><mi>V</mi></math>（View）<strong>与</strong>透视投影矩阵 <math dir="ltr" data-am-tex="$P$"><mi>P</mi></math>（Projection）</strong>。</li>
+</ul>
+</li>
+<li><p><strong>阶段 1：CPU 几何与贴图绑定 &amp; GPU 顶点拾取（Vertex Specification &amp; Fetch）</strong></p>
+<ul>
+<li><strong>红贴图立方体的两个工程关键点</strong>：<ul>
+<li><strong>为什么 8 个角点要存 24 个顶点？</strong> 立方体虽然只有 8 个空间角点，但每个角点同时属于 3 个互相垂直的面（法线方向完全不同，且在 3 个面上的贴图四角 UV <code>(0,0)~(1,1)</code> 也不同）。因此 VBO 中存 <code>6 面 × 4 点 = 24 个独立顶点</code>，IBO 存 <code>6 面 × 2 三角形 × 3 索引 = 36 个索引</code>。</li>
+<li><strong>每个面 1 张贴图怎么绑最高效？</strong> 工程首选把 6 张面图拼成 1 张 <strong>纹理图集（Texture Atlas，如 2×3 宫格大图）</strong>，每个面分配对应子区域的 UV，这样只需 <code>bindTexture</code> 1 次、<strong>1 次 <code>drawElements(36)</code></strong> 即可画完整个立方体；若不拼图集，则需循环 6 个面，每面改绑纹理后调用 <code>drawElements(6, offset)</code>（产生 6 次小 Draw Call）。</li>
+</ul>
+</li>
+<li><strong>绿纯色球体</strong>：按经纬度剖分出顶点网格（只含位置 <code>a_Position</code> 与向外单位法线 <code>a_Normal</code>，无需 <code>a_TexCoord</code>），切换为不带采样器的纯色 <code>Program</code>，改绑球体 VBO/IBO，上传绿色常量 <code>u_BaseColor = vec4(0.1, 0.85, 0.3, 1.0)</code>。</li>
+</ul>
+</li>
+<li><p><strong>阶段 2：顶点着色器（Vertex Shader —— 可编程，逐顶点并行）</strong></p>
+<ul>
+<li>对每个顶点计算模型-视图-投影复合变换：<div class="am-math-block" dir="ltr"><math dir="ltr" data-am-tex="$$ gl\_Position = u\_ProjMatrix \times u\_ViewMatrix \times u\_ModelMatrix \times a\_Position $$" display="block" class="tml-display" style="display:block math;"><mrow><mi>g</mi><mi>l</mi><mi>_</mi><mi>P</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mi>u</mi><mi>_</mi><mi>P</mi><mi>r</mi><mi>o</mi><mi>j</mi><mi>M</mi><mi>a</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>x</mi><mo>×</mo><mi>u</mi><mi>_</mi><mi>V</mi><mi>i</mi><mi>e</mi><mi>w</mi><mi>M</mi><mi>a</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>x</mi><mo>×</mo><mi>u</mi><mi>_</mi><mi>M</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi><mi>M</mi><mi>a</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>x</mi><mo>×</mo><mi>a</mi><mi>_</mi><mi>P</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></math></div>
+</li>
+<li>同步用逆转置矩阵变换法线 <code>v_Normal</code>；若是红立方体，还将 <code>a_TexCoord</code> 赋给 <code>varying vec2 v_TexCoord</code> 传往下一站。</li>
+</ul>
+</li>
+<li><p><strong>阶段 3：图元装配与视锥裁剪（Primitive Assembly &amp; Clipping —— 固定硬件）</strong></p>
+<ul>
+<li>硬件按每 3 个顶点组装成空间三角形（立方体 12 个三角形，球体数百个小三角形）。</li>
+<li>检查顶点是否落在齐次裁剪体积 <math dir="ltr" data-am-tex="$-w \le x, y, z \le +w$"><mrow><mo form="prefix" stretchy="false">−</mo><mi>w</mi><mo>≤</mo></mrow><mrow><mi>x</mi><mo separator="true">,</mo></mrow><mrow><mi>y</mi><mo separator="true">,</mo></mrow><mrow><mi>z</mi><mo>≤</mo></mrow><mrow><mo form="prefix" stretchy="false">+</mo><mi>w</mi></mrow></math> 内：完全在视野外的三角形直接整块丢弃；跨视野边界的三角形由硬件自动沿边界切开，补生新边界顶点。</li>
+</ul>
+</li>
+<li><p><strong>阶段 4：透视除法、背面剔除与视口变换（Perspective Divide, Culling &amp; Viewport —— 固定硬件）</strong></p>
+<ul>
+<li><strong>透视除法</strong>：将齐次坐标除以 <math dir="ltr" data-am-tex="$w$"><mi>w</mi></math> 得到归一化设备坐标 NDC <math dir="ltr" data-am-tex="$(x/w, y/w, z/w) \in [-1, 1]^3$"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>/</mi><mi>w</mi><mo separator="true">,</mo><mi>y</mi><mi>/</mi><mi>w</mi><mo separator="true">,</mo><mi>z</mi><mi>/</mi><mi>w</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∈</mo></mrow><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mn>3</mn></msup></mrow></math>，近大远小的透视效果正是在这一步除以距离相关的 <math dir="ltr" data-am-tex="$w$"><mi>w</mi></math> 产生的！</li>
+<li><strong>背面剔除（Back-face Culling）</strong>：开启 <code>gl.enable(gl.CULL_FACE)</code> 后，立方体和球体背对相机的那一半三角形（屏幕投影顶点呈顺时针绕序）直接被扔掉，瞬间省掉一半光栅化与片元开销！</li>
+<li><strong>视口变换</strong>：按 <code>gl.viewport(0, 0, width, height)</code> 把 <math dir="ltr" data-am-tex="$[-1, 1]$"><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math> 映射到画布真实像素坐标 <math dir="ltr" data-am-tex="$(px, py)$"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mi>x</mi><mo separator="true">,</mo><mi>p</mi><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>，深度映射到 <math dir="ltr" data-am-tex="$[0.0, 1.0]$"><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0.0</mn><mo separator="true">,</mo><mn>1.0</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>。</li>
+</ul>
+</li>
+<li><p><strong>阶段 5：光栅化与透视校正插值（Rasterization —— 固定硬件）</strong></p>
+<ul>
+<li>光栅化电路扫描每个正面三角形盖住了屏幕上哪些像素中心点，生成候选<strong>片元（Fragments）</strong>。</li>
+<li>利用三角形三顶点的重心坐标（结合深度透视校正），为每个片元精确插值出它自己的深度 <code>z</code>、法向量 <code>v_Normal</code>（使球面法线平滑过渡）以及立方体表面的纹理坐标 <code>v_TexCoord</code>。</li>
+</ul>
+</li>
+<li><p><strong>阶段 6：片元着色器（Fragment Shader —— 可编程，逐片元并行）</strong></p>
+<ul>
+<li><strong>红贴图立方体的片元</strong>：拿插值后的 <code>v_TexCoord</code> 去贴图采样 <code>vec4 texColor = texture2D(u_Sampler, v_TexCoord)</code>，再乘上红色基底与漫反射光照系数 <math dir="ltr" data-am-tex="$k_{light}$"><msub><mi>k</mi><mrow><mi>l</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi></mrow></msub></math>：<code>gl_FragColor = vec4(texColor.rgb * vec3(1.0, 0.2, 0.2) * k_light, texColor.a)</code>。</li>
+<li><strong>绿无贴图球体的片元</strong>：完全不访问纹理单元，直接用 <code>u_BaseColor</code>（绿色）乘上插值法线算出的漫反射系数输出 <code>gl_FragColor</code>，让球体呈现逼真的明暗立体过渡。</li>
+</ul>
+</li>
+<li><p><strong>阶段 7：逐片元光栅操作（ROP / Per-Fragment Operations —— 固定原子硬件）与上屏</strong></p>
+<ul>
+<li><strong>Z-Buffer 深度测试裁决遮挡</strong>：假设屏幕像素 <code>(240, 180)</code> 处先画了红立方体（深度 <code>z = 0.45</code>），此时颜色缓冲记为贴图红、深度缓冲记为 <code>0.45</code>。随后 Draw Call #2 画绿球体也经过像素 <code>(240, 180)</code>：<ul>
+<li>若球体该片元在立方体<strong>前方</strong>（如 <code>z = 0.30 &lt; 0.45</code>）：测试通过！颜色缓冲改写为球体绿色，深度缓冲更新为 <code>0.30</code>；</li>
+<li>若球体该片元躲在立方体<strong>后方</strong>（如 <code>z = 0.72 &gt; 0.45</code>）：测试失败，该绿色片元直接丢弃，立方体纹丝不动！</li>
+</ul>
+</li>
+<li>两个物体全部画完、JS 渲染函数返回后，浏览器合成器自动将后台颜色缓冲呈现在网页上。</li>
+</ul>
+</li>
+</ol>
+<hr>
+</div></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-B" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">B</span><h2>问题1（下）：单次 Draw Call 内部 GPU 七步硬件流水线</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 1328 77" width="1328" height="77" role="img" aria-label="流程图：1. 顶点拾取、2. 顶点着色器、3. 图元装配与裁剪、4. 透视除法与视口映射、5. 光栅化器、6. 片元着色器、7. 逐片元 ROP" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M120.4,38.5 L131.9,38.5 Q143.4,38.5 154.9,38.5 L166.4,38.5" marker-end="url(#am2-arrow)"/></g><g data-step="0"><path class="am-edge" d="M314.5,38.5 L326,38.5 Q337.5,38.5 349,38.5 L360.5,38.5" marker-end="url(#am2-arrow)"/></g><g data-step="1"><path class="am-edge" d="M495.4,38.5 L506.9,38.5 Q518.4,38.5 529.9,38.5 L541.4,38.5" marker-end="url(#am2-arrow)"/></g><g data-step="1"><path class="am-edge" d="M712.7,38.5 L724.2,38.5 Q735.7,38.5 747.2,38.5 L758.7,38.5" marker-end="url(#am2-arrow)"/></g><g data-step="2"><path class="am-edge" d="M927.7,38.5 L939.2,38.5 Q950.7,38.5 962.2,38.5 L973.7,38.5" marker-end="url(#am2-arrow)"/></g><g data-step="2"><path class="am-edge" d="M1105.2,38.5 L1116.7,38.5 Q1128.2,38.5 1139.7,38.5 L1151.2,38.5" marker-end="url(#am2-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="1. 顶点拾取" data-step="0"><rect class="am-node-shape" x="14" y="14" width="106.4" height="49" rx="3"/><text x="67.2" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">1. 顶点拾取</text><text x="67.2" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">从 VBO 读属性</text></g><g class="am-node am-node--rect am-node--hi" data-key="2. 顶点着色器" data-step="0"><rect class="am-node-shape" x="166.4" y="14" width="148.1" height="49" rx="3"/><text x="240.5" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">2. 顶点着色器</text><text x="240.5" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">乘 MVP 算 gl_Position</text></g><g class="am-node am-node--rect" data-key="3. 图元装配与裁剪" data-step="0"><rect class="am-node-shape" x="360.5" y="14" width="135" height="49" rx="3"/><text x="428" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">3. 图元装配与裁剪</text><text x="428" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">组装三角形 切视锥外</text></g><g class="am-node am-node--rect" data-key="4. 透视除法与视口映射" data-step="1"><rect class="am-node-shape" x="541.4" y="14" width="171.3" height="49" rx="3"/><text x="627.1" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">4. 透视除法与视口映射</text><text x="627.1" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">除以 w 转屏幕像素并剔背面</text></g><g class="am-node am-node--rect am-node--hi" data-key="5. 光栅化器" data-step="1"><rect class="am-node-shape" x="758.7" y="14" width="169" height="49" rx="3"/><text x="843.2" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">5. 光栅化器</text><text x="843.2" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">扫描像素格 插值 UV 与法线</text></g><g class="am-node am-node--rect am-node--hi" data-key="6. 片元着色器" data-step="2"><rect class="am-node-shape" x="973.7" y="14" width="131.5" height="49" rx="3"/><text x="1039.5" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">6. 片元着色器</text><text x="1039.5" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">采贴图或算纯色光照</text></g><g class="am-node am-node--rect" data-key="7. 逐片元 ROP" data-step="2"><rect class="am-node-shape" x="1151.2" y="14" width="162.1" height="49" rx="3"/><text x="1232.3" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">7. 逐片元 ROP</text><text x="1232.3" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">Z-Test 通过后写颜色缓冲</text></g></g></svg></figure>
+<section class="am-panel" id="panel-B">
+<header class="am-panel-head"><span class="am-panel-id">B</span><h2>问题 2：WebGL 底层「大状态机」展开讲——为什么这么设计（历史 vs 性能）？D3D 也是这样吗？</h2></header>
+<div class="am-panel-body"><div class="am-md"><h3>2.1 到底什么是“大状态机”？为什么 <code>drawArrays</code> 只有 3 个参数？</h3>
+<p>如果是按现代软件工程直觉设计绘图函数，签名大概会长这样：<code>draw(mesh, shader, texture, blendMode, depthTest, viewport)</code>——每次画什么全靠参数显式传入（无状态函数式风格）。
+但 WebGL 的 <code>gl.drawArrays(mode, first, count)</code> 里既没有缓冲参数，也没有着色器和贴图参数！因为 <strong><code>gl</code> 上下文内部维护着一张巨大的全局可变状态表（Context State Vector）</strong>：</p>
+</div>
+<figure class="am-diagram am-flow"><svg viewBox="0 0 852 202" width="852" height="202" role="img" aria-label="流程图：JS 调用 bindBuffer / useProgram / activeTexture / enable / clearColor、WebGL Context 全局状态表、JS 调用 drawArrays 或 drawElements、显卡驱动读取此刻全部插槽快照并做合法性校验、生成硬件指令包推入 GPU 队列" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M181.4,145 L192.9,145 Q204.4,145 217.2,138.8 L230,132.5" marker-end="url(#am3-arrow)"/></g><g data-step="1"><path class="am-edge" d="M180.3,40 L192.3,40 Q204.4,40 217.2,46.3 L230,52.5" marker-end="url(#am3-arrow)"/></g><g data-step="2"><path class="am-edge" d="M396.8,92.5 L408.3,92.5 Q419.8,92.5 431.3,92.5 L442.8,92.5" marker-end="url(#am3-arrow)"/></g><g data-step="2"><path class="am-edge" d="M613.8,92.5 L625.3,92.5 Q636.8,92.5 648.3,92.5 L659.8,92.5" marker-end="url(#am3-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="JS 调用 bindBuffer / useProgram / activeTexture / enable / clearColor" data-step="0"><rect class="am-node-shape" x="14" y="102" width="167.4" height="86" rx="3"/><text x="97.7" y="119.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS 调用 bindBuffer /</text><text x="97.7" y="136.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">useProgram /</text><text x="97.7" y="153.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">activeTexture / enable</text><text x="97.7" y="170.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">/ clearColor</text></g><g class="am-node am-node--rect am-node--hi" data-key="WebGL Context 全局状态表" data-step="0"><rect class="am-node-shape" x="227.4" y="52.5" width="169.5" height="80" rx="3"/><text x="312.1" y="70" text-anchor="middle" dominant-baseline="central" class="am-node-text">WebGL Context 全局状</text><text x="312.1" y="87" text-anchor="middle" dominant-baseline="central" class="am-node-text">态表</text><text x="312.1" y="102.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">仅拨动插槽与开关 状态持久</text><text x="312.1" y="116.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">驻留不触发绘制</text></g><g class="am-node am-node--rect" data-key="JS 调用 drawArrays 或 drawElements" data-step="1"><rect class="am-node-shape" x="15" y="14" width="165.3" height="52" rx="3"/><text x="97.7" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS 调用 drawArrays 或</text><text x="97.7" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">drawElements</text></g><g class="am-node am-node--rect" data-key="显卡驱动读取此刻全部插槽快照并做合法性校验" data-step="2"><rect class="am-node-shape" x="442.8" y="66.5" width="171" height="52" rx="3"/><text x="528.3" y="84" text-anchor="middle" dominant-baseline="central" class="am-node-text">显卡驱动读取此刻全部插</text><text x="528.3" y="101" text-anchor="middle" dominant-baseline="central" class="am-node-text">槽快照并做合法性校验</text></g><g class="am-node am-node--rect" data-key="生成硬件指令包推入 GPU 队列" data-step="2"><rect class="am-node-shape" x="659.8" y="66.5" width="177.8" height="52" rx="3"/><text x="748.7" y="84" text-anchor="middle" dominant-baseline="central" class="am-node-text">生成硬件指令包推入 GPU</text><text x="748.7" y="101" text-anchor="middle" dominant-baseline="central" class="am-node-text">队列</text></g></g></svg></figure>
+<div class="am-md"><ul>
+<li>你调 <code>gl.useProgram(p1)</code>，只是把全局插槽 <code>CURRENT_PROGRAM</code> 指向 <code>p1</code>；</li>
+<li>你调 <code>gl.bindBuffer(gl.ARRAY_BUFFER, bufA)</code>，只是把全局目标槽 <code>ARRAY_BUFFER_BINDING</code> 挂上 <code>bufA</code>；</li>
+<li>你调 <code>gl.clearColor(0,0,0,1)</code>，只是改写了全局状态 <code>COLOR_CLEAR_VALUE</code>（正如原书 P.22 强调的：一旦设置永久保留，除非再次调用覆盖）；</li>
+<li><strong>潜在风险（状态泄露 / State Leak）</strong>：如果在画完物体 A 后忘了关闭某个开关或忘了改绑某个槽位，画物体 B 时就会静默沿用物体 A 留下的脏状态，导致极难排查的渲染异常。</li>
+</ul>
+<h3>2.2 为什么这么设计？历史原因还是性能考虑？</h3>
+<p>答案是：<strong>起源于 1990 年代初的「客户端/服务端网络硬件历史架构」，在固定管线与单核时代确实带来了显著的「带宽与调用性能收益」，但演进到现代多核可编程 GPU 时代后，反而变成了显卡驱动最头疼的「性能包袱」！</strong></p>
+<ol>
+<li><strong>历史与硬件根源（1992 年 SGI IRIS GL → OpenGL 1.0）</strong>：<ul>
+<li><strong>X11 / GLX 网络客户端—服务端传输协议</strong>：当年 SGI 图形工作站普遍采用计算主机（Client）跨网络或专用总线向图形终端（Server）发送绘图指令流。如果每次画一个图元都把几十项渲染配置全量重传一遍，网络和总线带宽瞬间耗尽；设计成状态机后，<strong>只需在状态改变时发送增量指令（Delta Encoding）</strong>，指令流体积缩小一个数量级。</li>
+<li><strong>早期图形芯片本身就是物理锁存寄存器组</strong>：90 年代的图形硬件没有统一流处理器，而是实打实的物理控制寄存器（深度比较模式寄存器、混合因子寄存器、纹理地址寄存器）。OpenGL 的 <code>glEnable</code> / <code>glBind</code> 几乎 1:1 映射为向硬件控制寄存器写入锁存值。</li>
+</ul>
+</li>
+<li><strong>性能考量的正面价值（为何沿用二十余年）</strong>：<ul>
+<li><strong>同状态合批零冗余开销</strong>：场景里有 200 棵树共用同一套着色器、同一张贴图和深度测试配置时，只需在循环外调 1 次 <code>useProgram</code> 和 <code>bindTexture</code>，循环内 200 次 <code>draw</code> 只需每次改一个 <code>u_ModelMatrix</code>，极大减少了跨语言（尤其 WebGL 中 JS → C++ 浏览器进程 → GPU 进程 IPC）的参数封送与重复绑定成本。</li>
+</ul>
+</li>
+<li><strong>现代 GPU 架构下的性能反噬（为什么现代引擎都在逃离它）</strong>：<ul>
+<li><strong>驱动层的“延迟全量校验噩梦”（Deferred Validation / Draw-time Hitching）</strong>：现代 GPU 早已没有独立的散装硬件开关，而是需要驱动把「顶点格式 + 着色器代码 + 混合模式 + 帧缓冲格式」打包编译成一整段高度耦合的硬件微码。但在 OpenGL/WebGL 状态机里，程序员在调下 <code>drawArrays</code> 前的最后一微秒都可能突然改掉某一个开关（比如临时开启 Alpha 混合或换了纹理格式）。结果驱动在 <code>bind*</code> 时根本无法提前准备，只能被迫在<strong>每次 <code>draw</code> 调用的热路径上</strong>扫描整张状态表做交叉合法性检查，甚至现场重新编译着色器变体（Shader Patching），引发帧率突然卡顿掉帧！</li>
+<li><strong>多线程天生互斥</strong>：全局只有一个共享可变状态表，如果线程 1 刚 <code>bindBuffer(A)</code> 还没来得及 <code>draw</code>，线程 2 插进来 <code>bindBuffer(B)</code>，线程 1 就画错数据了。所以 WebGL/OpenGL 无法原生利用多核 CPU 并行录制渲染指令。</li>
+</ul>
+</li>
+</ol>
+<h3>2.3 Direct3D（D3D）也是这种设计吗？（三代图形 API 状态模型演进）</h3>
+<p>D3D 并不是一开始就先进，而是完整经历了从**“一模一样的大状态机” → “分组不可变半状态机” → “彻底消灭全局可变状态机”**的三代进化：</p>
+</div>
+<div class="am-tl-wrap"><ol class="am-timeline am-timeline--h" style="--n: 3"><li class="am-tl-item"><span class="am-tl-when">D3D9 及更早 (~2002)</span><span class="am-tl-dot"></span><span class="am-tl-title">细粒度全局大状态机</span><span class="am-tl-text">SetRenderState 散装开关上百个，与传统 OpenGL 完全同构</span></li><li class="am-tl-item"><span class="am-tl-when">D3D10 / D3D11 (2006-2009)</span><span class="am-tl-dot"></span><span class="am-tl-title">四大不可变状态块</span><span class="am-tl-text">将散装开关打包锁定为 4 个只读对象，但上下文仍保留绑定槽位</span></li><li class="am-tl-item am-tl-item--hi"><span class="am-tl-when">D3D12 / Vulkan / Metal / WebGPU (2015至今)</span><span class="am-tl-dot"></span><span class="am-tl-title">预烘烤不可变 PSO + 命令列表</span><span class="am-tl-text">彻底废除全局可变状态机，初始化锁死整条管线，原生多核并行录制</span></li></ol></div>
 <div class="am-md"><div class="am-table-wrap"><table>
 <thead>
 <tr>
-<th>管线阶段</th>
-<th>物体一：红色六面贴图立方体（Draw Call 1）</th>
-<th>物体二：绿色无贴图球体（Draw Call 2）</th>
+<th>对比维度</th>
+<th>OpenGL / OpenGL ES / <strong>WebGL 1 &amp; 2</strong>（及 <strong>D3D9</strong>）</th>
+<th><strong>D3D10 / D3D11</strong>（中生代折中改良）</th>
+<th><strong>D3D12 / Vulkan / Metal / WebGPU</strong>（现代显式架构）</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>CPU 准备与纹理策略</td>
-<td>24 独立顶点（位置+法线+UV），6 面贴图拼成 1 张图集一次画完（或分 6 面改绑纹理绘制）</td>
-<td>经纬剖分球面网格（位置+法线，无 UV），改用纯色 Program 省去纹理采样开销</td>
+<td>状态粒度</td>
+<td>极细粒度散装开关（上百个 <code>glEnable</code> / <code>SetRenderState</code> 独立可改）</td>
+<td>按硬件模块聚合成 4 类<strong>创建后只读</strong>的状态对象（<code>InputLayout</code>、<code>RasterizerState</code>、<code>BlendState</code>、<code>DepthStencilState</code>）</td>
+<td>整条渲染管线（含 VS/FS、顶点布局、混合、深度、帧缓冲格式）在初始化时一次性锁死为单一不可变的 <strong>PSO（Pipeline State Object / <code>GPURenderPipeline</code>）</strong></td>
 </tr>
 <tr>
-<td>顶点着色器（VS）</td>
-<td>乘立方体 <code>u_MVP</code> 输出裁剪坐标，并将 <code>a_TexCoord</code> 赋给 <code>varying v_uv</code></td>
-<td>乘球体 <code>u_MVP</code> 输出裁剪坐标，仅传递法线用于球面明暗过渡</td>
+<td>上下文模型</td>
+<td>全局单一可变状态机上下文</td>
+<td><code>ImmediateContext</code> 仍带绑定插槽（半状态机），另配受限 <code>DeferredContext</code></td>
+<td>无全局状态上下文！所有绘制在彼此隔离的 <strong>Command List / <code>GPURenderPassEncoder</code></strong> 中显式录制</td>
 </tr>
 <tr>
-<td>光栅化器（Rasterizer）</td>
-<td>组装 12 个三角形，在片元间硬件插值深度 <code>z</code>、法线与纹理坐标 <code>v_uv</code></td>
-<td>组装数百个球面小三角形，在片元间硬件插值深度 <code>z</code> 与球面法线</td>
+<td>驱动校验与编译时机</td>
+<td>被迫推迟到<strong>每次 <code>draw</code> 调用瞬间</strong>动态校验甚至重编微码</td>
+<td>创建 4 大状态块时完成局部校验，<code>Draw</code> 时只需轻量组合校验</td>
+<td><strong>100% 前置到加载/初始化创建 PSO 时</strong>一次性编译完硬件机器码，渲染循环内驱动几乎零校验开销</td>
 </tr>
 <tr>
-<td>片元着色器（FS）</td>
-<td><code>texture2D(u_Sampler, v_uv) * vec4(1.0, 0.2, 0.2, 1.0)</code>（贴图纹素乘红色基色）</td>
-<td>无纹理采样，直接用绿色 <code>u_Color</code> 乘光照系数输出 <code>gl_FragColor</code></td>
+<td>多核 CPU 并行录制</td>
+<td><span class="am-status am-status--no"><span class="am-status-icon" aria-hidden="true">✗</span><span class="am-status-text">不支持（单线程提交）</span></span></td>
+<td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">弱支持（驱动模拟开销大）</span></span></td>
+<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">原生完美支持（8 个 CPU 核心可同时各自录制命令列表再一次性提交队列）</span></span></td>
 </tr>
 <tr>
-<td>深度测试与写缓冲（ROP）</td>
-<td>率先写入立方体各可见像素的颜色与深度值 <code>z_cube</code></td>
-<td>每个球面片元与同位置 <code>z_cube</code> 比较：球在前则覆盖为绿，球在后则直接丢弃</td>
+<td>学习与上手门槛</td>
+<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">低（几十字代码即可画出第一个点）</span></span></td>
+<td><span class="am-status am-status--warn"><span class="am-status-icon" aria-hidden="true">!</span><span class="am-status-text">中等</span></span></td>
+<td><span class="am-status am-status--no"><span class="am-status-icon" aria-hidden="true">✗</span><span class="am-status-text">高（画一个三角形需要写几百行显式管线与内存屏障配置）</span></span></td>
 </tr>
 </tbody></table></div>
+<hr>
 </div></div>
 </section>
-<section class="am-panel am-span-wide" id="panel-C" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">C</span><h2>问题2（上）：WebGL 大状态机机制及“历史 + 性能”双重成因</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 842 185" width="842" height="185" role="img" aria-label="流程图：JS 调用 bindBuffer / useProgram / enable / clearColor、WebGL Context 全局状态表、JS 调用 drawArrays 或 drawElements、显卡驱动即时全量校验状态组合、提交异步 GPU 绘制指令" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M180.8,136.5 L192.3,136.5 Q203.8,136.5 215.3,131.3 L226.8,126.2" marker-end="url(#am3-arrow)"/></g><g data-step="1"><path class="am-edge" d="M180.1,40 L192,40 Q203.8,40 215.3,45.2 L226.8,50.3" marker-end="url(#am3-arrow)"/></g><g data-step="2"><path class="am-edge" d="M396.3,88.3 L407.8,88.3 Q419.3,88.3 430.8,88.3 L442.3,88.3" marker-end="url(#am3-arrow)"/></g><g data-step="2"><path class="am-edge" d="M613.3,88.3 L624.8,88.3 Q636.3,88.3 647.8,88.3 L659.3,88.3" marker-end="url(#am3-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="JS 调用 bindBuffer / useProgram / enable / clearColor" data-step="0"><rect class="am-node-shape" x="14" y="102" width="166.8" height="69" rx="3"/><text x="97.4" y="119.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS 调用 bindBuffer /</text><text x="97.4" y="136.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">useProgram / enable /</text><text x="97.4" y="153.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">clearColor</text></g><g class="am-node am-node--rect am-node--hi" data-key="WebGL Context 全局状态表" data-step="0"><rect class="am-node-shape" x="226.8" y="48.3" width="169.5" height="80" rx="3"/><text x="311.6" y="65.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">WebGL Context 全局状</text><text x="311.6" y="82.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">态表</text><text x="311.6" y="98.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">拨动插槽与开关 状态持久驻</text><text x="311.6" y="112.3" text-anchor="middle" dominant-baseline="central" class="am-node-sub">留</text></g><g class="am-node am-node--rect" data-key="JS 调用 drawArrays 或 drawElements" data-step="1"><rect class="am-node-shape" x="14.8" y="14" width="165.3" height="52" rx="3"/><text x="97.4" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS 调用 drawArrays 或</text><text x="97.4" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">drawElements</text></g><g class="am-node am-node--rect" data-key="显卡驱动即时全量校验状态组合" data-step="2"><rect class="am-node-shape" x="442.3" y="62.3" width="171" height="52" rx="3"/><text x="527.8" y="79.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">显卡驱动即时全量校验状</text><text x="527.8" y="96.8" text-anchor="middle" dominant-baseline="central" class="am-node-text">态组合</text></g><g class="am-node am-node--rect" data-key="提交异步 GPU 绘制指令" data-step="2"><rect class="am-node-shape" x="659.3" y="70.8" width="168.7" height="35" rx="3"/><text x="743.6" y="88.3" text-anchor="middle" dominant-baseline="central" class="am-node-text">提交异步 GPU 绘制指令</text></g></g></svg></figure>
-<div class="am-md"><ul>
-<li><strong>历史成因</strong>：1992 年 OpenGL 源于网络终端架构（GLX），状态机只传增量变化以节省带宽。它也直接对应早期图形芯片的硬件控制寄存器。</li>
-<li><strong>性能收益（正面）</strong>：同材质的 100 个物体只需调 1 次 <code>useProgram</code> 和 <code>bindTexture</code>，后续循环只改各自的模型矩阵 <code>uniform</code>，减少跨语言调用开销。</li>
-<li><strong>现代性能反噬（负面）</strong>：开关在 <code>draw</code> 前最后一刻仍可能变动，驱动被迫在 <code>draw</code> 瞬间做<strong>延迟全量校验</strong>甚至重编着色器。全局单上下文也阻碍多线程并行录制。</li>
+<section class="am-panel" id="panel-C">
+<header class="am-panel-head"><span class="am-panel-id">C</span><h2>问题 3：WebGL/OpenGL 处于应用层与驱动层之间，哪些设计直接由 GPU 物理硬件决定？</h2></header>
+<div class="am-panel-body"><div class="am-md"><p>站在纯前端 JavaScript 视角看，WebGL 的很多规矩显得非常“反人类”：为什么不能直接传 JS 数组？为什么要传字符串现场编译？为什么只让画点线三角形？为什么贴图偏爱 <code>256×256</code>？只要把 <strong>应用层 ↔ 驱动层 ↔ GPU 硅片硬件</strong> 的三层结构摊开，每一条古怪规矩背后都有坚硬的硅片物理原因：</p>
+</div>
+<figure class="am-diagram am-flow"><svg viewBox="0 0 852 122" width="852" height="122" role="img" aria-label="流程图：JS 应用层、浏览器 ANGLE 与显卡驱动层、GPU 显存与流处理器簇、GPU 专用固定功能硅片" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M186.4,61 L197.9,61 Q209.4,61 220.9,61 L232.4,61" marker-end="url(#am4-arrow)"/></g><g data-step="1"><path class="am-edge" d="M405.8,61 L417.3,61 Q428.8,61 440.3,61 L451.8,61" marker-end="url(#am4-arrow)"/></g><g data-step="2"><path class="am-edge" d="M621.2,61 L632.7,61 Q644.2,61 655.7,61 L667.2,61" marker-end="url(#am4-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="JS 应用层" data-step="0"><rect class="am-node-shape" x="14" y="29.5" width="172.4" height="63" rx="3"/><text x="100.2" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS 应用层</text><text x="100.2" y="62.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">V8 堆内存 · Float32Array ·</text><text x="100.2" y="76.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">GLSL 源码</text></g><g class="am-node am-node--rect" data-key="浏览器 ANGLE 与显卡驱动层" data-step="0"><rect class="am-node-shape" x="232.4" y="14" width="173.3" height="94" rx="3"/><text x="319.1" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">浏览器 ANGLE 与显卡驱</text><text x="319.1" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">动层</text><text x="319.1" y="64" text-anchor="middle" dominant-baseline="central" class="am-node-sub">安全沙箱校验 · 转译</text><text x="319.1" y="78" text-anchor="middle" dominant-baseline="central" class="am-node-sub">HLSL/MSL · 编译 GPU 机</text><text x="319.1" y="92" text-anchor="middle" dominant-baseline="central" class="am-node-sub">器码 · 异步命令环队列</text></g><g class="am-node am-node--rect am-node--hi" data-key="GPU 显存与流处理器簇" data-step="1"><rect class="am-node-shape" x="451.8" y="22.5" width="169.5" height="77" rx="3"/><text x="536.5" y="40" text-anchor="middle" dominant-baseline="central" class="am-node-text">GPU 显存与流处理器簇</text><text x="536.5" y="55.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">独立高带宽 VRAM · DMA</text><text x="536.5" y="69.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">引擎 · 数千核 SIMT 锁步阵</text><text x="536.5" y="83.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">列 · 常量与输入寄存器</text></g><g class="am-node am-node--rect am-node--hi" data-key="GPU 专用固定功能硅片" data-step="2"><rect class="am-node-shape" x="667.2" y="15.5" width="170.4" height="91" rx="3"/><text x="752.4" y="33" text-anchor="middle" dominant-baseline="central" class="am-node-text">GPU 专用固定功能硅片</text><text x="752.4" y="48.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">三角形边函数光栅电路 ·</text><text x="752.4" y="62.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">TMU 莫顿码纹理采样单元 ·</text><text x="752.4" y="76.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">ROP 原子深度与混合单元 ·</text><text x="752.4" y="90.5" text-anchor="middle" dominant-baseline="central" class="am-node-sub">片上 Tile 缓存</text></g></g></svg></figure>
+<div class="am-md"><h3>逐条拆解：7 大 WebGL API 设计与 GPU 物理硬件的硬核对应关系</h3>
+<ol>
+<li><p><strong>物理隔离的双内存总线（CPU 主存 ↔ PCIe/系统总线 ↔ GPU 显存 VRAM）→ 决定为什么必须用 <code>Float32Array</code> + <code>VBO</code>（<code>createBuffer / bufferData</code>）</strong></p>
+<ul>
+<li><strong>硬件真相</strong>：JS 里的普通数组 <code>[0.0, 0.5, 1.0]</code> 在 V8 引擎中是 64 位双精度浮点数甚至指针盒装对象，内存可能还不连续；而 GPU 的硬件顶点拾取单元（Vertex Fetcher）要求从高带宽显存（VRAM）中按严格对齐的 <strong>32 位 IEEE-754 单精度浮点字节流</strong> 高速批量读取。</li>
+<li><strong>API 体现</strong>：必须先在 CPU 侧用 <code>new Float32Array(...)</code> 排成紧凑连续的 4 字节浮点内存块，再调 <code>gl.bufferData(..., gl.STATIC_DRAW)</code> 触发底层 DMA（直接内存访问）一次性跨总线搬进 GPU 显存常驻。后面的 <code>STATIC_DRAW / DYNAMIC_DRAW</code> 参数，本质就是给显卡驱动的<strong>显存池分配提示</strong>（放纯 GPU 高速显存，还是放 CPU 可频繁映射写入的共享显存页）。</li>
 </ul>
-</div></div>
-</section>
-<section class="am-panel am-span-wide" id="panel-D" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">D</span><h2>问题2（下）：Direct3D 是这种设计吗？三代图形 API 状态模型演进</h2></header>
-<div class="am-panel-body"><div class="am-tl-wrap"><ol class="am-timeline am-timeline--h" style="--n: 3"><li class="am-tl-item"><span class="am-tl-when">1992-2004 D3D9 与传统 OpenGL</span><span class="am-tl-dot"></span><span class="am-tl-title">细粒度全局大状态机</span><span class="am-tl-text">SetRenderState 散装开关上百个，驱动校验负担重</span></li><li class="am-tl-item"><span class="am-tl-when">2006-2011 D3D10/11（WebGL 同代改良）</span><span class="am-tl-dot"></span><span class="am-tl-title">分组不可变状态块</span><span class="am-tl-text">拆成 Blend/Rasterizer/DepthStencil 四大只读块，仍保留上下文绑定槽</span></li><li class="am-tl-item am-tl-item--hi"><span class="am-tl-when">2015至今 D3D12 / Vulkan / Metal / WebGPU</span><span class="am-tl-dot"></span><span class="am-tl-title">预烘烤不可变 PSO + 命令列表</span><span class="am-tl-text">彻底废除全局可变状态机，初始化锁死整条管线，原生多核并行录制</span></li></ol></div></div>
-</section>
-<section class="am-panel am-span-wide" id="panel-E" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">E</span><h2>问题3（上）：应用层 ↔ 显卡驱动层 ↔ 物理 GPU 硬件全栈映射</h2></header>
-<div class="am-panel-body"><figure class="am-diagram am-flow"><svg viewBox="0 0 851 91" width="851" height="91" role="img" aria-label="流程图：JS 应用层、浏览器与显卡驱动层、GPU 显存与可编程核、GPU 专用固定硬件电路" xmlns="http://www.w3.org/2000/svg"><defs><marker id="am4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="am-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><g></g><g><g data-step="0"><path class="am-edge" d="M184.1,45.5 L195.6,45.5 Q207.1,45.5 218.6,45.5 L230.1,45.5" marker-end="url(#am4-arrow)"/></g><g data-step="1"><path class="am-edge" d="M402.4,45.5 L413.9,45.5 Q425.4,45.5 436.9,45.5 L448.4,45.5" marker-end="url(#am4-arrow)"/></g><g data-step="2"><path class="am-edge" d="M616.7,45.5 L628.2,45.5 Q639.7,45.5 651.2,45.5 L662.7,45.5" marker-end="url(#am4-arrow)"/></g></g><g><g class="am-node am-node--rect" data-key="JS 应用层" data-step="0"><rect class="am-node-shape" x="14" y="14" width="170.1" height="63" rx="3"/><text x="99.1" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">JS 应用层</text><text x="99.1" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">Float32Array · GLSL 字符</text><text x="99.1" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">串 · 状态绑定</text></g><g class="am-node am-node--rect" data-key="浏览器与显卡驱动层" data-step="0"><rect class="am-node-shape" x="230.1" y="14" width="172.2" height="63" rx="3"/><text x="316.2" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">浏览器与显卡驱动层</text><text x="316.2" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">ANGLE 转译 · GPU ISA 编</text><text x="316.2" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">译 · 异步命令队列</text></g><g class="am-node am-node--rect am-node--hi" data-key="GPU 显存与可编程核" data-step="1"><rect class="am-node-shape" x="448.4" y="14" width="168.3" height="63" rx="3"/><text x="532.5" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">GPU 显存与可编程核</text><text x="532.5" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">VRAM 缓冲区 · SIMT 流处</text><text x="532.5" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">理器阵列</text></g><g class="am-node am-node--rect am-node--hi" data-key="GPU 专用固定硬件电路" data-step="2"><rect class="am-node-shape" x="662.7" y="14" width="173.8" height="63" rx="3"/><text x="749.6" y="31.5" text-anchor="middle" dominant-baseline="central" class="am-node-text">GPU 专用固定硬件电路</text><text x="749.6" y="47" text-anchor="middle" dominant-baseline="central" class="am-node-sub">三角形光栅化器 · TMU 纹理</text><text x="749.6" y="61" text-anchor="middle" dominant-baseline="central" class="am-node-sub">单元 · ROP 深度与混合单元</text></g></g></svg></figure></div>
-</section>
-<section class="am-panel am-span-wide" id="panel-F" style="grid-column: span 3" data-span="3">
-<header class="am-panel-head"><span class="am-panel-id">F</span><h2>问题3（下）：WebGL 中 7 项 API 设计对应的物理 GPU 硬件根因</h2></header>
-<div class="am-panel-body"><div class="am-md"><div class="am-table-controls" hidden><label class="am-table-filter"><span>筛选表格</span><input type="search" data-am-table-filter aria-label="筛选表格"></label></div><div class="am-table-wrap"><table data-am-table="sort filter">
-<thead>
-<tr>
-<th>WebGL / OpenGL 设计现象</th>
-<th>底层驱动与 GPU 物理硬件根因</th>
-<th>对应后续章节</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>必须用 <code>Float32Array</code> + <code>VBO</code> 上传顶点</td>
-<td>CPU 主存与 GPU 显存（VRAM）物理隔离；GPU 顶点拾取器按紧凑 32 位浮点块经总线 DMA 批量读取，不认识 JS 双精度盒装数组</td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">Ch3 书P.72</span></span></td>
-</tr>
-<tr>
-<td>着色器传源码字符串，运行时 <code>compile/link</code></td>
-<td>NVIDIA、AMD、Apple、Mali 等显卡机器指令集（ISA）互不兼容，必须由本机显卡驱动现场编译为当前硬件机器码</td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">Ch2 &amp; Ch9.2</span></span></td>
-</tr>
-<tr>
-<td>严分 <code>attribute</code>（保底 8 个）与 <code>uniform</code></td>
-<td>GPU 数千小核以 32/64 线程束（SIMT Warp）锁步执行：<code>uniform</code> 放全核共享只读常量缓存，<code>attribute</code> 受限于每线程物理输入寄存器数量</td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">Ch2 书P.45</span></span></td>
-</tr>
-<tr>
-<td>图元只有点/线/三角形，且 <code>varying</code> 自动插值</td>
-<td>任意三点必共面且永为凸多边形；硅片内置专用<strong>边函数光栅化与重心插值硬件电路</strong>，凹多边形或曲线无法直接走该高速电路</td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">Ch3 &amp; Ch5</span></span></td>
-</tr>
-<tr>
-<td>绑定 <code>TEXTURE0..7</code> 槽位，偏爱 2 的幂贴图尺寸</td>
-<td>芯片配有固定数量的专用纹理映射单元（TMU）与分块缓存；2 的幂宽高让硬件用位移代替乘除秒算 Mipmap 与环绕寻址</td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">Ch5 书P.160</span></span></td>
-</tr>
-<tr>
-<td>深度测试与透明混合是固定开关而非 Shader 自写</td>
-<td>成千片元并发写同一屏幕像素会引发数据竞争；管线末端由专用 <strong>ROP 原子硬件单元</strong>统一负责 Z-Test 比较与混合写入</td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">Ch7 &amp; Ch10</span></span></td>
-</tr>
-<tr>
-<td>强调每帧 <code>gl.clear</code>，报错需异步查 <code>getError</code></td>
-<td>CPU 只是往驱动异步命令队列塞指令即返回，同步等结果会令流水线停顿；移动端 TBDR 架构靠 <code>gl.clear</code> 免除从慢显存回读旧画面</td>
-<td><span class="am-status am-status--ok"><span class="am-status-icon" aria-hidden="true">✓</span><span class="am-status-text">Ch2 &amp; App.A</span></span></td>
-</tr>
-</tbody></table></div>
+</li>
+<li><p><strong>各显卡厂商指令集（GPU ISA）互不兼容 → 决定为什么着色器只能传源码字符串并在运行时 <code>compileShader + linkProgram</code></strong></p>
+<ul>
+<li><strong>硬件真相</strong>：CPU 界只有 x86_64 和 ARM64 两大主流指令集，而 GPU 界的硬件机器码百花齐放——NVIDIA（SASS）、AMD（RDNA ISA）、Intel、Apple 自研 GPU（AGX）、高通 Adreno、ARM Mali 每一代架构的底层寄存器分配与机器指令完全不同，且厂商把最终 ISA 视为商业机密不对外固定。</li>
+<li><strong>API 体现</strong>：WebGL 网页需要在全球几十种显卡上跑，根本不可能下发同一种二进制机器码。所以 WebGL 接收标准 GLSL ES 文本，先由浏览器内置的 <strong>ANGLE 层</strong> 做防越界安全校验并转译为宿主机底层语言（Windows 转 Direct3D HLSL、macOS/iOS 转 Metal MSL、Android 转原生 GLSL ES），最终调用<strong>本机显卡驱动内置编译器</strong>现场编译成当前那块物理显卡的原生机器码。</li>
+</ul>
+</li>
+<li><p><strong>SIMT（单指令多线程）锁步流处理器与物理寄存器容量 → 决定为什么严分 <code>attribute</code>（保底仅 8 个槽）与 <code>uniform</code>，且忌讳复杂 <code>if-else</code></strong></p>
+<ul>
+<li><strong>硬件真相</strong>：CPU 核心少但控制逻辑极大（擅长复杂分支预测）；GPU 把硅片面积全拿来堆几千个精简算术核，每 <strong>32 个线程（NVIDIA Warp）或 64 个线程（AMD Wavefront）共享同一个指令计数器（PC）</strong>，在同一时钟周期必须整齐划一执行同一条指令！</li>
+<li><strong>API 体现</strong>：<ul>
+<li><strong><code>uniform</code></strong> 直接放进全核共享的<strong>高速只读常量缓存（Constant Cache）</strong>，1 次读取广播给整个线程束所有线程，硬件成本极低；</li>
+<li><strong><code>attribute</code></strong> 则要占每个线程私有的<strong>硬件顶点输入寄存器</strong>——寄存器是芯片上最昂贵的资源，过多会直接降低 GPU 并发驻留线程束数量（Occupancy），因此 OpenGL ES 2.0 / WebGL 1.0 规定移动端硬件只需保底支持 <strong>8 个 <code>attribute</code> 槽位</strong>（原书 P.45 明确记载 <code>MAX_VERTEX_ATTRIBS &gt;= 8</code>）；</li>
+<li><strong>分支发散代价</strong>：如果在 Shader 里写依赖顶点/像素数据的动态 <code>if (cond) { A } else { B }</code>，一旦同一个 32 线程束里哪怕只有 1 个像素走 <code>A</code>、其余 31 个像素走 <code>B</code>，硬件也必须让全组先把 <code>A</code> 跑完（屏蔽那 31 个结果），再把 <code>B</code> 跑完！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>专用三角形光栅化与 <code>2×2 Quad</code> 插值电路 → 决定为什么图元只有点/线/三角形（没有四边形和圆），且 <code>varying</code> 自动插值</strong></p>
+<ul>
+<li><strong>硬件真相</strong>：空间任意 4 个点很可能不共面（扭曲成马鞍面），凹多边形求交更是算力黑洞；唯独<strong>任意 3 个点永远共面、永远是凸图形</strong>！芯片工程师直接在硅片上烧录了超高速的<strong>线性边函数（Edge Function）半平面测试电路</strong>与<strong>透视校正重心插值器</strong>。</li>
+<li><strong>API 体现</strong>：WebGL 原生只收点、线、三角形（一切复杂曲面如球体、人物模型最终全得拆成三角形网格）；而且硬件光栅化器总是以 <strong><code>2×2</code> 四个相邻像素为一组（Pixel Quad）</strong> 并行送入片元着色器——这样硬件只需把相邻像素的 <code>varying</code> 纹理坐标两两相减，就能零成本算出贴图缩放率（偏导数 <math dir="ltr" data-am-tex="$dFdx, dFdy$"><mrow><mi>d</mi><mi>F</mi><mi>d</mi><mi>x</mi><mo separator="true">,</mo></mrow><mrow><mi>d</mi><mi>F</mi><mi>d</mi><mi>y</mi></mrow></math>），自动挑出最清晰又不闪烁的 Mipmap 层级！</li>
+</ul>
+</li>
+<li><p><strong>专用纹理映射单元（TMU）与二维莫顿码（Z-Order）纹理缓存 → 决定为什么有 <code>TEXTURE0..7</code> 槽位及 WebGL 1.0 的“2 的幂（POT）贴图”规则</strong></p>
+<ul>
+<li><strong>硬件真相</strong>：着色器采样一张双线性/三线性过滤贴图，每次都要读取周围 4~8 个相邻纹素做加权混合。如果贴图按普通一维数组逐行存显存，纵向相邻像素在物理内存上隔了一整行，会导致极高的缓存未命中（Cache Miss）；因此 GPU 拥有独立的 <strong>TMU 硬件单元</strong>，并在显存内部将贴图重排为二维分块（Swizzled / Morton Z-order Curve）存储。</li>
+<li><strong>API 体现</strong>：单次片元着色器能同时绑几张图，取决于硬件 TMU 采样端口与描述符槽位上限（WebGL 1.0 保底 8 个，<code>gl.TEXTURE0</code> ~ <code>gl.TEXTURE7</code>）；而早期移动 GPU 的地址硬件为了省门电路，使用<strong>二进制移位与按位与</strong>替代昂贵的整数乘除法/取模运算，因此 WebGL 1.0 规定只有宽高均为 <math dir="ltr" data-am-tex="$2^n$"><msup><mn>2</mn><mi>n</mi></msup></math>（如 <code>256×256</code>、<code>512×512</code>）的贴图才支持硬件自动生成 Mipmap 与 <code>gl.REPEAT</code> 平铺！</li>
+</ul>
+</li>
+<li><p><strong>末端原子光栅操作单元（ROP）与移动端 TBDR 片上块内存 → 决定为什么深度测试/透明混合是固定开关，以及为什么每帧调 <code>gl.clear</code> 反而更快</strong></p>
+<ul>
+<li><strong>硬件真相</strong>：数千个片元着色器线程并行跑完后，可能有十几个三角形的片元在同一纳秒争抢写入屏幕同一个像素 <code>(x, y)</code>！如果允许在 Fragment Shader 里直接 <code>canvas[x][y] = ...</code> 自由读写，就会发生严重的并发数据竞争（Race Condition）导致画面乱序闪烁。因此芯片末端专门设有硬件保序的 <strong>ROP（Render Output Unit）原子流水线</strong>。</li>
+<li><strong>移动端 TBDR 关键揭秘</strong>：手机端 GPU（Apple GPU、ARM Mali、高通 Adreno）全部采用 <strong>分块延迟渲染（Tile-Based Deferred Rendering）</strong>——把屏幕切成 <code>16×16</code> 或 <code>32×32</code> 小块，在极快的**片上 SRAM（Tile Memory）**里画完一整块再一次性写回慢速系统内存以省电。如果你每帧开头调用了 <code>gl.clear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT)</code>，驱动就知道上一帧旧像素没用了，<strong>直接省掉把旧画面从慢速主存拉回片上缓存的带宽开销</strong>；反之如果不调 <code>gl.clear</code>，手机 GPU 被迫先做一次昂贵的显存回读（Tile Load）！</li>
+</ul>
+</li>
+<li><p><strong>CPU → GPU 异步命令环形队列（Command Ring Buffer）→ 决定为什么报错不抛同步异常而用 <code>gl.getError()</code>，以及为什么 <code>gl.readPixels</code> 是性能杀手</strong></p>
+<ul>
+<li><strong>硬件真相</strong>：CPU 和 GPU 是两颗独立异步狂奔的处理器，通常 CPU 已经在录制第 <math dir="ltr" data-am-tex="$N+1$"><mrow><mi>N</mi><mo>+</mo></mrow><mrow><mn>1</mn></mrow></math> 帧的指令了，GPU 还在画第 <math dir="ltr" data-am-tex="$N$"><mi>N</mi></math> 帧。JS 调用 <code>gl.drawArrays</code> 耗时不到几微秒，因为它根本没等 GPU 画完，只是往驱动的<strong>命令环形缓冲区</strong>追加了一条指令就立刻返回了。</li>
+<li><strong>API 体现</strong>：如果每调一个 WebGL 函数都要同步阻塞等待 GPU 跑完汇报有没有出错，CPU 和 GPU 就会陷入“你等我、我等你”的死锁式空转（Pipeline Bubble）。所以 WebGL 采用异步错误标记位（调试期才用 <code>webgl-debug.js</code> 逐句调 <code>gl.getError()</code> 排查）；同理，一旦调用 <code>gl.readPixels</code> 想把像素读回 JS（例如第 10 章颜色拾取选中物体），就会强迫 CPU 原地阻塞，等 GPU 把队列里积压的所有绘制命令全部跑完再倒传回主存，因此工程上严禁在高频循环里滥用 <code>readPixels</code>。</li>
+</ul>
+</li>
+</ol>
 </div></div>
 </section>
 </div>
@@ -1207,76 +1670,170 @@ html[data-theme="paper"] .am-md table { font-family: var(--font-sans); }
 </div>
 </div>
 <textarea id="am-source" hidden readonly aria-hidden="true">---
-template: sheet
+template: doc
 theme: blueprint
+style: off
 lang: zh
-title: 第 2 章深度拓展：双物体管线、大状态机与 GPU 硬件映射
-subtitle: 红贴图立方体 + 绿纯色球体全流程 · OpenGL/D3D 状态模型演进 · 驱动与硅片硬件根因
+title: 第 2 章深度答疑全录：双物体渲染管线 · 大状态机与 D3D 演进 · 驱动与 GPU 硬件映射
+subtitle: 收录对话全部完整推演、步骤细节、历史/性能权衡与硅片物理根因
 file: ch02-q1-q3-pipeline-state-hardware
-cols: 3
 ---
-一帧多物体靠分批切换状态机并调用 Draw Call 绘制，再由深度缓冲逐像素裁决遮挡；API 限制均源于 GPU 物理硬件。
+本页完整沉淀第 2 章延伸的三大核心工程问题：从**具体双物体场景（六面贴图红立方体 + 无贴图绿球体）的一帧完整渲染管线**，下探到 **WebGL 全局大状态机的设计根源与 Direct3D 三代演进对比**，最终穿透驱动层直达 **决定 WebGL API 形态的 7 大物理 GPU 硬件机制**。
 
-## A 问题1（上）：红贴图立方体 + 绿纯色球体的一帧调度总流 {span=3}
+- **关联导航**：[← 返回全书脉络门户](../00-book-overview.html) · [← 返回第 2 章深度精读](ch02-first-step-webgl.html) · [查看对话时间线](../../timeline/timeline.html) · [问题 4：详注版 `colored_points.js` 流程与代码全解 →](ch02-q4-colored-points-diagram.html)
+
+## A 问题 1：场景中有「1 个六面贴图红色立方体 + 1 个无贴图绿色球体」，渲染管线整体怎么工作？
+
+### 1.1 一帧全局调度：为什么一帧画面需要 2 次 Draw Call？
+很多初学者的第一直觉是“把整个场景一次性塞进 GPU 画出来”。但在实际渲染中，**红色贴图立方体**（带纹理 UV、需采样贴图）与**绿色纯色球体**（无 UV、纯色光照、独立网格与空间位置）的数据布局和片元计算逻辑不同，因此 CPU 在一帧内会**先清双缓冲，再分 2 次 Draw Call 依次切换状态机提交绘制，最后靠深度缓冲区（Z-Buffer）逐像素裁决谁挡住谁**：
+
 ```flow LR
-[帧初始化 | 开启 DEPTH_TEST + 清空颜色与深度缓冲] -&gt; [Draw Call 1 红贴图立方体 | 激活带贴图 Program + 绑立方体 VBO/IBO + 绑六面贴图]
+[帧初始化 | 开启 DEPTH_TEST + 同时清空 Color 与 Depth 缓冲] -&gt; [Draw Call 1 红贴图立方体 | 激活纹理 Program + 绑立方体 VBO/IBO + 绑贴图]
 [Draw Call 1 红贴图立方体] -&gt; [Draw Call 2 绿纯色球体 | 切换纯色 Program + 改绑球体网格 VBO/IBO + 传绿色 uniform]
-[Draw Call 2 绿纯色球体] -&gt; *[深度缓冲逐像素前后裁决 | 近处片元覆盖 远处片元丢弃] -&gt; [(事件返回 浏览器合成上屏)]
+[Draw Call 2 绿纯色球体] -&gt; *[Z-Buffer 逐像素前后裁决 | 比较每个像素深度 z 留近弃远] -&gt; [(JS 回调结束 浏览器合成上屏)]
 ```
 
-## B 问题1（下）：单次 Draw Call 内部 GPU 七步硬件流水线 {span=3}
+### 1.2 单次 Draw Call 内部的 GPU 七步完整流水线（一个不少）
+无论是画立方体还是画球体，每次调用 `gl.drawElements(...)` 触发管线后，数据都会在 GPU 上依次流过以下 **7 个标准阶段**（实心框为开发者写 GLSL 控制的可编程阶段，其余为 GPU 固定功能硅片自动执行的阶段）：
+
 ```flow LR
-[1. 顶点拾取 | 从 VBO 读属性] -&gt; *[2. 顶点着色器 | 乘 MVP 算 gl_Position] -&gt; [3. 图元装配与裁剪 | 组装三角形 切视锥外]
-[3. 图元装配与裁剪] -&gt; [4. 透视除法与视口映射 | 除以 w 转屏幕像素并剔背面] -&gt; *[5. 光栅化器 | 扫描像素格 插值 UV 与法线]
-*[5. 光栅化器] -&gt; *[6. 片元着色器 | 采贴图或算纯色光照] -&gt; [7. 逐片元 ROP | Z-Test 通过后写颜色缓冲]
+[1. 顶点拾取 | 按 IBO 索引从 VBO 读属性] -&gt; *[2. 顶点着色器 | 乘 MVP 矩阵算裁剪坐标] -&gt; [3. 图元装配与视锥裁剪 | 三点成面 切掉出界部分]
+[3. 图元装配与视锥裁剪] -&gt; [4. 透视除法与背面剔除 | 除以 w 转 NDC 并映射屏幕像素] -&gt; *[5. 光栅化器 | 扫描覆盖像素 重心插值 varying]
+*[5. 光栅化器] -&gt; *[6. 片元着色器 | 立方体采贴图乘红 vs 球体算纯绿光照] -&gt; [7. 逐片元光栅操作 ROP | Z-Test 深度比较后写颜色缓冲]
 ```
 
-| 管线阶段 | 物体一：红色六面贴图立方体（Draw Call 1） | 物体二：绿色无贴图球体（Draw Call 2） |
-|---|---|---|
-| CPU 准备与纹理策略 | 24 独立顶点（位置+法线+UV），6 面贴图拼成 1 张图集一次画完（或分 6 面改绑纹理绘制） | 经纬剖分球面网格（位置+法线，无 UV），改用纯色 Program 省去纹理采样开销 |
-| 顶点着色器（VS） | 乘立方体 `u_MVP` 输出裁剪坐标，并将 `a_TexCoord` 赋给 `varying v_uv` | 乘球体 `u_MVP` 输出裁剪坐标，仅传递法线用于球面明暗过渡 |
-| 光栅化器（Rasterizer） | 组装 12 个三角形，在片元间硬件插值深度 `z`、法线与纹理坐标 `v_uv` | 组装数百个球面小三角形，在片元间硬件插值深度 `z` 与球面法线 |
-| 片元着色器（FS） | `texture2D(u_Sampler, v_uv) * vec4(1.0, 0.2, 0.2, 1.0)`（贴图纹素乘红色基色） | 无纹理采样，直接用绿色 `u_Color` 乘光照系数输出 `gl_FragColor` |
-| 深度测试与写缓冲（ROP） | 率先写入立方体各可见像素的颜色与深度值 `z_cube` | 每个球面片元与同位置 `z_cube` 比较：球在前则覆盖为绿，球在后则直接丢弃 |
+### 1.3 结合「红贴图立方体」与「绿无贴图球体」的逐阶段细节拆解
 
-## C 问题2（上）：WebGL 大状态机机制及“历史 + 性能”双重成因 {span=3}
+1. **阶段 0：帧级初始化（CPU 侧）**
+   - 调用 `gl.enable(gl.DEPTH_TEST)` 开启硬件深度测试；调用 `gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)` 将整张画布涂成背景色，并将深度缓冲区每个像素的深度值重置为最远端 `1.0`。
+   - 根据当前相机位置算出本帧两个物体共用的**视图矩阵 $V$（View）**与**透视投影矩阵 $P$（Projection）**。
+
+2. **阶段 1：CPU 几何与贴图绑定 &amp; GPU 顶点拾取（Vertex Specification &amp; Fetch）**
+   - **红贴图立方体的两个工程关键点**：
+     - **为什么 8 个角点要存 24 个顶点？** 立方体虽然只有 8 个空间角点，但每个角点同时属于 3 个互相垂直的面（法线方向完全不同，且在 3 个面上的贴图四角 UV `(0,0)~(1,1)` 也不同）。因此 VBO 中存 `6 面 × 4 点 = 24 个独立顶点`，IBO 存 `6 面 × 2 三角形 × 3 索引 = 36 个索引`。
+     - **每个面 1 张贴图怎么绑最高效？** 工程首选把 6 张面图拼成 1 张 **纹理图集（Texture Atlas，如 2×3 宫格大图）**，每个面分配对应子区域的 UV，这样只需 `bindTexture` 1 次、**1 次 `drawElements(36)`** 即可画完整个立方体；若不拼图集，则需循环 6 个面，每面改绑纹理后调用 `drawElements(6, offset)`（产生 6 次小 Draw Call）。
+   - **绿纯色球体**：按经纬度剖分出顶点网格（只含位置 `a_Position` 与向外单位法线 `a_Normal`，无需 `a_TexCoord`），切换为不带采样器的纯色 `Program`，改绑球体 VBO/IBO，上传绿色常量 `u_BaseColor = vec4(0.1, 0.85, 0.3, 1.0)`。
+
+3. **阶段 2：顶点着色器（Vertex Shader —— 可编程，逐顶点并行）**
+   - 对每个顶点计算模型-视图-投影复合变换：
+     $$ gl\_Position = u\_ProjMatrix \times u\_ViewMatrix \times u\_ModelMatrix \times a\_Position $$
+   - 同步用逆转置矩阵变换法线 `v_Normal`；若是红立方体，还将 `a_TexCoord` 赋给 `varying vec2 v_TexCoord` 传往下一站。
+
+4. **阶段 3：图元装配与视锥裁剪（Primitive Assembly &amp; Clipping —— 固定硬件）**
+   - 硬件按每 3 个顶点组装成空间三角形（立方体 12 个三角形，球体数百个小三角形）。
+   - 检查顶点是否落在齐次裁剪体积 $-w \le x, y, z \le +w$ 内：完全在视野外的三角形直接整块丢弃；跨视野边界的三角形由硬件自动沿边界切开，补生新边界顶点。
+
+5. **阶段 4：透视除法、背面剔除与视口变换（Perspective Divide, Culling &amp; Viewport —— 固定硬件）**
+   - **透视除法**：将齐次坐标除以 $w$ 得到归一化设备坐标 NDC $(x/w, y/w, z/w) \in [-1, 1]^3$，近大远小的透视效果正是在这一步除以距离相关的 $w$ 产生的！
+   - **背面剔除（Back-face Culling）**：开启 `gl.enable(gl.CULL_FACE)` 后，立方体和球体背对相机的那一半三角形（屏幕投影顶点呈顺时针绕序）直接被扔掉，瞬间省掉一半光栅化与片元开销！
+   - **视口变换**：按 `gl.viewport(0, 0, width, height)` 把 $[-1, 1]$ 映射到画布真实像素坐标 $(px, py)$，深度映射到 $[0.0, 1.0]$。
+
+6. **阶段 5：光栅化与透视校正插值（Rasterization —— 固定硬件）**
+   - 光栅化电路扫描每个正面三角形盖住了屏幕上哪些像素中心点，生成候选**片元（Fragments）**。
+   - 利用三角形三顶点的重心坐标（结合深度透视校正），为每个片元精确插值出它自己的深度 `z`、法向量 `v_Normal`（使球面法线平滑过渡）以及立方体表面的纹理坐标 `v_TexCoord`。
+
+7. **阶段 6：片元着色器（Fragment Shader —— 可编程，逐片元并行）**
+   - **红贴图立方体的片元**：拿插值后的 `v_TexCoord` 去贴图采样 `vec4 texColor = texture2D(u_Sampler, v_TexCoord)`，再乘上红色基底与漫反射光照系数 $k_{light}$：`gl_FragColor = vec4(texColor.rgb * vec3(1.0, 0.2, 0.2) * k_light, texColor.a)`。
+   - **绿无贴图球体的片元**：完全不访问纹理单元，直接用 `u_BaseColor`（绿色）乘上插值法线算出的漫反射系数输出 `gl_FragColor`，让球体呈现逼真的明暗立体过渡。
+
+8. **阶段 7：逐片元光栅操作（ROP / Per-Fragment Operations —— 固定原子硬件）与上屏**
+   - **Z-Buffer 深度测试裁决遮挡**：假设屏幕像素 `(240, 180)` 处先画了红立方体（深度 `z = 0.45`），此时颜色缓冲记为贴图红、深度缓冲记为 `0.45`。随后 Draw Call #2 画绿球体也经过像素 `(240, 180)`：
+     - 若球体该片元在立方体**前方**（如 `z = 0.30 &lt; 0.45`）：测试通过！颜色缓冲改写为球体绿色，深度缓冲更新为 `0.30`；
+     - 若球体该片元躲在立方体**后方**（如 `z = 0.72 &gt; 0.45`）：测试失败，该绿色片元直接丢弃，立方体纹丝不动！
+   - 两个物体全部画完、JS 渲染函数返回后，浏览器合成器自动将后台颜色缓冲呈现在网页上。
+
+---
+
+## B 问题 2：WebGL 底层「大状态机」展开讲——为什么这么设计（历史 vs 性能）？D3D 也是这样吗？
+
+### 2.1 到底什么是“大状态机”？为什么 `drawArrays` 只有 3 个参数？
+如果是按现代软件工程直觉设计绘图函数，签名大概会长这样：`draw(mesh, shader, texture, blendMode, depthTest, viewport)`——每次画什么全靠参数显式传入（无状态函数式风格）。
+但 WebGL 的 `gl.drawArrays(mode, first, count)` 里既没有缓冲参数，也没有着色器和贴图参数！因为 **`gl` 上下文内部维护着一张巨大的全局可变状态表（Context State Vector）**：
+
 ```flow LR
-[JS 调用 bindBuffer / useProgram / enable / clearColor] -&gt; *[WebGL Context 全局状态表 | 拨动插槽与开关 状态持久驻留]
+[JS 调用 bindBuffer / useProgram / activeTexture / enable / clearColor] -&gt; *[WebGL Context 全局状态表 | 仅拨动插槽与开关 状态持久驻留不触发绘制]
 [JS 调用 drawArrays 或 drawElements] -&gt; *[WebGL Context 全局状态表]
-*[WebGL Context 全局状态表] -&gt; [显卡驱动即时全量校验状态组合] -&gt; [提交异步 GPU 绘制指令]
+*[WebGL Context 全局状态表] -&gt; [显卡驱动读取此刻全部插槽快照并做合法性校验] -&gt; [生成硬件指令包推入 GPU 队列]
 ```
 
-- **历史成因**：1992 年 OpenGL 源于网络终端架构（GLX），状态机只传增量变化以节省带宽。它也直接对应早期图形芯片的硬件控制寄存器。
-- **性能收益（正面）**：同材质的 100 个物体只需调 1 次 `useProgram` 和 `bindTexture`，后续循环只改各自的模型矩阵 `uniform`，减少跨语言调用开销。
-- **现代性能反噬（负面）**：开关在 `draw` 前最后一刻仍可能变动，驱动被迫在 `draw` 瞬间做**延迟全量校验**甚至重编着色器。全局单上下文也阻碍多线程并行录制。
+- 你调 `gl.useProgram(p1)`，只是把全局插槽 `CURRENT_PROGRAM` 指向 `p1`；
+- 你调 `gl.bindBuffer(gl.ARRAY_BUFFER, bufA)`，只是把全局目标槽 `ARRAY_BUFFER_BINDING` 挂上 `bufA`；
+- 你调 `gl.clearColor(0,0,0,1)`，只是改写了全局状态 `COLOR_CLEAR_VALUE`（正如原书 P.22 强调的：一旦设置永久保留，除非再次调用覆盖）；
+- **潜在风险（状态泄露 / State Leak）**：如果在画完物体 A 后忘了关闭某个开关或忘了改绑某个槽位，画物体 B 时就会静默沿用物体 A 留下的脏状态，导致极难排查的渲染异常。
 
-## D 问题2（下）：Direct3D 是这种设计吗？三代图形 API 状态模型演进 {span=3}
+### 2.2 为什么这么设计？历史原因还是性能考虑？
+答案是：**起源于 1990 年代初的「客户端/服务端网络硬件历史架构」，在固定管线与单核时代确实带来了显著的「带宽与调用性能收益」，但演进到现代多核可编程 GPU 时代后，反而变成了显卡驱动最头疼的「性能包袱」！**
+
+1. **历史与硬件根源（1992 年 SGI IRIS GL → OpenGL 1.0）**：
+   - **X11 / GLX 网络客户端—服务端传输协议**：当年 SGI 图形工作站普遍采用计算主机（Client）跨网络或专用总线向图形终端（Server）发送绘图指令流。如果每次画一个图元都把几十项渲染配置全量重传一遍，网络和总线带宽瞬间耗尽；设计成状态机后，**只需在状态改变时发送增量指令（Delta Encoding）**，指令流体积缩小一个数量级。
+   - **早期图形芯片本身就是物理锁存寄存器组**：90 年代的图形硬件没有统一流处理器，而是实打实的物理控制寄存器（深度比较模式寄存器、混合因子寄存器、纹理地址寄存器）。OpenGL 的 `glEnable` / `glBind` 几乎 1:1 映射为向硬件控制寄存器写入锁存值。
+2. **性能考量的正面价值（为何沿用二十余年）**：
+   - **同状态合批零冗余开销**：场景里有 200 棵树共用同一套着色器、同一张贴图和深度测试配置时，只需在循环外调 1 次 `useProgram` 和 `bindTexture`，循环内 200 次 `draw` 只需每次改一个 `u_ModelMatrix`，极大减少了跨语言（尤其 WebGL 中 JS → C++ 浏览器进程 → GPU 进程 IPC）的参数封送与重复绑定成本。
+3. **现代 GPU 架构下的性能反噬（为什么现代引擎都在逃离它）**：
+   - **驱动层的“延迟全量校验噩梦”（Deferred Validation / Draw-time Hitching）**：现代 GPU 早已没有独立的散装硬件开关，而是需要驱动把「顶点格式 + 着色器代码 + 混合模式 + 帧缓冲格式」打包编译成一整段高度耦合的硬件微码。但在 OpenGL/WebGL 状态机里，程序员在调下 `drawArrays` 前的最后一微秒都可能突然改掉某一个开关（比如临时开启 Alpha 混合或换了纹理格式）。结果驱动在 `bind*` 时根本无法提前准备，只能被迫在**每次 `draw` 调用的热路径上**扫描整张状态表做交叉合法性检查，甚至现场重新编译着色器变体（Shader Patching），引发帧率突然卡顿掉帧！
+   - **多线程天生互斥**：全局只有一个共享可变状态表，如果线程 1 刚 `bindBuffer(A)` 还没来得及 `draw`，线程 2 插进来 `bindBuffer(B)`，线程 1 就画错数据了。所以 WebGL/OpenGL 无法原生利用多核 CPU 并行录制渲染指令。
+
+### 2.3 Direct3D（D3D）也是这种设计吗？（三代图形 API 状态模型演进）
+D3D 并不是一开始就先进，而是完整经历了从**“一模一样的大状态机” → “分组不可变半状态机” → “彻底消灭全局可变状态机”**的三代进化：
+
 ```timeline h
-1992-2004 D3D9 与传统 OpenGL | 细粒度全局大状态机 | SetRenderState 散装开关上百个，驱动校验负担重
-2006-2011 D3D10/11（WebGL 同代改良） | 分组不可变状态块 | 拆成 Blend/Rasterizer/DepthStencil 四大只读块，仍保留上下文绑定槽
-*2015至今 D3D12 / Vulkan / Metal / WebGPU | 预烘烤不可变 PSO + 命令列表 | 彻底废除全局可变状态机，初始化锁死整条管线，原生多核并行录制
+D3D9 及更早 (~2002) | 细粒度全局大状态机 | SetRenderState 散装开关上百个，与传统 OpenGL 完全同构
+D3D10 / D3D11 (2006-2009) | 四大不可变状态块 | 将散装开关打包锁定为 4 个只读对象，但上下文仍保留绑定槽位
+*D3D12 / Vulkan / Metal / WebGPU (2015至今) | 预烘烤不可变 PSO + 命令列表 | 彻底废除全局可变状态机，初始化锁死整条管线，原生多核并行录制
 ```
 
-## E 问题3（上）：应用层 ↔ 显卡驱动层 ↔ 物理 GPU 硬件全栈映射 {span=3}
+| 对比维度 | OpenGL / OpenGL ES / **WebGL 1 &amp; 2**（及 **D3D9**） | **D3D10 / D3D11**（中生代折中改良） | **D3D12 / Vulkan / Metal / WebGPU**（现代显式架构） |
+|---|---|---|---|
+| 状态粒度 | 极细粒度散装开关（上百个 `glEnable` / `SetRenderState` 独立可改） | 按硬件模块聚合成 4 类**创建后只读**的状态对象（`InputLayout`、`RasterizerState`、`BlendState`、`DepthStencilState`） | 整条渲染管线（含 VS/FS、顶点布局、混合、深度、帧缓冲格式）在初始化时一次性锁死为单一不可变的 **PSO（Pipeline State Object / `GPURenderPipeline`）** |
+| 上下文模型 | 全局单一可变状态机上下文 | `ImmediateContext` 仍带绑定插槽（半状态机），另配受限 `DeferredContext` | 无全局状态上下文！所有绘制在彼此隔离的 **Command List / `GPURenderPassEncoder`** 中显式录制 |
+| 驱动校验与编译时机 | 被迫推迟到**每次 `draw` 调用瞬间**动态校验甚至重编微码 | 创建 4 大状态块时完成局部校验，`Draw` 时只需轻量组合校验 | **100% 前置到加载/初始化创建 PSO 时**一次性编译完硬件机器码，渲染循环内驱动几乎零校验开销 |
+| 多核 CPU 并行录制 | no 不支持（单线程提交） | warn 弱支持（驱动模拟开销大） | ok 原生完美支持（8 个 CPU 核心可同时各自录制命令列表再一次性提交队列） |
+| 学习与上手门槛 | ok 低（几十字代码即可画出第一个点） | warn 中等 | no 高（画一个三角形需要写几百行显式管线与内存屏障配置） |
+
+---
+
+## C 问题 3：WebGL/OpenGL 处于应用层与驱动层之间，哪些设计直接由 GPU 物理硬件决定？
+
+站在纯前端 JavaScript 视角看，WebGL 的很多规矩显得非常“反人类”：为什么不能直接传 JS 数组？为什么要传字符串现场编译？为什么只让画点线三角形？为什么贴图偏爱 `256×256`？只要把 **应用层 ↔ 驱动层 ↔ GPU 硅片硬件** 的三层结构摊开，每一条古怪规矩背后都有坚硬的硅片物理原因：
+
 ```flow LR
-[JS 应用层 | Float32Array · GLSL 字符串 · 状态绑定] -&gt; [浏览器与显卡驱动层 | ANGLE 转译 · GPU ISA 编译 · 异步命令队列]
-[浏览器与显卡驱动层] -&gt; *[GPU 显存与可编程核 | VRAM 缓冲区 · SIMT 流处理器阵列]
-*[GPU 显存与可编程核] -&gt; *[GPU 专用固定硬件电路 | 三角形光栅化器 · TMU 纹理单元 · ROP 深度与混合单元]
+[JS 应用层 | V8 堆内存 · Float32Array · GLSL 源码] -&gt; [浏览器 ANGLE 与显卡驱动层 | 安全沙箱校验 · 转译 HLSL/MSL · 编译 GPU 机器码 · 异步命令环队列]
+[浏览器 ANGLE 与显卡驱动层] -&gt; *[GPU 显存与流处理器簇 | 独立高带宽 VRAM · DMA 引擎 · 数千核 SIMT 锁步阵列 · 常量与输入寄存器]
+*[GPU 显存与流处理器簇] -&gt; *[GPU 专用固定功能硅片 | 三角形边函数光栅电路 · TMU 莫顿码纹理采样单元 · ROP 原子深度与混合单元 · 片上 Tile 缓存]
 ```
 
-## F 问题3（下）：WebGL 中 7 项 API 设计对应的物理 GPU 硬件根因 {span=3}
+### 逐条拆解：7 大 WebGL API 设计与 GPU 物理硬件的硬核对应关系
 
-| WebGL / OpenGL 设计现象 | 底层驱动与 GPU 物理硬件根因 | 对应后续章节 |
-|---|---|---|
-| 必须用 `Float32Array` + `VBO` 上传顶点 | CPU 主存与 GPU 显存（VRAM）物理隔离；GPU 顶点拾取器按紧凑 32 位浮点块经总线 DMA 批量读取，不认识 JS 双精度盒装数组 | ok Ch3 书P.72 |
-| 着色器传源码字符串，运行时 `compile/link` | NVIDIA、AMD、Apple、Mali 等显卡机器指令集（ISA）互不兼容，必须由本机显卡驱动现场编译为当前硬件机器码 | ok Ch2 &amp; Ch9.2 |
-| 严分 `attribute`（保底 8 个）与 `uniform` | GPU 数千小核以 32/64 线程束（SIMT Warp）锁步执行：`uniform` 放全核共享只读常量缓存，`attribute` 受限于每线程物理输入寄存器数量 | ok Ch2 书P.45 |
-| 图元只有点/线/三角形，且 `varying` 自动插值 | 任意三点必共面且永为凸多边形；硅片内置专用**边函数光栅化与重心插值硬件电路**，凹多边形或曲线无法直接走该高速电路 | ok Ch3 &amp; Ch5 |
-| 绑定 `TEXTURE0..7` 槽位，偏爱 2 的幂贴图尺寸 | 芯片配有固定数量的专用纹理映射单元（TMU）与分块缓存；2 的幂宽高让硬件用位移代替乘除秒算 Mipmap 与环绕寻址 | ok Ch5 书P.160 |
-| 深度测试与透明混合是固定开关而非 Shader 自写 | 成千片元并发写同一屏幕像素会引发数据竞争；管线末端由专用 **ROP 原子硬件单元**统一负责 Z-Test 比较与混合写入 | ok Ch7 &amp; Ch10 |
-| 强调每帧 `gl.clear`，报错需异步查 `getError` | CPU 只是往驱动异步命令队列塞指令即返回，同步等结果会令流水线停顿；移动端 TBDR 架构靠 `gl.clear` 免除从慢显存回读旧画面 | ok Ch2 &amp; App.A |
+1. **物理隔离的双内存总线（CPU 主存 ↔ PCIe/系统总线 ↔ GPU 显存 VRAM）→ 决定为什么必须用 `Float32Array` + `VBO`（`createBuffer / bufferData`）**
+   - **硬件真相**：JS 里的普通数组 `[0.0, 0.5, 1.0]` 在 V8 引擎中是 64 位双精度浮点数甚至指针盒装对象，内存可能还不连续；而 GPU 的硬件顶点拾取单元（Vertex Fetcher）要求从高带宽显存（VRAM）中按严格对齐的 **32 位 IEEE-754 单精度浮点字节流** 高速批量读取。
+   - **API 体现**：必须先在 CPU 侧用 `new Float32Array(...)` 排成紧凑连续的 4 字节浮点内存块，再调 `gl.bufferData(..., gl.STATIC_DRAW)` 触发底层 DMA（直接内存访问）一次性跨总线搬进 GPU 显存常驻。后面的 `STATIC_DRAW / DYNAMIC_DRAW` 参数，本质就是给显卡驱动的**显存池分配提示**（放纯 GPU 高速显存，还是放 CPU 可频繁映射写入的共享显存页）。
 
-{table sort filter}
+2. **各显卡厂商指令集（GPU ISA）互不兼容 → 决定为什么着色器只能传源码字符串并在运行时 `compileShader + linkProgram`**
+   - **硬件真相**：CPU 界只有 x86_64 和 ARM64 两大主流指令集，而 GPU 界的硬件机器码百花齐放——NVIDIA（SASS）、AMD（RDNA ISA）、Intel、Apple 自研 GPU（AGX）、高通 Adreno、ARM Mali 每一代架构的底层寄存器分配与机器指令完全不同，且厂商把最终 ISA 视为商业机密不对外固定。
+   - **API 体现**：WebGL 网页需要在全球几十种显卡上跑，根本不可能下发同一种二进制机器码。所以 WebGL 接收标准 GLSL ES 文本，先由浏览器内置的 **ANGLE 层** 做防越界安全校验并转译为宿主机底层语言（Windows 转 Direct3D HLSL、macOS/iOS 转 Metal MSL、Android 转原生 GLSL ES），最终调用**本机显卡驱动内置编译器**现场编译成当前那块物理显卡的原生机器码。
+
+3. **SIMT（单指令多线程）锁步流处理器与物理寄存器容量 → 决定为什么严分 `attribute`（保底仅 8 个槽）与 `uniform`，且忌讳复杂 `if-else`**
+   - **硬件真相**：CPU 核心少但控制逻辑极大（擅长复杂分支预测）；GPU 把硅片面积全拿来堆几千个精简算术核，每 **32 个线程（NVIDIA Warp）或 64 个线程（AMD Wavefront）共享同一个指令计数器（PC）**，在同一时钟周期必须整齐划一执行同一条指令！
+   - **API 体现**：
+     - **`uniform`** 直接放进全核共享的**高速只读常量缓存（Constant Cache）**，1 次读取广播给整个线程束所有线程，硬件成本极低；
+     - **`attribute`** 则要占每个线程私有的**硬件顶点输入寄存器**——寄存器是芯片上最昂贵的资源，过多会直接降低 GPU 并发驻留线程束数量（Occupancy），因此 OpenGL ES 2.0 / WebGL 1.0 规定移动端硬件只需保底支持 **8 个 `attribute` 槽位**（原书 P.45 明确记载 `MAX_VERTEX_ATTRIBS &gt;= 8`）；
+     - **分支发散代价**：如果在 Shader 里写依赖顶点/像素数据的动态 `if (cond) { A } else { B }`，一旦同一个 32 线程束里哪怕只有 1 个像素走 `A`、其余 31 个像素走 `B`，硬件也必须让全组先把 `A` 跑完（屏蔽那 31 个结果），再把 `B` 跑完！
+
+4. **专用三角形光栅化与 `2×2 Quad` 插值电路 → 决定为什么图元只有点/线/三角形（没有四边形和圆），且 `varying` 自动插值**
+   - **硬件真相**：空间任意 4 个点很可能不共面（扭曲成马鞍面），凹多边形求交更是算力黑洞；唯独**任意 3 个点永远共面、永远是凸图形**！芯片工程师直接在硅片上烧录了超高速的**线性边函数（Edge Function）半平面测试电路**与**透视校正重心插值器**。
+   - **API 体现**：WebGL 原生只收点、线、三角形（一切复杂曲面如球体、人物模型最终全得拆成三角形网格）；而且硬件光栅化器总是以 **`2×2` 四个相邻像素为一组（Pixel Quad）** 并行送入片元着色器——这样硬件只需把相邻像素的 `varying` 纹理坐标两两相减，就能零成本算出贴图缩放率（偏导数 $dFdx, dFdy$），自动挑出最清晰又不闪烁的 Mipmap 层级！
+
+5. **专用纹理映射单元（TMU）与二维莫顿码（Z-Order）纹理缓存 → 决定为什么有 `TEXTURE0..7` 槽位及 WebGL 1.0 的“2 的幂（POT）贴图”规则**
+   - **硬件真相**：着色器采样一张双线性/三线性过滤贴图，每次都要读取周围 4~8 个相邻纹素做加权混合。如果贴图按普通一维数组逐行存显存，纵向相邻像素在物理内存上隔了一整行，会导致极高的缓存未命中（Cache Miss）；因此 GPU 拥有独立的 **TMU 硬件单元**，并在显存内部将贴图重排为二维分块（Swizzled / Morton Z-order Curve）存储。
+   - **API 体现**：单次片元着色器能同时绑几张图，取决于硬件 TMU 采样端口与描述符槽位上限（WebGL 1.0 保底 8 个，`gl.TEXTURE0` ~ `gl.TEXTURE7`）；而早期移动 GPU 的地址硬件为了省门电路，使用**二进制移位与按位与**替代昂贵的整数乘除法/取模运算，因此 WebGL 1.0 规定只有宽高均为 $2^n$（如 `256×256`、`512×512`）的贴图才支持硬件自动生成 Mipmap 与 `gl.REPEAT` 平铺！
+
+6. **末端原子光栅操作单元（ROP）与移动端 TBDR 片上块内存 → 决定为什么深度测试/透明混合是固定开关，以及为什么每帧调 `gl.clear` 反而更快**
+   - **硬件真相**：数千个片元着色器线程并行跑完后，可能有十几个三角形的片元在同一纳秒争抢写入屏幕同一个像素 `(x, y)`！如果允许在 Fragment Shader 里直接 `canvas[x][y] = ...` 自由读写，就会发生严重的并发数据竞争（Race Condition）导致画面乱序闪烁。因此芯片末端专门设有硬件保序的 **ROP（Render Output Unit）原子流水线**。
+   - **移动端 TBDR 关键揭秘**：手机端 GPU（Apple GPU、ARM Mali、高通 Adreno）全部采用 **分块延迟渲染（Tile-Based Deferred Rendering）**——把屏幕切成 `16×16` 或 `32×32` 小块，在极快的**片上 SRAM（Tile Memory）**里画完一整块再一次性写回慢速系统内存以省电。如果你每帧开头调用了 `gl.clear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT)`，驱动就知道上一帧旧像素没用了，**直接省掉把旧画面从慢速主存拉回片上缓存的带宽开销**；反之如果不调 `gl.clear`，手机 GPU 被迫先做一次昂贵的显存回读（Tile Load）！
+
+7. **CPU → GPU 异步命令环形队列（Command Ring Buffer）→ 决定为什么报错不抛同步异常而用 `gl.getError()`，以及为什么 `gl.readPixels` 是性能杀手**
+   - **硬件真相**：CPU 和 GPU 是两颗独立异步狂奔的处理器，通常 CPU 已经在录制第 $N+1$ 帧的指令了，GPU 还在画第 $N$ 帧。JS 调用 `gl.drawArrays` 耗时不到几微秒，因为它根本没等 GPU 画完，只是往驱动的**命令环形缓冲区**追加了一条指令就立刻返回了。
+   - **API 体现**：如果每调一个 WebGL 函数都要同步阻塞等待 GPU 跑完汇报有没有出错，CPU 和 GPU 就会陷入“你等我、我等你”的死锁式空转（Pipeline Bubble）。所以 WebGL 采用异步错误标记位（调试期才用 `webgl-debug.js` 逐句调 `gl.getError()` 排查）；同理，一旦调用 `gl.readPixels` 想把像素读回 JS（例如第 10 章颜色拾取选中物体），就会强迫 CPU 原地阻塞，等 GPU 把队列里积压的所有绘制命令全部跑完再倒传回主存，因此工程上严禁在高频循环里滥用 `readPixels`。
 </textarea>
 <script>
 (() => {
@@ -3387,91 +3944,6 @@ if (panels.length > 1) {
     else run(save, text.saved);
   });
 })();
-})();
-(() => {
-  const NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-  const FORMATTED_NUMBER = /^[+-]?\$?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)%?$/;
-  const INTEGER = /^[+-]?\d+$/;
-  const ZERO_FRACTION = /^[+-]?\d+\.0*$/;
-  const DATE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
-  const INTERACTIVE = 'a, button, input, select, textarea, details, audio[controls], video[controls], [contenteditable], [tabindex]';
-  const validDate = (text) => {
-    if (!DATE.test(text)) return false;
-    const [year, month, day] = text.slice(0, 10).split('-').map(Number);
-    const date = new Date(0);
-    date.setUTCHours(0, 0, 0, 0);
-    date.setUTCFullYear(year, month - 1, day);
-    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day && Number.isFinite(Date.parse(text));
-  };
-  const numberValue = (text) => {
-    let normalized = text;
-    if (FORMATTED_NUMBER.test(text)) normalized = text.replace(/[$,%]/g, '');
-    else if (!NUMBER.test(text)) return null;
-    if (INTEGER.test(normalized)) return BigInt(normalized);
-    if (ZERO_FRACTION.test(normalized)) return BigInt(normalized.slice(0, normalized.indexOf('.')));
-    const value = Number(normalized);
-    return Number.isFinite(value) ? value : null;
-  };
-  const typedValue = (text) => {
-    const number = numberValue(text);
-    if (number !== null) return number;
-    return validDate(text) ? Date.parse(text) : null;
-  };
-  const relayout = () => window.dispatchEvent(new Event('resize'));
-
-  for (const table of document.querySelectorAll('table[data-am-table]')) {
-    const options = new Set(table.dataset.amTable.split(/\s+/));
-    const body = table.tBodies[0];
-    if (!body) continue;
-
-    if (options.has('filter')) {
-      const controls = table.parentElement.previousElementSibling;
-      const input = controls?.classList.contains('am-table-controls') ? controls.querySelector('[data-am-table-filter]') : null;
-      if (input) {
-        controls.hidden = false;
-        input.addEventListener('input', () => {
-          const query = input.value.trim().toLocaleLowerCase();
-          for (const row of body.rows) row.hidden = Boolean(query) && !row.textContent.toLocaleLowerCase().includes(query);
-          relayout();
-        });
-      }
-    }
-
-    if (!options.has('sort')) continue;
-    const headers = [...(table.tHead?.rows[0]?.cells ?? [])];
-    headers.forEach((head, column) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'am-table-sort';
-      button.setAttribute('aria-label', head.textContent.trim());
-      const moved = [...head.childNodes].filter((child) => !(child.nodeType === 1 && (child.matches(INTERACTIVE) || child.querySelector(INTERACTIVE))));
-      head.insertBefore(button, moved[0] ?? null);
-      button.append(...moved);
-      button.addEventListener('click', () => {
-        const direction = head.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
-        for (const cell of headers) cell.removeAttribute('aria-sort');
-        head.setAttribute('aria-sort', direction);
-        const rows = [...body.rows];
-        const texts = rows.map((row) => row.cells[column]?.textContent.trim() ?? '');
-        const numeric = texts.every((text) => numberValue(text) !== null);
-        const dates = texts.every(validDate);
-        const byValue = head.getAttribute('align') === 'right' || numeric || dates;
-        const sorted = rows.map((row, index) => ({ row, index, text: texts[index], value: byValue ? typedValue(texts[index]) : null }));
-        sorted.sort((a, b) => {
-          let compared;
-          if (byValue && (a.value !== null || b.value !== null)) {
-            if (a.value === null) compared = 1;
-            else if (b.value === null) compared = -1;
-            else compared = a.value < b.value ? -1 : a.value > b.value ? 1 : 0;
-          }
-          compared ??= a.text.localeCompare(b.text);
-          return compared === 0 ? a.index - b.index : direction === 'ascending' ? compared : -compared;
-        });
-        body.append(...sorted.map(({ row }) => row));
-        relayout();
-      });
-    });
-  }
 })();
 </script>
 </body>
