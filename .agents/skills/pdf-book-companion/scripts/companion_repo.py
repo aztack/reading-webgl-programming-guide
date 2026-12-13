@@ -14,18 +14,27 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-DEFAULT_AM_SCRIPT = "/var/lib/aiden-bot/runtime-homes/codex/skills/answer-me-with-html/scripts/am.mjs"
-
-
 def resolve_am_script(repo: Path, explicit: str | None = None) -> Path:
     if explicit:
         p = Path(explicit).expanduser()
         if p.is_file():
             return p.resolve()
-    local_am = repo / ".agents" / "skills" / "answer-me-with-html" / "scripts" / "am.mjs"
-    if local_am.is_file():
-        return local_am.resolve()
-    return Path(DEFAULT_AM_SCRIPT).expanduser()
+    script_self = Path(__file__).resolve()
+    candidates = [
+        repo / ".agents" / "skills" / "answer-me-with-html" / "scripts" / "am.mjs",
+        script_self.parents[2] / "answer-me-with-html" / "scripts" / "am.mjs",
+        script_self.parents[3] / "answer-me-with-html" / "scripts" / "am.mjs",
+    ]
+    codex_home = os.environ.get("CODEX_HOME")
+    if codex_home:
+        candidates.append(Path(codex_home).expanduser() / "skills" / "answer-me-with-html" / "scripts" / "am.mjs")
+    home = Path.home()
+    for rel in [".codex/skills", ".agents/skills", ".claude/skills"]:
+        candidates.append(home / rel / "answer-me-with-html" / "scripts" / "am.mjs")
+    for cand in candidates:
+        if cand.is_file():
+            return cand.resolve()
+    return candidates[0]
 
 STATUS_LABELS = {
     "unread": "待读",
@@ -101,9 +110,8 @@ def run_git(repo: Path, args: list[str], check: bool = True) -> subprocess.Compl
     if local_email:
         env["GIT_AUTHOR_EMAIL"] = local_email
         env["GIT_COMMITTER_EMAIL"] = local_email
-        if not local_email.endswith("@bytedance.com"):
-            for k in [k for k in env if k.startswith("GIT_CONFIG_")]:
-                env.pop(k, None)
+        for k in [k for k in env if k.startswith("GIT_CONFIG_")]:
+            env.pop(k, None)
     return subprocess.run(
         ["git", *args],
         cwd=str(repo),
