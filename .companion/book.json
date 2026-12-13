@@ -7,10 +7,10 @@
   "page_offset": 27,
   "overview_visual": "map/00-book-overview.html",
   "created_at": "2026-12-13T07:52:01+00:00",
-  "updated_at": "2026-12-13T07:53:01+00:00",
+  "updated_at": "2026-12-13T08:06:37+00:00",
   "reading_cursor": {
-    "current_chapter_id": "ch02",
-    "current_pdf_page": 36
+    "current_chapter_id": "ch03",
+    "current_pdf_page": 94
   },
   "chapters": [
     {
@@ -26,7 +26,7 @@
       "title": "2. Your First Step with WebGL（Canvas、着色器起步、attribute 与 uniform）",
       "start_pdf": 36,
       "end_pdf": 93,
-      "status": "reading",
+      "status": "done",
       "note_path": "notes/chapters/ch02.md"
     },
     {
@@ -34,7 +34,7 @@
       "title": "3. Drawing and Transforming Triangles（VBO 五步法、三角形图元与 4x4 矩阵）",
       "start_pdf": 94,
       "end_pdf": 141,
-      "status": "unread",
+      "status": "reading",
       "note_path": "notes/chapters/ch03.md"
     },
     {

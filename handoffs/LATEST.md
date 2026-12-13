@@ -1,19 +1,20 @@
 # Handoff 现场快照：《WebGL Programming Guide》
 
-- 保存时间：2026-12-13T07:53:02+00:00
+- 保存时间：2026-12-13T08:06:37+00:00
 - 伴读仓库路径：`/root/sdma/source/reading-webgl-programming-guide`
 - 原书 PDF 路径：`/root/sdma/source/reading-webgl-programming-guide/source/WebGL-Programming-Guide.pdf`
 - 页码偏移：`page_offset = 27` (`书页码 = PDF页码 - 27`)
-- 当前阅读游标：章节 `ch02` · **书 P.9 (PDF P.36)**
-- 章节进度：已读 **1/11** 章（当前正在读：`ch02 2. Your First Step with WebGL（Canvas、着色器起步、attribute 与 uniform）`）
+- 当前阅读游标：章节 `ch03` · **书 P.67 (PDF P.94)**
+- 章节进度：已读 **2/11** 章（当前正在读：`ch03 3. Drawing and Transforming Triangles（VBO 五步法、三角形图元与 4x4 矩阵）`）
 
 ## 本轮共读摘要
 
-完成全书 544 页目录校准（offset=+27）、第 1 章导读、GPU 管线章节映射脉络图渲染与跨章黑盒问题建档。
+已锁定路线二（全书逐章深度精读），完成第 2 章精读图解、2 处原书勘误辨析与 labs/ch02-colored-points 可运行沙盒验证。
 
 ## 已沉淀关键主线结论（最近 8 条）
 
 - **`E0001` [书 P.7 (PDF P.34)]** 《WebGL Programming Guide》全书 10 章与 8 个附录是如何围绕 GPU 渲染管线串联起来的？ → 全书分四阶递进：2D 顶点与矩阵破冰（Ch1-4）→ 光栅化插值与纹理/GLSL（Ch5-6）→ 3D 视锥投影、光照与矩阵栈层级（Ch7-9）→ 11 项独立高级渲染配方（Ch10），并由附录 A-G 补齐双缓冲、投影推导、左右手系与逆转置矩阵底层原理。 | 图解 `map/00-book-overview.html`
+- **`E0002` [书 P.66 (PDF P.93)]** 第 2 章核心机制：JS 如何向双着色器动态传参？为什么点击画点必须用数组保存所有历史点并每次重绘？ → attribute 向顶点着色器传逐顶点数据（失败返 -1），uniform 向双着色器传全局一致数据（失败返 null）；每次事件回调上屏后颜色缓冲默认重置为 (0,0,0,0)，因此必须全量重绘。 | 图解 `map/chapters/ch02-first-step-webgl.html` | 实验 `labs/ch02-colored-points`
 
 ## 未闭合悬念与黑盒问题池 (Open Questions)
 
@@ -27,11 +28,12 @@
 
 ## 随书代码实验室 (`labs/`) 状态
 
-- 尚未创建随书代码实验。
+- 当前活跃实验：labs/ch02-colored-points/
+- `labs/ch02-colored-points/`
 
 ## 下一轮建议切入点 (Next Step)
 
-从第 2 章 书 P.9 (PDF P.36) 开始：打通 Canvas 获取 WebGL 上下文、首个顶点/片元着色器与 attribute/uniform 传参，并在 labs/ch02-first-shaders 编写首个交互实验。
+复盘第 2 章 2 道费曼自测题或解答支线疑问，随后进入第 3 章（书 P.67 / PDF P.94）：VBO 缓冲区对象五步法、多点/三角形图元模式与 4x4 变换矩阵推导。
 
 ## 新开对话一键续读指令（直接复制发送）
 

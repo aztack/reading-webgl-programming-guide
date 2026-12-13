@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Ch02 Lab · ColoredPoints & Clip-Space Sandbox</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; gap: 24px; padding: 24px; margin: 0; }
+    canvas { border: 1px solid #38bdf8; cursor: crosshair; background: #ffffff; }
+    .panel { max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+    label { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+    .readout { background: #1e293b; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 13px; line-height: 1.6; }
+    button { padding: 8px 12px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <canvas id="webgl" width="480" height="360"></canvas>
+  <div class="panel">
+    <h3>Ch02 交互沙盒：ColoredPoints</h3>
+    <label>点尺寸 a_PointSize <input id="pointSize" type="range" min="4" max="32" value="12" /></label>
+    <label>每次点击前调用 gl.clear <input id="autoClear" type="checkbox" checked /></label>
+    <button id="resetBtn" type="button">清空历史点数组</button>
+    <div id="readout" class="readout">点击左侧 480×360 非正方形画布观察三层坐标转换…</div>
+  </div>
+  <script src="./colored_points.js"></script>
+</body>
+</html>

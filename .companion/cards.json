@@ -17,6 +17,42 @@
       "first_pdf_page": 32,
       "chapter": "ch01",
       "updated_at": "2026-12-13T07:52:02+00:00"
+    },
+    {
+      "name": "齐次坐标 (Homogeneous Coordinates)",
+      "kind": "concept",
+      "summary": "用四维向量统一表达三维点与矩阵平移/透视除法；w=1.0 对应常规三维坐标，w→0 表示无穷远。",
+      "relation": "(x, y, z, w) ≡ (x/w, y/w, z/w)",
+      "first_pdf_page": 62,
+      "chapter": "ch02",
+      "updated_at": "2026-12-13T08:06:37+00:00"
+    },
+    {
+      "name": "attribute 存储限定符",
+      "kind": "concept",
+      "summary": "仅在顶点着色器声明为全局变量，用 getAttribLocation（失败返 -1）与 vertexAttrib[1234]f 赋值。",
+      "relation": "JS -> Vertex Shader (逐顶点)",
+      "first_pdf_page": 70,
+      "chapter": "ch02",
+      "updated_at": "2026-12-13T08:06:37+00:00"
+    },
+    {
+      "name": "uniform 存储限定符",
+      "kind": "concept",
+      "summary": "对单次绘制的所有顶点与片元保持一致，用 getUniformLocation（失败返 null）与 uniform[1234]f 赋值。",
+      "relation": "JS -> VS / FS (单次绘制常量)",
+      "first_pdf_page": 89,
+      "chapter": "ch02",
+      "updated_at": "2026-12-13T08:06:37+00:00"
+    },
+    {
+      "name": "颜色缓冲区自动重置",
+      "kind": "concept",
+      "summary": "WebGL 默认在每次绘制上屏后将颜色缓冲重置为透明黑 (0,0,0,0)，交互重绘需保存全量状态并先调 gl.clear。",
+      "relation": "Color Buffer -> (0,0,0,0)",
+      "first_pdf_page": 84,
+      "chapter": "ch02",
+      "updated_at": "2026-12-13T08:06:37+00:00"
     }
   ],
   "questions": [
