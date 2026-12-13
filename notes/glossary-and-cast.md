@@ -12,3 +12,5 @@
 | `attribute 存储限定符` | 书 P.43 (PDF P.70) | JS -> Vertex Shader (逐顶点) | 仅在顶点着色器声明为全局变量，用 getAttribLocation（失败返 -1）与 vertexAttrib[1234]f 赋值。 |
 | `uniform 存储限定符` | 书 P.62 (PDF P.89) | JS -> VS / FS (单次绘制常量) | 对单次绘制的所有顶点与片元保持一致，用 getUniformLocation（失败返 null）与 uniform[1234]f 赋值。 |
 | `颜色缓冲区自动重置` | 书 P.57 (PDF P.84) | Color Buffer -> (0,0,0,0) | WebGL 默认在每次绘制上屏后将颜色缓冲重置为透明黑 (0,0,0,0)，交互重绘需保存全量状态并先调 gl.clear。 |
+| `WebGL 全局大状态机` | 书 P.22 (PDF P.49) | bind* / useProgram / enable -> draw* | 上下文持有持久插槽与开关，设置指令仅修改状态表，drawArrays/drawElements 按当前快照触发管线并引发驱动即时校验。 |
+| `GPU 专用固定硬件单元 (Rasterizer / TMU / ROP)` | 书 P.38 (PDF P.65) | 决定 WebGL API 边界 | 光栅化器只吃点线三角形并插值 varying，TMU 决定纹理槽与2的幂优化，ROP 原子执行深度测试与透明混合。 |

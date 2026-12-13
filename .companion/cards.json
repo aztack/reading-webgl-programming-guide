@@ -53,6 +53,24 @@
       "first_pdf_page": 84,
       "chapter": "ch02",
       "updated_at": "2026-12-13T08:06:37+00:00"
+    },
+    {
+      "name": "WebGL 全局大状态机",
+      "kind": "concept",
+      "summary": "上下文持有持久插槽与开关，设置指令仅修改状态表，drawArrays/drawElements 按当前快照触发管线并引发驱动即时校验。",
+      "relation": "bind* / useProgram / enable -> draw*",
+      "first_pdf_page": 49,
+      "chapter": "ch02",
+      "updated_at": "2026-12-13T09:13:48+00:00"
+    },
+    {
+      "name": "GPU 专用固定硬件单元 (Rasterizer / TMU / ROP)",
+      "kind": "concept",
+      "summary": "光栅化器只吃点线三角形并插值 varying，TMU 决定纹理槽与2的幂优化，ROP 原子执行深度测试与透明混合。",
+      "relation": "决定 WebGL API 边界",
+      "first_pdf_page": 65,
+      "chapter": "ch02",
+      "updated_at": "2026-12-13T09:13:48+00:00"
     }
   ],
   "questions": [

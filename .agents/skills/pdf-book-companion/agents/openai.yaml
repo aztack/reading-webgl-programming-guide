@@ -1,0 +1,5 @@
+interface:
+  display_name: "PDF Book Companion"
+  short_description: "图解优先的电子书 PDF 伴读、Git 沉淀、双轨时间线与现场续读技能"
+  brand_color: "#0F766E"
+  default_prompt: "使用 $pdf-book-companion 带我读这本 PDF 电子书：先画全书脉络图，并初始化伴读 Git 仓库记录进度与时间线。"
