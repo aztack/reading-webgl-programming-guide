@@ -1,10 +1,10 @@
 # Handoff 现场快照：《WebGL Programming Guide》
 
-- 保存时间：2026-12-13T07:52:03+00:00
+- 保存时间：2026-12-13T07:53:02+00:00
 - 伴读仓库路径：`/root/sdma/source/reading-webgl-programming-guide`
 - 原书 PDF 路径：`/root/sdma/source/reading-webgl-programming-guide/source/WebGL-Programming-Guide.pdf`
 - 页码偏移：`page_offset = 27` (`书页码 = PDF页码 - 27`)
-- 当前阅读游标：章节 `ch01` · **书 P.7 (PDF P.34)**
+- 当前阅读游标：章节 `ch02` · **书 P.9 (PDF P.36)**
 - 章节进度：已读 **1/11** 章（当前正在读：`ch02 2. Your First Step with WebGL（Canvas、着色器起步、attribute 与 uniform）`）
 
 ## 本轮共读摘要
