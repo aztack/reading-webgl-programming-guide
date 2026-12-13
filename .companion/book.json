@@ -1,0 +1,105 @@
+{
+  "title": "WebGL Programming Guide",
+  "author": "Kouichi Matsuda; Rodger Lea",
+  "genre": "technical",
+  "pdf_path": "/root/sdma/source/reading-webgl-programming-guide/source/WebGL-Programming-Guide.pdf",
+  "total_pages": 544,
+  "page_offset": 27,
+  "overview_visual": "map/00-book-overview.html",
+  "created_at": "2026-12-13T07:52:01+00:00",
+  "updated_at": "2026-12-13T07:52:03+00:00",
+  "reading_cursor": {
+    "current_chapter_id": "ch01",
+    "current_pdf_page": 34
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "1. Overview of WebGL（WebGL 概览与三语言架构）",
+      "start_pdf": 28,
+      "end_pdf": 35,
+      "status": "done",
+      "note_path": "notes/chapters/ch01.md"
+    },
+    {
+      "id": "ch02",
+      "title": "2. Your First Step with WebGL（Canvas、着色器起步、attribute 与 uniform）",
+      "start_pdf": 36,
+      "end_pdf": 93,
+      "status": "reading",
+      "note_path": "notes/chapters/ch02.md"
+    },
+    {
+      "id": "ch03",
+      "title": "3. Drawing and Transforming Triangles（VBO 五步法、三角形图元与 4x4 矩阵）",
+      "start_pdf": 94,
+      "end_pdf": 141,
+      "status": "unread",
+      "note_path": "notes/chapters/ch03.md"
+    },
+    {
+      "id": "ch04",
+      "title": "4. More Transformations and Basic Animation（Matrix4 复合变换与帧动画循环）",
+      "start_pdf": 142,
+      "end_pdf": 163,
+      "status": "unread",
+      "note_path": "notes/chapters/ch04.md"
+    },
+    {
+      "id": "ch05",
+      "title": "5. Using Colors and Texture Images（光栅化插值、varying、多属性步长与多纹理映射）",
+      "start_pdf": 164,
+      "end_pdf": 217,
+      "status": "unread",
+      "note_path": "notes/chapters/ch05.md"
+    },
+    {
+      "id": "ch06",
+      "title": "6. The OpenGL ES Shading Language（GLSL ES 类型、矢量矩阵、限定符与精度）",
+      "start_pdf": 218,
+      "end_pdf": 251,
+      "status": "unread",
+      "note_path": "notes/chapters/ch06.md"
+    },
+    {
+      "id": "ch07",
+      "title": "7. Toward the 3D World（视图矩阵、正交/透视投影、深度测试与 IBO 索引立方体）",
+      "start_pdf": 252,
+      "end_pdf": 317,
+      "status": "unread",
+      "note_path": "notes/chapters/ch07.md"
+    },
+    {
+      "id": "ch08",
+      "title": "8. Lighting Objects（平行光/点光源/环境光、法线逆转置矩阵与逐片元光照）",
+      "start_pdf": 318,
+      "end_pdf": 349,
+      "status": "unread",
+      "note_path": "notes/chapters/ch08.md"
+    },
+    {
+      "id": "ch09",
+      "title": "9. Hierarchical Objects（矩阵栈多关节层级建模与 initShaders 编译链接揭秘）",
+      "start_pdf": 350,
+      "end_pdf": 383,
+      "status": "unread",
+      "note_path": "notes/chapters/ch09.md"
+    },
+    {
+      "id": "ch10",
+      "title": "10. Advanced Techniques（拾取、HUD、雾、Alpha 混合、切换着色器、FBO、阴影与 OBJ 加载）",
+      "start_pdf": 384,
+      "end_pdf": 463,
+      "status": "unread",
+      "note_path": "notes/chapters/ch10.md"
+    },
+    {
+      "id": "appendices",
+      "title": "Appendices A–H（双缓冲机制、GLSL 内置函数、投影矩阵推导、左右手系、逆转置矩阵等）",
+      "start_pdf": 464,
+      "end_pdf": 507,
+      "status": "unread",
+      "note_path": "notes/chapters/appendices.md"
+    }
+  ]
+}

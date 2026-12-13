@@ -1,0 +1,55 @@
+{
+  "terms": [
+    {
+      "name": "WebGL 三语言软件栈",
+      "kind": "concept",
+      "summary": "HTML5 提供 <canvas> 绘图容器，JavaScript 负责 CPU 侧控制与缓冲调度，GLSL ES 编写运行在 GPU 上的顶点与片元着色器。",
+      "relation": "HTML5 + JS + GLSL ES",
+      "first_pdf_page": 34,
+      "chapter": "ch01",
+      "updated_at": "2026-12-13T07:52:02+00:00"
+    },
+    {
+      "name": "OpenGL ES 2.0 血统",
+      "kind": "concept",
+      "summary": "移除旧固定管线冗余特性，保留并强化可编程着色器（Programmable Shaders）流水线。",
+      "relation": "WebGL 1.0 规范基石",
+      "first_pdf_page": 32,
+      "chapter": "ch01",
+      "updated_at": "2026-12-13T07:52:02+00:00"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "question": "辅助函数 initShaders() 内部到底如何把 GLSL 字符串编译链接成 GPU 可执行程序？（后文 Ch9.2 书P.344 揭秘）",
+      "status": "open",
+      "chapter": "ch02",
+      "raised_pdf_page": 57,
+      "raised_anchor": "书 P.30 (PDF P.57)",
+      "created_at": "2026-12-13T07:52:02+00:00",
+      "answer": ""
+    },
+    {
+      "id": "Q002",
+      "question": "WebGL 裁剪空间与世界空间到底是左手系还是右手系？（后文 Ch7 与 Appendix D 书P.455 揭秘）",
+      "status": "open",
+      "chapter": "ch02",
+      "raised_pdf_page": 65,
+      "raised_anchor": "书 P.38 (PDF P.65)",
+      "created_at": "2026-12-13T07:52:03+00:00",
+      "answer": ""
+    },
+    {
+      "id": "Q003",
+      "question": "模型发生非均匀缩放或旋转后，为什么法向量不能直接乘模型矩阵，而要乘逆转置矩阵？（Ch8 与 Appendix E 书P.465 揭秘）",
+      "status": "open",
+      "chapter": "ch08",
+      "raised_pdf_page": 337,
+      "raised_anchor": "书 P.310 (PDF P.337)",
+      "created_at": "2026-12-13T07:52:03+00:00",
+      "answer": ""
+    }
+  ],
+  "checkpoints": []
+}
